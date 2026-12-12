@@ -4,156 +4,502 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hook OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1a1a;--mute:#6b6b68;--line:#ececea;--soft:#f7f7f5;--accent:#c93e22;--ok:#2a8a5a;--warn:#b7791f;--bad:#c0392b}
+:root{
+  --paper:#fff; --ink:#1c1c1a; --ink-2:#4a4a46; --muted:#7a7a74; --rule:#ebebe7; --fill:#f6f6f3; --fill-2:#efefeb;
+  --signal:#ff5a1f; --signal-ink:#c2410c;
+  --late:#c62a1d; --late-bg:#fdecea; --hold:#b54708; --hold-bg:#fef4e6; --good:#0f7a4a; --good-bg:#e7f5ee;
+  --r-s:6px; --r-m:10px; --r-l:14px;
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.45}
-.app{display:flex;min-height:100vh}
-nav{flex:0 0 220px;border-right:1px solid var(--line);padding:24px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;background:#fff}
-.brand{font-size:20px;font-weight:800;letter-spacing:-.01em;padding:0 12px 18px;color:var(--accent)}
-nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:#555;font-size:14px}
-nav button:hover{background:var(--soft)}
-nav button.on{background:var(--soft);color:var(--ink);font-weight:650;box-shadow:inset 3px 0 0 var(--accent)}
-.role{margin-top:auto;padding:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
-select,input{font:inherit;padding:8px 10px;border:1px solid #d9d9d6;border-radius:6px;background:#fff;color:var(--ink)}
-main{flex:1;min-width:0;padding:28px 36px;display:flex;flex-direction:column;gap:20px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{font-size:26px;font-weight:650;letter-spacing:-.01em}
-.sub{color:var(--mute);margin-top:2px}
-.note{font-size:12px;color:#8a8a86}
-.btn{all:unset;cursor:pointer;display:inline-block;padding:9px 15px;border-radius:6px;font-weight:600;border:1px solid #d9d9d6;background:#fff}
-.btn:hover{background:var(--soft)}
-.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.p:hover{opacity:.9}
-.grid{display:flex;gap:16px;flex-wrap:wrap}
-.card{border:1px solid var(--line);border-radius:10px;padding:20px;flex:1 1 340px;box-shadow:0 1px 2px rgba(0,0,0,.03);min-width:0}
-.card h3{font-size:15px;font-weight:650;margin-bottom:6px}
-.kpi{flex:1 1 170px;border:1px solid var(--line);border-radius:10px;padding:18px}
-.kpi b{display:block;font-size:32px;font-weight:700;margin-top:4px}
-.kpi span{color:var(--mute);font-size:13px}.kpi i{display:block;font-style:normal;font-size:12px;color:var(--mute)}
-.kpi.bad b{color:var(--bad)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.row small{display:block;color:var(--mute);font-size:12px}
-.bar{height:8px;background:#f0efec;border-radius:4px;flex:1}.bar div{height:8px;border-radius:4px;background:var(--ok)}
-.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:#555;white-space:nowrap}
-.tag.urgent,.tag.blocked,.tag.overdue{background:#fbe4e0;color:var(--bad)}
-.tag.high,.tag.review{background:#fdf0d5;color:var(--warn)}
-.tag.done,.tag.active{background:#dcf1e5;color:var(--ok)}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:11px 10px;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:6px}.tabs .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.scroll{overflow-x:auto}
-.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}
-.dot{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #d9d9d6;display:grid;place-items:center;font-size:13px}
-.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}.dot.blocked{border-color:var(--bad)}
-.issue{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.issue input{flex:1 1 240px}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
-@media(max-width:800px){.app{flex-direction:column}nav{flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:0 8px}.role{display:none}main{padding:20px 16px}}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:14px;line-height:1.5}
+.num,.pipe b,.cnt,.fact b,.seg .c,.nav .n{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* shell */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{border-right:1px solid var(--rule);padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:9px;padding:4px 10px 22px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo b{width:26px;height:26px;border-radius:7px;background:var(--signal);display:grid;place-items:center;color:#fff}
+.logo b svg{width:16px;height:16px;stroke-width:2.4}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:var(--r-s);color:var(--ink-2);font-weight:500}
+.nav:hover{background:var(--fill)}
+.nav.on{background:var(--fill-2);color:var(--ink);font-weight:650}
+.nav .n{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
+.nav.on .n{color:var(--ink)}
+.navgap{height:14px}
+.me{margin-top:auto;border-top:1px solid var(--rule);padding:14px 6px 2px;display:flex;flex-direction:column;gap:8px}
+.me label{font-size:12px;color:var(--muted)}
+.me select{width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--paper);cursor:pointer}
+
+.top{display:flex;align-items:center;gap:12px;padding:14px 40px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-s);color:var(--muted)}
+.search input{border:0;outline:0;flex:1;background:none;color:var(--ink)}
+.iconbtn{all:unset;cursor:pointer;position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r-s);color:var(--ink-2)}
+.iconbtn:hover{background:var(--fill)}
+.iconbtn .pip{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--signal);border:2px solid #fff}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);background:var(--fill-2);flex:none}
+.spacer{flex:1}
+
+main{padding:36px 40px 80px;max-width:1240px;width:100%}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ph h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.ph p{color:var(--muted);margin-top:4px}
+.sample{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);border:1px dashed #d8d8d3;padding:3px 9px;border-radius:99px;margin-top:10px}
+
+/* buttons */
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:var(--r-s);font-weight:600;border:1px solid var(--rule);background:var(--paper);white-space:nowrap}
+.btn:hover{background:var(--fill)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.go{background:var(--signal);border-color:var(--signal);color:#fff}
+.btn.go:hover{background:#f04d12}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn svg.i{width:16px;height:16px}
+.link{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#cfcfca}
+.link:hover{text-decoration-color:var(--ink)}
+
+/* status */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c9c4}
+.st.progress::before{background:var(--ink)}
+.st.review::before{background:var(--hold)}
+.st.changes::before{background:var(--hold);box-shadow:0 0 0 2px var(--hold-bg)}
+.st.blocked{color:var(--late);font-weight:600}.st.blocked::before{background:var(--late)}
+.st.done{color:var(--good)}.st.done::before{background:var(--good)}
+.pri{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--fill);color:var(--ink-2);white-space:nowrap}
+.pri.Urgent{background:var(--late-bg);color:var(--late)}
+.pri.High{background:var(--hold-bg);color:var(--hold)}
+.due{white-space:nowrap}.due.late{color:var(--late);font-weight:600}.due.today{font-weight:600}
+
+/* overview hero */
+.brief{font-size:clamp(26px,3.3vw,40px);line-height:1.2;letter-spacing:-.03em;font-weight:500;max-width:28ch;color:var(--ink)}
+.brief .q{color:var(--muted)}
+.brief button{all:unset;cursor:pointer;font-weight:700;border-bottom:3px solid var(--rule);transition:border-color .15s}
+.brief button:hover{border-color:var(--ink)}
+.brief button.bad{border-color:#f4c7c2}.brief button.bad:hover{border-color:var(--late)}
+.date{color:var(--muted);font-weight:500;margin-bottom:14px}
+
+.gate{margin:34px 0 40px;border:1px solid var(--ink);border-radius:var(--r-l);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:22px 26px}
+.clock{display:flex;flex-direction:column;align-items:flex-start}
+.clock b{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.clock span{font-size:13px;color:var(--muted);margin-top:4px}
+.gate h2{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.gate p{color:var(--ink-2);margin-top:2px}
+.signers{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.signer{display:flex;align-items:center;gap:8px;font-size:13px}
+.signer .av{width:26px;height:26px;font-size:11px}
+.signer.ok .av{background:var(--good);color:#fff}
+.signer small{color:var(--muted);display:block;font-size:12px;line-height:1.2}
+
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
+.sec{margin-bottom:44px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.sh h3{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.sh span{color:var(--muted);font-size:13px}
+
+.person{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.person b{font-weight:600;display:block}.person small{color:var(--muted);font-size:12px}
+.stack{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--fill);gap:2px}
+.stack i{display:block;height:100%}
+.k-done{background:var(--good)}.k-prog{background:var(--ink)}.k-rev{background:#e3a35b}.k-late{background:var(--late)}.k-todo{background:#d6d6d1}
+.cnt{text-align:right;font-size:13px;color:var(--ink-2)}.cnt em{font-style:normal;color:var(--late);font-weight:600;display:block;font-size:12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.item .ic{width:32px;height:32px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--fill);color:var(--ink-2);flex:none}
+.item .ic.late{background:var(--late-bg);color:var(--late)}
+.item .ic.hold{background:var(--hold-bg);color:var(--hold)}
+.item .body{flex:1;min-width:0}.item b{font-weight:600}.item p{color:var(--muted);font-size:13px}
+
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule);border-radius:var(--r-m);overflow:hidden}
+.pipe div{padding:14px 16px;border-right:1px solid var(--rule)}.pipe div:last-child{border:0}
+.pipe b{font-size:24px;font-weight:700;letter-spacing:-.02em;display:block}
+.pipe span{font-size:12px;color:var(--muted)}
+.pipe div.hot{background:var(--fill)}
+
+.onb{display:grid;grid-template-columns:110px 1fr 160px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.segs i{height:8px;border-radius:2px;background:var(--fill-2)}
+.segs i.d{background:var(--good)}.segs i.b{background:var(--late)}.segs i.n{background:var(--ink)}
+.onb small{color:var(--muted);font-size:13px}
+
+/* tables */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r-s);padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:4px;font-weight:500;color:var(--ink-2);font-size:13px;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button .c{opacity:.6;margin-left:5px}
+.tw{overflow-x:auto;border-top:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:#fafaf8}
+td .t{font-weight:600}td .sub{font-size:12px;color:var(--muted)}
+td.num,th.num{text-align:right}
+.who{display:flex;align-items:center;gap:8px}.who .av{width:24px;height:24px;font-size:10px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);cursor:pointer}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+
+/* my tasks */
+.mytask{display:grid;grid-template-columns:28px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.tick{all:unset;cursor:pointer;width:22px;height:22px;border:1.5px solid #c4c4be;border-radius:6px;display:grid;place-items:center;margin-top:2px}
+.tick:hover{border-color:var(--ink)}
+.tick.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tick svg{width:14px;height:14px;stroke-width:2.6}
+.mytask h4{font-size:15px;font-weight:600}.mytask.sent h4{color:var(--muted)}
+.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+.dod{margin-top:10px;font-size:13px;color:var(--ink-2);background:var(--fill);padding:10px 12px;border-radius:var(--r-s);max-width:62ch}
+.issue{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.issue input{flex:1 1 260px;padding:9px 12px;border:1px solid var(--ink);border-radius:var(--r-s)}
+.blockednote{margin-top:10px;font-size:13px;color:var(--late);display:flex;gap:6px;align-items:center}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,20,18,.28);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:#fff;z-index:21;transform:translateX(100%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),visibility 0s .25s;display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.dh{padding:22px 26px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dh h2{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.db{padding:22px 26px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:22px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;font-size:14px}
+.kv dt{color:var(--muted)}
+.db h5{font-size:13px;font-weight:650;margin-bottom:8px}
+.hist{border-left:2px solid var(--rule);padding-left:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.hist span{color:var(--muted);display:block;font-size:12px}
+.df{padding:16px 26px;border-top:1px solid var(--rule);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* workflow */
+.track{position:relative;margin:8px 0 36px}
+.axis{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ink);padding-bottom:8px;font-size:12px;color:var(--muted)}
+.axis span:first-child{color:var(--ink);font-weight:600}
+.wstep{display:grid;grid-template-columns:36px 1fr 150px 160px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.stepn{font-size:13px;font-weight:700;width:28px;height:28px;border-radius:50%;border:1.5px solid #cfcfca;display:grid;place-items:center;color:var(--ink-2)}
+.stepn.d{background:var(--good);border-color:var(--good);color:#fff}
+.stepn.b{border-color:var(--late);color:var(--late)}
+.stepn.n{border-color:var(--ink);color:var(--ink)}
+.wstep b{font-weight:600}.wstep small{display:block;color:var(--muted);font-size:13px}
+
+/* campaigns board */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px}
+.lane h4{font-size:13px;font-weight:650;display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:10px}
+.lane h4 span{color:var(--muted);font-weight:500}
+.camp{border:1px solid var(--rule);border-radius:var(--r-m);padding:14px;margin-bottom:10px;background:#fff}
+.camp b{display:block;font-weight:600}.camp small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--fill);color:var(--ink-2)}
+
+/* reports */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.fact{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule)}
+.fact b{font-weight:700}
+.obs{background:var(--fill);border-radius:var(--r-m);padding:18px 20px;font-size:14px;color:var(--ink-2)}
+.obs h5{font-size:13px;font-weight:650;color:var(--ink);margin-bottom:6px}
+
+/* settings matrix */
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.yes{color:var(--good);font-weight:700}.no{color:#c4c4be}
+
+.selbar{position:sticky;bottom:16px;margin-top:20px;background:var(--ink);color:#fff;border-radius:var(--r-m);padding:12px 14px 12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.selbar small{color:#b9b9b4}
+.selbar .btn{border-color:#fff}
+.foot{font-size:13px;color:var(--muted);margin-top:14px;max-width:72ch}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:var(--r-s);opacity:0;transition:.2s;pointer-events:none;z-index:30;display:flex;gap:8px;align-items:center;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1000px){.cols,.rep{grid-template-columns:1fr;gap:12px}.pipe{grid-template-columns:repeat(3,1fr)}.pipe div:nth-child(3){border-right:0}.pipe div:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:10;flex-direction:row;overflow-x:auto;border-right:0;border-top:1px solid var(--rule);background:#fff;padding:6px}
+  .logo,.navgap,.me,.nav .n{display:none}
+  .nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px}
+  .top{padding:12px 16px}.search{display:none}
+  main{padding:24px 16px 110px}
+  .gate{grid-template-columns:1fr;gap:14px}
+  .person{grid-template-columns:90px 1fr 70px}
+  .onb{grid-template-columns:80px 1fr}.onb small{grid-column:1/-1}
+  .wstep{grid-template-columns:36px 1fr}.wstep>*:nth-child(n+3){grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<nav id="nav"></nav>
-<main id="main"></main>
+  <aside class="side" id="side"></aside>
+  <div>
+    <header class="top">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="Search tasks, creators, brands" aria-label="Search"></label>
+      <div class="spacer"></div>
+      <button class="iconbtn" aria-label="Notifications" onclick="toast('3 new notifications')"><svg class="i"><use href="#i-bell"/></svg><span class="pip"></span></button>
+      <div class="av" id="meav"></div>
+    </header>
+    <main id="main"></main>
+  </div>
 </div>
-<div class="toast" id="toast"></div>
-<script>
-// All figures below are sample data for illustration, not real records.
-const SECTIONS=["Overview","Tasks","Workflows","Creators","Brands","Campaigns","Team","Reports","Settings"];
-const ROLES={founder:"Founder (Prajkta / Keshav)",coo:"COO (Sai)",employee:"Employee (Pranav)"};
-const S={view:"Overview",role:"founder",tab:"Today",sel:new Set(["Krishna","Avani","Shubham"]),issue:null,
- tasks:[
-  {id:1,t:"Design exclusive announcement post",who:"Pranav",due:"Today 6:00 PM",pri:"Urgent",st:"In progress",ctx:"Sakshi"},
-  {id:2,t:"Weekly carousel, first draft",who:"Pranav",due:"Tomorrow",pri:"High",st:"Not started",ctx:"Avani"},
-  {id:3,t:"Update media kit template",who:"Pranav",due:"Done 11:20 AM",pri:"Medium",st:"Submitted for review",ctx:"Internal"},
-  {id:4,t:"Research 20 qualified prospects",who:"Ashish",due:"Today 5:00 PM",pri:"High",st:"In progress",ctx:"Outreach"},
-  {id:5,t:"Collect media kit information",who:"Ashish",due:"Overdue 1 day",pri:"High",st:"Not started",ctx:"Samit"},
-  {id:6,t:"Review weekly operations report",who:"Sai",due:"Friday",pri:"Medium",st:"Not started",ctx:"Reports"}],
- creators:[
-  ["Krishna","Exclusive","Tech","48.2K","Pune","India 71%","18000","Active"],
-  ["Avani","Exclusive","Tech, coding","62.9K","Mumbai","India 68%","25000","Active"],
-  ["Shubham","Network","Tech","27.4K","Pune","India 80%","12000","Active"],
-  ["Samit","UGC","Lifestyle","12.1K","Nagpur","India 74%","6000","Prospect"]],
- steps:[
-  {n:"Onboard creator, create WhatsApp group, send confirmation email",o:"Prajkta",d:"Done 3 Dec",s:"done"},
-  {n:"Collect media kit information",o:"Ashish",d:"Done 5 Dec",s:"done"},
-  {n:"Design exclusive announcement post",o:"Pranav",d:"Due 6 Dec",s:"blocked",x:"Waiting for reference photos"},
-  {n:"Publish exclusive post, add link",o:"Sai",d:"Due 6 Dec",s:""},
-  {n:"Prepare and send media kit",o:"Pranav",d:"Due 8 Dec",s:""}],
- log:["5 Dec, 4:10 PM: Pranav raised an issue, waiting for reference photos.","5 Dec, 4:11 PM: Sai notified."]};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const tagCls=v=>({Urgent:"urgent",High:"high","Submitted for review":"review",Blocked:"blocked",Done:"done",Active:"active"}[v]||"");
-const tag=v=>`<span class="tag ${tagCls(v)}${/overdue/i.test(v)?" overdue":""}">${esc(v)}</span>`;
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
-const head=(h,s,a="")=>`<div class="head"><div><h1>${h}</h1><div class="sub">${s}</div></div><div>${a}</div></div><div class="note">Sample data for illustration</div>`;
-const kpi=(l,v,i,c="")=>`<div class="kpi ${c}"><span>${l}</span><b>${v}</b><i>${i}</i></div>`;
-const load=(n,p,t)=>`<div class="row"><b style="flex:0 0 70px">${n}</b><div class="bar"><div style="width:${p}%"></div></div><span style="flex:0 0 130px;text-align:right;color:var(--mute);font-size:13px">${t}</span></div>`;
-const open=S=>S.tasks.filter(t=>t.st!=="Approved");
+<div class="scrim" id="scrim" onclick="closeTask()"></div>
+<aside class="drawer" id="drawer" aria-label="Task details"></aside>
+<div class="toast" id="toast" role="status"></div>
 
-const V={
-Overview(){
- const emp=S.role==="employee",coo=S.role==="coo";
- if(emp)return V.Tasks();
- const k=coo?[kpi("Due today",5,"2 awaiting review"),kpi("Overdue",3,"2 owners","bad"),kpi("Blocked",1,"Media kit"),kpi("Awaiting review",2,"From Pranav")]
-  :[kpi("Active campaigns",4,"2 in execution"),kpi("Open tasks",23,"5 due today"),kpi("Overdue",3,"2 owners","bad"),kpi("Awaiting approval",2,"Daily task list")];
- return head("Overview",coo?"Operations view":"Founder view",`<button class="btn p" onclick="go('Tasks')">+ New task</button>`)+
- `<div class="grid">${k.join("")}</div>
- <div class="grid"><div class="card"><h3>Team workload</h3>${load("Sai",50,"6 open, 0 overdue")}${load("Ashish",75,"9 open, 2 overdue")}${load("Pranav",66,"8 open, 1 overdue")}</div>
- <div class="card"><h3>${coo?"Needs your attention":"Awaiting your approval"}</h3>
-  <div class="row"><div>Daily task list, Monday<small>Both founders must approve</small></div><button class="btn" onclick="toast('Opened for review')">Review</button></div>
-  <div class="row"><div>Creator weekly reports<small>4 reports ready to review</small></div><button class="btn" onclick="go('Reports')">Review</button></div>
-  <div class="row"><div>Escalated issue: media kit<small>Raised by Pranav</small></div><button class="btn" onclick="go('Workflows')">Review</button></div></div></div>
- <div class="card"><h3>Creator onboarding in progress</h3>
-  <div class="row"><div style="flex:1"><b>Sakshi</b> <span class="note">2 of 5 steps</span><div class="bar" style="margin:6px 0"><div style="width:40%"></div></div><small>Next: exclusive post design</small></div></div>
-  <div class="row"><div style="flex:1"><b>Samit</b> <span class="note">4 of 5 steps</span><div class="bar" style="margin:6px 0"><div style="width:80%"></div></div><small>Next: media kit</small></div></div></div>`;
-},
-Tasks(){
- const emp=S.role==="employee",list=S.tasks.filter(t=>!emp||t.who==="Pranav");
- const f=emp?list.filter(t=>S.tab==="Today"?!/Tomorrow/.test(t.due):S.tab==="Upcoming"?/Tomorrow/.test(t.due):/Done/.test(t.due)||t.st==="Submitted for review"):list;
- const tabs=emp?`<div class="tabs">${["Today","Upcoming","Completed"].map(x=>`<button class="btn ${S.tab===x?"on":""}" onclick="S.tab='${x}';render()">${x}</button>`).join("")}</div>`:"";
- return head(emp?"My tasks":"Tasks",emp?"Pranav, Graphics":"All tasks, priorities and review status",emp?"":`<button class="btn p" onclick="toast('Task form opens here')">+ New task</button>`)+tabs+
- `<div class="card scroll"><table><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr>
- ${f.map(t=>`<tr><td><b>${esc(t.t)}</b><br><small class="note">${esc(t.ctx)}</small></td><td>${t.who}</td><td>${tag(t.due)}</td><td>${tag(t.pri)}</td><td>${tag(t.st)}</td>
- <td>${S.issue===t.id?`<div class="issue"><input id="iss" placeholder="Describe the issue"><button class="btn p" onclick="flag(${t.id})">Submit issue</button><button class="btn" onclick="S.issue=null;render()">Cancel</button></div>`:`<button class="btn" onclick="S.issue=${t.id};render()">Flag an issue</button>`}</td></tr>`).join("")||`<tr><td colspan="6" class="note">Nothing here.</td></tr>`}</table></div>
- <div class="note">Raising an issue marks the task as blocked and notifies Sai. Ticking a task off sends it to Sai for review.</div>`;
-},
-Workflows(){
- const done=S.steps.filter(s=>s.s==="done").length;
- return head("Creator onboarding: Sakshi","Workflow started 3 Dec")+
- `<div class="card"><h3>Progress: ${done} of 5 steps done</h3><div class="bar" style="margin:8px 0 6px"><div style="width:${done*20}%"></div></div>
- ${S.steps.map((s,i)=>`<div class="step"><div class="dot ${s.s}">${s.s==="done"?"✓":i+1}</div><div style="flex:1"><b>${i+1}. ${s.n}</b><div class="note">${s.o}, ${s.d}</div></div>${s.s==="blocked"?tag("Blocked: "+s.x):s.s==="done"?tag("Done"):tag("Not started")}</div>`).join("")}</div>
- <div class="card"><h3>Step 3 history</h3>${S.log.map(l=>`<div class="row">${esc(l)}</div>`).join("")}</div>
- <div class="card"><h3>Workflow builder <span class="note">(admin only)</span></h3><div class="note">Deadlines count from the creator's exclusivity date.</div>
- ${[["Onboard creator, WhatsApp group, confirmation email","Prajkta","Within 24 hours"],["Design exclusive announcement post","Pranav","2 days after exclusivity"],["Publish post and record link","Sai","2 days after exclusivity"],["Collect media kit information","Ashish","4 days after exclusivity"],["Prepare and send media kit","Pranav","4 days after exclusivity"]].map((r,i)=>`<div class="row"><div><b>Step ${i+1}</b> ${r[0]}<small>Owner ${r[1]} · Deadline ${r[2]}</small></div><button class="btn" onclick="toast('Editing is not wired up yet')">Edit</button></div>`).join("")}</div>`;
-},
-Creators(){
- const c=S.creators;
- return head("Creators","Roster",`<button class="btn" onclick="toast('Sheet import not connected yet')">Import sheet</button> <button class="btn p" onclick="toast('Add creator form opens here')">+ Add creator</button>`)+
- `<div class="card scroll"><table><tr><th></th><th>Creator</th><th>Type</th><th>Niche</th><th>Followers</th><th>Location</th><th>Audience</th><th>Commercials</th><th>Status</th></tr>
- ${c.map(r=>`<tr><td><input type="checkbox" ${S.sel.has(r[0])?"checked":""} onchange="pick('${r[0]}')"></td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>₹${(+r[6]).toLocaleString("en-IN")}<br><small class="note">1 Reel + 1 month ad rights</small></td><td>${tag(r[7])}</td></tr>`).join("")}</table>
- <div class="note" style="margin-top:12px">Commercials are package rates (1 Reel plus 1 month of ad rights), not standalone reel fees.</div></div>
- <div class="card"><div class="row" style="border:0"><div><b>${S.sel.size} creators selected</b><small>For campaign: Spring launch</small></div><button class="btn p" onclick="exportCsv()">Export to CSV</button></div></div>`;
-},
-Brands:()=>soon("Brands","Existing brand dashboard goes here after the Phase 0 audit. No features are removed before that."),
-Campaigns:()=>soon("Campaigns","Stages: enquiry, discussion, shortlisting, negotiation, confirmed, execution, review, posted, invoiced, paid, closed."),
-Team(){return head("Team","Workload by person")+`<div class="card">${load("Sai",50,"COO · 6 open")}${load("Ashish",75,"Business Outreach · 9 open")}${load("Pranav",66,"Graphics · 8 open")}</div><div class="note">Workload reflects open task counts only, not quality or complexity.</div>`},
-Reports(){return head("Reports","Weekly reporting")+`<div class="grid"><div class="card"><h3>Employee reports</h3><div class="row"><div>Pranav<small>Draft compiled Saturday</small></div>${tag("Review")}</div><div class="row"><div>Ashish<small>Draft compiled Saturday</small></div>${tag("Review")}</div></div>
- <div class="card"><h3>Creator reports</h3><div class="row"><div>4 reports ready<small>Founders approve Sunday, send Monday</small></div><button class="btn" onclick="toast('Preview opens here')">Preview</button></div></div></div><div class="note">Reports are compiled from recorded activity only. No scores are invented.</div>`},
-Settings:()=>soon("Settings","Users, permissions, notification preferences and report schedule.")
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M15 4v8a5 5 0 0 1-10 0v-1"/><path d="M5 11l-2 2M5 11l2 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5 3-3M8 15.5h8"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-camp" viewBox="0 0 24 24"><path d="M4 14V9l12-5v15L4 14z"/><path d="M8 15.5V20"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5M9 9h3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+</svg>
+
+<script>
+/* Sample data for illustration. Not real records. */
+const TODAY=new Date();
+const fmt=(d,o)=>d.toLocaleDateString("en-IN",o);
+const PEOPLE={Prajkta:{ini:"PW",role:"Co-founder, CBO"},Keshav:{ini:"K",role:"Co-founder, CEO"},Sai:{ini:"S",role:"COO"},Ashish:{ini:"A",role:"Business Outreach"},Pranav:{ini:"P",role:"Graphics"}};
+const ROLES={founder:{label:"Prajkta (Founder)",me:"Prajkta"},coo:{label:"Sai (COO)",me:"Sai"},employee:{label:"Pranav (Graphics)",me:"Pranav"}};
+const STATUS={todo:["Not started",""],progress:["In progress","progress"],blocked:["Blocked","blocked"],review:["Submitted for review","review"],changes:["Changes requested","changes"],done:["Approved","done"]};
+
+const S={view:"Overview",role:"founder",filter:"all",ctype:"All",tab:"Today",issue:null,open:null,q:"",
+ approvals:{Prajkta:false,Keshav:true},
+ sel:new Set(["Krishna","Avani","Shubham"]),
+ tasks:[
+  {id:101,t:"Design exclusive announcement post",who:"Pranav",due:0,time:"6:00 PM",pri:"Urgent",st:"progress",link:"Sakshi, onboarding",dod:"Square and story versions in Hook's template, creator handle tagged, approved by Sai before 6 PM.",by:"Prajkta"},
+  {id:102,t:"Weekly carousel, first draft",who:"Pranav",due:1,pri:"High",st:"todo",link:"Avani, weekly carousel",dod:"7–9 slides, first draft shared for D-1 review.",by:"Sai"},
+  {id:103,t:"Update media kit template",who:"Pranav",due:0,pri:"Medium",st:"review",link:"Internal",dod:"New template with audience and rate sections; editable Figma file linked.",by:"Keshav"},
+  {id:104,t:"Research 20 qualified prospects",who:"Ashish",due:0,time:"5:00 PM",pri:"High",st:"progress",link:"Outreach",dod:"20 brands added to the lead sheet with contact, category and context note.",by:"Keshav"},
+  {id:105,t:"Collect media kit information",who:"Ashish",due:-1,pri:"High",st:"todo",link:"Samit, onboarding",dod:"Audience split, top posts, past brands and rates handed to Pranav.",by:"Prajkta"},
+  {id:106,t:"Follow up with 6 agency leads",who:"Ashish",due:-2,pri:"Medium",st:"blocked",link:"Outreach",dod:"Replies logged against each lead.",by:"Keshav",block:"Waiting on rate card from Keshav"},
+  {id:107,t:"Publish Krishna's exclusive post",who:"Sai",due:0,pri:"High",st:"todo",link:"Krishna, onboarding",dod:"Post live on Hook's page; link recorded on the creator record.",by:"Prajkta"},
+  {id:108,t:"Review Shubham carousel",who:"Sai",due:2,pri:"Medium",st:"todo",link:"Shubham, weekly carousel",dod:"Feedback recorded; approve or request changes.",by:"Sai"},
+  {id:109,t:"Brand deck refresh",who:"Pranav",due:4,pri:"Low",st:"changes",link:"Internal",dod:"Updated case studies and logos.",by:"Keshav"},
+  {id:110,t:"Shubham weekly carousel",who:"Pranav",due:-1,pri:"High",st:"done",link:"Shubham, weekly carousel",dod:"Delivered on schedule.",by:"Sai"}],
+ creators:[
+  {n:"Krishna",type:"Exclusive",niche:"Tech",f:"48.2K",loc:"Pune",aud:"India 71%",rate:18000,st:"Active"},
+  {n:"Avani",type:"Exclusive",niche:"Tech, coding",f:"62.9K",loc:"Mumbai",aud:"India 68%",rate:25000,st:"Active"},
+  {n:"Shubham",type:"Network",niche:"Tech",f:"27.4K",loc:"Pune",aud:"India 80%",rate:12000,st:"Active"},
+  {n:"Rahul",type:"Exclusive",niche:"Finance",f:"91.5K",loc:"Bengaluru",aud:"India 77%",rate:32000,st:"Active"},
+  {n:"Sakshi",type:"Exclusive",niche:"Lifestyle",f:"33.0K",loc:"Pune",aud:"India 82%",rate:14000,st:"Onboarding"},
+  {n:"Samit",type:"UGC",niche:"Lifestyle",f:"12.1K",loc:"Nagpur",aud:"India 74%",rate:6000,st:"Prospect"}],
+ steps:[
+  {n:"Onboard creator, create WhatsApp group, send confirmation email",o:"Prajkta",day:"Within 24 hours",when:"Done 3 Dec",s:"d"},
+  {n:"Collect media kit information",o:"Ashish",day:"Day 4",when:"Done 5 Dec",s:"d"},
+  {n:"Design exclusive announcement post",o:"Pranav",day:"Day 2",when:"Due 6 Dec",s:"b",x:"Waiting for reference photos"},
+  {n:"Publish exclusive post and record the link",o:"Sai",day:"Day 2",when:"Due 6 Dec",s:""},
+  {n:"Prepare and send media kit",o:"Pranav",day:"Day 4",when:"Due 8 Dec",s:""}]
 };
-function soon(h,s){return head(h,s)+`<div class="card"><div class="note">Not built yet. Planned for a later phase.</div></div>`}
-function go(v){S.view=v;render()}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=(n,c="")=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const av=n=>`<span class="av" title="${n}">${PEOPLE[n]?.ini||n[0]}</span>`;
+const me=()=>ROLES[S.role].me;
+const isLate=t=>t.due<0&&t.st!=="done";
+const dueText=t=>{if(t.st==="done")return "Done";if(t.due<0)return `${-t.due} day${t.due<-1?"s":""} late`;if(t.due===0)return "Today"+(t.time?", "+t.time:"");if(t.due===1)return "Tomorrow";const d=new Date(TODAY);d.setDate(d.getDate()+t.due);return fmt(d,{weekday:"short",day:"numeric",month:"short"})};
+const due=t=>`<span class="due ${isLate(t)?"late":t.due===0&&t.st!=="done"?"today":""}">${dueText(t)}</span>`;
+const st=t=>`<span class="st ${STATUS[t.st][1]}">${STATUS[t.st][0]}</span>`;
+const pri=p=>`<span class="pri ${p}">${p}</span>`;
+let tt;function toast(m){const e=$("#toast");e.innerHTML=ic("check")+esc(m);e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2400)}
+const sample=`<span class="sample">${ic("eye")}Sample data</span>`;
+const ph=(h,p,a="")=>`<div class="ph"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}${sample}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${a}</div></div>`;
+const sh=(h,s="")=>`<div class="sh"><h3>${h}</h3><span>${s}</span></div>`;
+
+function counts(list=S.tasks){return{late:list.filter(isLate).length,blocked:list.filter(t=>t.st==="blocked").length,review:list.filter(t=>t.st==="review").length,today:list.filter(t=>t.due===0&&t.st!=="done").length,open:list.filter(t=>t.st!=="done").length}}
+
+/* ---------- views ---------- */
+const V={};
+V.Overview=()=>{
+ if(S.role==="employee")return V.Tasks();
+ const c=counts(),coo=S.role==="coo",ap=S.approvals,both=ap.Prajkta&&ap.Keshav;
+ const dateLine=fmt(TODAY,{weekday:"long",day:"numeric",month:"long"});
+ const hero=coo
+  ?`${c.today} tasks are due today. <button class="bad" onclick="setFilter('late')">${c.late} are late</button>, <button class="bad" onclick="setFilter('blocked')">${c.blocked} blocked</button> and <button onclick="setFilter('review')">${c.review} waiting</button> for your review.`
+  :`<button class="bad" onclick="setFilter('late')">${c.late} tasks are late</button> and tomorrow's list needs <button onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">${both?"no more":"your"} approval</button>. <span class="q">Everything else is on track.</span>`;
+ const people=["Sai","Ashish","Pranav"].map(n=>{
+  const l=S.tasks.filter(t=>t.who===n),k=x=>l.filter(x).length,tot=l.length||1;
+  const seg=[["k-done",k(t=>t.st==="done")],["k-prog",k(t=>t.st==="progress")],["k-rev",k(t=>t.st==="review"||t.st==="changes")],["k-late",k(t=>isLate(t)||t.st==="blocked")],["k-todo",k(t=>t.st==="todo"&&!isLate(t))]];
+  const late=k(isLate);
+  return `<div class="person"><div><b>${n}</b><small>${PEOPLE[n].role}</small></div><div class="stack">${seg.filter(s=>s[1]).map(s=>`<i class="${s[0]}" style="flex:${s[1]}"></i>`).join("")}</div><div class="cnt">${k(t=>t.st!=="done")} open${late?`<em>${late} late</em>`:""}</div></div>`}).join("");
+ const att=coo?[
+   ["late","alert","Collect media kit information","Ashish, 1 day late. Pranav's media kit for Samit depends on it.","Reassign"],
+   ["late","flag","Follow up with 6 agency leads","Ashish flagged a blocker: waiting on rate card from Keshav.","Escalate"],
+   ["hold","clock","Update media kit template","Pranav submitted it for review this morning.","Review"]]
+  :[["hold","list","Tomorrow's task list","14 tasks for 3 people. Keshav has approved.","Approve"],
+   ["late","flag","Escalated: Samit's media kit","Raised by Sai. Ashish's input is a day late.","Open"],
+   ["","report","Creator weekly reports","4 reports compiled. They go out Monday once approved.","Review"]];
+ return `<div class="date">${dateLine}</div>
+ <h1 class="brief">${hero}</h1>${sample}
+ <section class="gate" id="gate" aria-label="Daily task list approval">
+  <div class="clock"><b>9:00</b><span>Publishes to My tasks</span></div>
+  <div><h2>Tomorrow's task list ${both?"is approved":"is waiting on approval"}</h2><p>${both?"It goes out to each person's My tasks at 9:00 AM IST.":"Both founders must approve before it can go out to the team."}</p>
+   <div class="signers">${["Prajkta","Keshav"].map(n=>`<div class="signer ${ap[n]?"ok":""}">${ap[n]?`<span class="av">${ic("check")}</span>`:av(n)}<div>${n}<small>${ap[n]?"Approved":"Not yet approved"}</small></div></div>`).join("")}</div></div>
+  <div>${S.role==="founder"&&!ap.Prajkta?`<button class="btn go" onclick="approve()">Approve list</button>`:`<button class="btn" onclick="go('Tasks')">View 14 tasks</button>`}</div>
+ </section>
+ <div class="cols">
+  <div>
+   <div class="sec">${sh("Team workload",`${c.open} open tasks`)}${people}
+    <div class="legend"><span><i class="k-done"></i>Approved</span><span><i class="k-prog"></i>In progress</span><span><i class="k-rev"></i>In review</span><span><i class="k-late"></i>Late or blocked</span><span><i class="k-todo"></i>Not started</span></div></div>
+   <div class="sec">${sh("Creator onboarding","Deadlines count from the exclusivity date")}
+    ${[["Sakshi",["d","d","b","",""],"Exclusive post is blocked on photos"],["Samit",["d","d","d","d","n"],"Media kit due in 2 days"],["Rahul",["d","n","","",""],"Media kit info with Ashish"]].map(r=>`<div class="onb"><b>${r[0]}</b><div class="segs">${r[1].map(s=>`<i class="${s}"></i>`).join("")}</div><small>${r[2]}</small></div>`).join("")}
+   </div>
+  </div>
+  <div>
+   <div class="sec">${sh(coo?"Needs you":"Waiting on you",att.length+" items")}
+    ${att.map(a=>`<div class="item"><span class="ic ${a[0]}">${ic(a[1])}</span><div class="body"><b>${a[2]}</b><p>${a[3]}</p></div><button class="btn sm" onclick="${a[4]==="Approve"?"approve()":a[4]==="Review"&&coo?"openTask(103)":`toast('${a[4]}: opened')`}">${a[4]}</button></div>`).join("")}
+   </div>
+   <div class="sec">${sh("Campaigns by stage","11 live")}
+    <div class="pipe">${[["Enquiry",3],["Shortlisting",2],["Negotiation",2],["Execution",2],["Content review",1],["Invoiced",1]].map((p,i)=>`<div class="${i===3?"hot":""}"><b>${p[1]}</b><span>${p[0]}</span></div>`).join("")}</div>
+   </div>
+  </div>
+ </div>`;
+};
+
+V.Tasks=()=>{
+ const emp=S.role==="employee";
+ if(emp)return myTasks();
+ const q=S.q.toLowerCase();
+ const F={all:["All",()=>true],late:["Late",isLate],blocked:["Blocked",t=>t.st==="blocked"],review:["In review",t=>t.st==="review"],today:["Due today",t=>t.due===0&&t.st!=="done"],done:["Approved",t=>t.st==="done"]};
+ const list=S.tasks.filter(F[S.filter][1]).filter(t=>!q||(t.t+t.who+t.link).toLowerCase().includes(q)).sort((a,b)=>(a.st==="done")-(b.st==="done")||a.due-b.due);
+ return ph("Tasks","Everything the team is working on, earliest deadline first.",`<button class="btn primary" onclick="toast('New task form opens here')">${ic("plus")}New task</button>`)+
+ `<div class="toolbar"><div class="seg" role="tablist">${Object.entries(F).map(([k,v])=>`<button class="${S.filter===k?"on":""}" onclick="setFilter('${k}')">${v[0]}<span class="c">${S.tasks.filter(v[1]).length}</span></button>`).join("")}</div></div>
+ <div class="tw"><table><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+ ${list.map(t=>`<tr class="click" tabindex="0" onclick="openTask(${t.id})" onkeydown="if(event.key==='Enter')openTask(${t.id})"><td><div class="t">${esc(t.t)}</div><div class="sub">${esc(t.link)}</div></td><td><div class="who">${av(t.who)}${t.who}</div></td><td>${due(t)}</td><td>${pri(t.pri)}</td><td>${st(t)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">No tasks match this filter. <button class="link" onclick="setFilter('all')">Show all tasks</button></td></tr>`}
+ </tbody></table></div>`;
+};
+
+function myTasks(){
+ const mine=S.tasks.filter(t=>t.who===me());
+ const T={Today:t=>t.due<=0&&t.st!=="done",Upcoming:t=>t.due>0&&t.st!=="done",Completed:t=>t.st==="done"};
+ const list=mine.filter(T[S.tab]);
+ const doneToday=mine.filter(t=>t.due<=0&&(t.st==="review"||t.st==="done")).length,totToday=mine.filter(t=>t.due<=0).length;
+ return ph("My tasks",`${me()}, ${PEOPLE[me()].role}. ${doneToday} of ${totToday} of today's tasks sent for review.`)+
+ `<div class="toolbar"><div class="seg">${Object.keys(T).map(k=>`<button class="${S.tab===k?"on":""}" onclick="S.tab='${k}';render()">${k}<span class="c">${mine.filter(T[k]).length}</span></button>`).join("")}</div></div>
+ <div style="border-top:1px solid var(--ink)">${list.map(t=>{const sent=t.st==="review"||t.st==="done";return `<div class="mytask ${sent?"sent":""}">
+  <button class="tick ${sent?"on":""}" aria-label="${sent?"Sent for review":"Send for review"}" onclick="submitTask(${t.id})" ${sent?"disabled":""}>${sent?ic("check"):""}</button>
+  <div><h4>${esc(t.t)}</h4><div class="meta">${due(t)}${pri(t.pri)}${st(t)}<span>${esc(t.link)}</span></div>
+   <div class="dod"><b>Done means:</b> ${esc(t.dod)}</div>
+   ${t.st==="blocked"?`<div class="blockednote">${ic("flag")}${esc(t.block)}</div>`:""}
+   ${S.issue===t.id?`<div class="issue"><input id="iss" placeholder="What's stopping you? Sai will see this." aria-label="Describe the issue"><button class="btn primary" onclick="flag(${t.id})">Flag issue</button><button class="btn" onclick="S.issue=null;render()">Cancel</button></div>`:""}
+  </div>
+  <div>${!sent&&t.st!=="blocked"&&S.issue!==t.id?`<button class="btn sm" onclick="S.issue=${t.id};render();$('#iss').focus()">${ic("flag")}Flag issue</button>`:""}</div>
+ </div>`}).join("")||`<div class="empty">${S.tab==="Today"?"You're clear for today. Check Upcoming for what's next.":"Nothing here yet."}</div>`}</div>
+ <p class="foot">Tick a task to send it to Sai for review. Flagging an issue marks the task as blocked and tells Sai right away.</p>`;
+}
+
+V.Workflows=()=>{
+ const d=S.steps.filter(s=>s.s==="d").length;
+ return ph("Creator onboarding: Sakshi",`Became exclusive on 3 Dec. ${d} of 5 steps done.`,`<button class="btn" onclick="toast('Step reassigned')">Reassign step</button><button class="btn" onclick="toast('Template editor opens here')">Edit template</button>`)+
+ `<div style="border-top:1px solid var(--ink)"></div>
+ ${S.steps.map((s,i)=>`<div class="wstep"><span class="stepn ${s.s}">${s.s==="d"?ic("check"):i+1}</span><div><b>${s.n}</b>${s.x?`<small style="color:var(--late)">${s.x}</small>`:""}</div><div class="who">${av(s.o)}${s.o}</div><div><span class="st ${s.s==="d"?"done":s.s==="b"?"blocked":""}">${s.when}</span><small style="color:var(--muted);font-size:12px">${s.day}</small></div></div>`).join("")}
+ <div class="cols" style="margin-top:44px"><div class="sec">${sh("Step 3 history")}<div class="hist" style="margin-top:14px">
+  <div>Pranav flagged an issue: waiting for reference photos from Sakshi.<span>5 Dec, 4:10 PM</span></div>
+  <div>Sai was notified.<span>5 Dec, 4:11 PM</span></div>
+  <div>Prajkta asked Sakshi for photos on WhatsApp.<span>5 Dec, 6:30 PM</span></div></div></div>
+ <div class="sec">${sh("Other workflows")}${["Samit, 4 of 5 done","Rahul, 1 of 5 done"].map(x=>`<div class="item"><span class="ic">${ic("flow")}</span><div class="body"><b>${x.split(",")[0]}</b><p>${x.split(", ")[1]}</p></div><button class="btn sm" onclick="toast('Opened')">Open</button></div>`).join("")}</div></div>`;
+};
+
+V.Creators=()=>{
+ const types=["All","Exclusive","Network","UGC"],q=S.q.toLowerCase();
+ const list=S.creators.filter(c=>(S.ctype==="All"||c.type===S.ctype)&&(!q||(c.n+c.niche+c.loc).toLowerCase().includes(q)));
+ return ph("Creators",`${S.creators.length} creators on the roster.`,`<button class="btn" onclick="toast('Sheet import is not connected yet')">Import sheet</button><button class="btn primary" onclick="toast('Add creator form opens here')">${ic("plus")}Add creator</button>`)+
+ `<div class="toolbar"><div class="seg">${types.map(t=>`<button class="${S.ctype===t?"on":""}" onclick="S.ctype='${t}';render()">${t}<span class="c">${t==="All"?S.creators.length:S.creators.filter(c=>c.type===t).length}</span></button>`).join("")}</div></div>
+ <div class="tw"><table><thead><tr><th style="width:36px"><input type="checkbox" aria-label="Select all" ${list.length&&list.every(c=>S.sel.has(c.n))?"checked":""} onchange="selAll(this.checked)"></th><th>Creator</th><th>Type</th><th>Niche</th><th class="num">Followers</th><th>Location</th><th>Audience</th><th class="num">Package rate</th><th>Status</th></tr></thead><tbody>
+ ${list.map(c=>`<tr><td><input type="checkbox" aria-label="Select ${c.n}" ${S.sel.has(c.n)?"checked":""} onchange="pick('${c.n}')"></td><td><div class="who">${av(c.n)}<span class="t">${c.n}</span></div></td><td>${c.type}</td><td>${c.niche}</td><td class="num">${c.f}</td><td>${c.loc}</td><td>${c.aud}</td><td class="num">₹${c.rate.toLocaleString("en-IN")}</td><td><span class="st ${c.st==="Active"?"done":c.st==="Onboarding"?"progress":""}">${c.st}</span></td></tr>`).join("")||`<tr><td colspan="9" class="empty">No creators match.</td></tr>`}
+ </tbody></table></div>
+ <p class="foot">Package rate covers 1 Reel plus 1 month of ad rights. It is not a standalone reel fee. Followers refresh daily at 6:00 AM.</p>
+ ${S.sel.size?`<div class="selbar"><div><b>${S.sel.size} selected</b> <small>for Spring launch</small></div><div class="spacer"></div><button class="btn sm" style="background:none;color:#fff;border-color:#555" onclick="S.sel.clear();render()">Clear</button><button class="btn sm go" onclick="exportCsv()">${ic("down")}Export to CSV</button></div>`:""}`;
+};
+
+V.Brands=()=>ph("Brands","Relationship status and next follow-ups.",`<button class="btn primary" onclick="toast('Add brand form opens here')">${ic("plus")}Add brand</button>`)+
+ `<div class="tw"><table><thead><tr><th>Brand</th><th>Category</th><th>Owner</th><th>Status</th><th>Last contact</th><th>Next step</th></tr></thead><tbody>
+ ${[["Notion-style tools co.","Productivity","Keshav","In discussion","2 days ago","Send creator shortlist"],["Fintech app","Finance","Keshav","Negotiation","Yesterday","Confirm rates for Rahul"],["D2C skincare","Beauty","Prajkta","Enquiry","Today","Reply to brief"],["Edtech platform","Education","Ashish","Prospect","5 days ago","First outreach"],["Gadget retailer","Electronics","Keshav","Confirmed","Last week","Collect content brief"]].map(b=>`<tr><td class="t">${b[0]}</td><td>${b[1]}</td><td><div class="who">${av(b[2])}${b[2]}</div></td><td><span class="st ${b[3]==="Confirmed"?"done":b[3]==="Negotiation"?"review":"progress"}">${b[3]}</span></td><td>${b[4]}</td><td>${b[5]}</td></tr>`).join("")}
+ </tbody></table></div><p class="foot">The existing brand dashboard will be moved in here after it's audited. Nothing from it gets removed in the move.</p>`;
+
+V.Campaigns=()=>{
+ const lanes=[["Enquiry",[["Skincare launch","D2C skincare",["Sakshi"]],["Back to school","Edtech platform",[]],["Budget app","Fintech app",[]]]],["Shortlisting",[["Spring launch","Gadget retailer",["Krishna","Avani","Shubham"]],["Diwali sale","Gadget retailer",["Rahul"]]]],["Negotiation",[["Card launch","Fintech app",["Rahul"]],["Productivity week","Tools co.",["Avani"]]]],["Execution",[["Phone review","Gadget retailer",["Krishna"]],["Coding course","Edtech platform",["Avani"]]]],["Content review",[["App walkthrough","Tools co.",["Shubham"]]]],["Invoiced",[["Festive haul","D2C skincare",["Sakshi"]]]]];
+ return ph("Campaigns","From first enquiry to payment.",`<button class="btn primary" onclick="toast('New campaign form opens here')">${ic("plus")}New campaign</button>`)+
+ `<div class="board">${lanes.map(l=>`<div class="lane"><h4>${l[0]}<span>${l[1].length}</span></h4>${l[1].map(c=>`<div class="camp"><b>${c[0]}</b><small>${c[1]}</small>${c[2].length?`<div class="chips">${c[2].map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}</div>`).join("")}</div>`).join("")}</div>`;
+};
+
+V.Team=()=>ph("Team","Who's doing what this week.")+
+ `<div class="tw"><table><thead><tr><th>Person</th><th>Role</th><th>Reports to</th><th class="num">Open</th><th class="num">Late</th><th class="num">In review</th><th class="num">Approved this week</th></tr></thead><tbody>
+ ${[["Prajkta","—"],["Keshav","—"],["Sai","Founders"],["Ashish","Founders"],["Pranav","Sai"]].map(([n,r])=>{const l=S.tasks.filter(t=>t.who===n);return `<tr><td><div class="who">${av(n)}<span class="t">${n}</span></div></td><td>${PEOPLE[n].role}</td><td>${r}</td><td class="num">${l.filter(t=>t.st!=="done").length}</td><td class="num" style="${l.filter(isLate).length?"color:var(--late);font-weight:600":""}">${l.filter(isLate).length}</td><td class="num">${l.filter(t=>t.st==="review").length}</td><td class="num">${l.filter(t=>t.st==="done").length}</td></tr>`}).join("")}
+ </tbody></table></div><p class="foot">These are task counts only. They don't account for how complex or how good the work was, so read them alongside Sai's review notes.</p>`;
+
+V.Reports=()=>ph("Reports","Week of 7 to 13 December. Compiled Saturday, founders approve Sunday, creator reports go out Monday.",`<button class="btn" onclick="toast('PDF export started')">${ic("down")}Export PDF</button><button class="btn primary" onclick="toast('Report approved')">Approve report</button>`)+
+ `<div class="rep"><div class="sec">${sh("Recorded this week","From task history")}
+  ${[["Tasks assigned",31],["Approved",22],["Still open",9],["Late at week end",3],["Sent back for changes",4],["Blocked, needs support",1]].map(f=>`<div class="fact"><span>${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div>
+ <div class="sec">${sh("Sai's notes","Observations, not system data")}
+  <div class="obs" style="margin-top:14px"><h5>Bottleneck</h5>Media kit work keeps waiting on creator information. Ashish's step needs a clear handoff time.</div>
+  <div class="obs" style="margin-top:10px"><h5>Needs a founder decision</h5>Rate card for agency follow-ups. Ashish has been blocked since Thursday.</div></div></div>
+ <div class="sec">${sh("Creator reports","4 ready")}${["Krishna","Avani","Shubham","Rahul"].map((n,i)=>`<div class="item"><span class="ic">${ic("report")}</span><div class="body"><b>${n}</b><p>${[3,5,1,0][i]} inbound, ${[6,4,2,3][i]} outbound${[3,5,1,0][i]===0?". No new inbound brand activity this week.":""}</p></div><button class="btn sm" onclick="toast('Preview opened')">Preview</button></div>`).join("")}</div>`;
+
+V.Settings=()=>ph("Settings","Who can see and change what.")+
+ `<div class="tw"><table class="mx"><thead><tr><th>Permission</th><th>Founders</th><th>COO</th><th>Employees</th><th>Editors</th><th>Creators</th></tr></thead><tbody>
+ ${[["Create tasks",1,1,0,0,0],["Approve daily task list",1,0,0,0,0],["Review submitted work",1,1,0,0,0],["See creator rates",1,0,0,0,0],["See company-wide dashboards",1,1,0,0,0],["Upload deliverables",1,1,1,1,0],["See own reports",1,1,1,0,1]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v?"yes":"no"}">${v?ic("check"):"—"}</td>`).join("")}</tr>`).join("")}
+ </tbody></table></div>`;
+
+/* ---------- drawer ---------- */
+function openTask(id){
+ const t=S.tasks.find(x=>x.id===id);S.open=id;
+ const canReview=S.role!=="employee"&&t.st==="review";
+ $("#drawer").innerHTML=`<div class="dh"><div><h2>${esc(t.t)}</h2><div class="meta">${st(t)}${pri(t.pri)}</div></div><button class="iconbtn" aria-label="Close" onclick="closeTask()">${ic("x")}</button></div>
+ <div class="db"><dl class="kv"><dt>Owner</dt><dd><div class="who">${av(t.who)}${t.who}</div></dd><dt>Due</dt><dd>${due(t)}</dd><dt>Linked to</dt><dd>${esc(t.link)}</dd><dt>Created by</dt><dd>${t.by}</dd></dl>
+ <div><h5>Done means</h5><div class="dod" style="margin:0">${esc(t.dod)}</div></div>
+ ${t.block?`<div><h5>Blocker</h5><div class="blockednote" style="margin:0">${ic("flag")}${esc(t.block)}</div></div>`:""}
+ <div><h5>History</h5><div class="hist"><div>Created by ${t.by}<span>Monday, 9:12 AM</span></div><div>Assigned to ${t.who} by Sai<span>Monday, 9:40 AM</span></div>${t.st!=="todo"?`<div>${STATUS[t.st][0]}<span>Today</span></div>`:""}</div></div></div>
+ <div class="df">${canReview?`<button class="btn" onclick="review(${id},'changes')">Request changes</button><button class="btn primary" onclick="review(${id},'done')">Approve</button>`:`<button class="btn" onclick="closeTask()">Close</button>`}</div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer .iconbtn").focus();
+}
+function closeTask(){S.open=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+function review(id,s){S.tasks.find(x=>x.id===id).st=s;closeTask();render();toast(s==="done"?"Approved":"Changes requested")}
+
+/* ---------- actions ---------- */
+function go(v){S.view=v;S.q="";$("#q").value="";render();window.scrollTo(0,0)}
+function setFilter(f){S.filter=f;S.view="Tasks";render();window.scrollTo(0,0)}
+function approve(){S.approvals.Prajkta=true;render();toast("Approved. Tomorrow's list goes out at 9:00 AM.")}
 function pick(n){S.sel.has(n)?S.sel.delete(n):S.sel.add(n);render()}
-function flag(id){const v=$("#iss").value.trim();if(!v)return toast("Describe the issue first");const t=S.tasks.find(x=>x.id===id);t.st="Blocked";S.issue=null;toast("Issue raised. Sai notified.");render()}
-function exportCsv(){const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(r=>S.sel.has(r[0])));
- const b=new Blob([rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="creators.csv";a.click();toast("Exported")}
+function selAll(on){S.creators.filter(c=>S.ctype==="All"||c.type===S.ctype).forEach(c=>on?S.sel.add(c.n):S.sel.delete(c.n));render()}
+function submitTask(id){const t=S.tasks.find(x=>x.id===id);t.st="review";render();toast("Sent to Sai for review")}
+function flag(id){const v=$("#iss").value.trim();if(!v){$("#iss").focus();return}const t=S.tasks.find(x=>x.id===id);t.st="blocked";t.block=v;S.issue=null;render();toast("Issue flagged. Sai has been told.")}
+function exportCsv(){
+ const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate INR (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(c=>S.sel.has(c.n)).map(c=>[c.n,c.type,c.niche,c.f,c.loc,c.aud,c.rate,c.st]));
+ const b=new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="creators-spring-launch.csv";a.click();toast("Exported "+S.sel.size+" creators")}
+
+/* ---------- render ---------- */
+const NAV=[["Overview","home"],["Tasks","list"],["Workflows","flow"],["Creators","star"],["Brands","brand"],["Campaigns","camp"],0,["Team","team"],["Reports","report"],["Settings","gear"]];
 function render(){
- $("#nav").innerHTML=`<div class="brand">Hook OS</div>`+SECTIONS.map(s=>`<button class="${S.view===s?"on":""}" onclick="go('${s}')">${s}</button>`).join("")+
-  `<div class="role">View as<br><select onchange="S.role=this.value;render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v}</option>`).join("")}</select></div>`;
+ const emp=S.role==="employee",c=counts();
+ const nav=NAV.filter(n=>!emp||!n||["Tasks","Workflows"].includes(n[0]));
+ $("#side").innerHTML=`<div class="logo"><b>${ic("hook")}</b>Hook OS</div>`+
+  nav.map(n=>!n?`<div class="navgap"></div>`:`<button class="nav ${S.view===n[0]?"on":""}" onclick="go('${n[0]}')" ${S.view===n[0]?'aria-current="page"':""}>${ic(n[1])}${emp&&n[0]==="Tasks"?"My tasks":n[0]}${n[0]==="Tasks"&&!emp?`<span class="n">${c.open}</span>`:""}</button>`).join("")+
+  `<div class="me"><label for="role">Viewing as</label><select id="role" onchange="S.role=this.value;S.view=this.value==='employee'?'Tasks':'Overview';S.filter='all';render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v.label}</option>`).join("")}</select></div>`;
+ $("#meav").textContent=PEOPLE[me()].ini;
  $("#main").innerHTML=V[S.view]();
 }
+$("#q").addEventListener("input",e=>{S.q=e.target.value;if(!["Tasks","Creators"].includes(S.view))S.view="Tasks";render();$("#q").focus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open)closeTask();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
 render();
 </script>
 </body>
