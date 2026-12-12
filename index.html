@@ -34,7 +34,7 @@ button,input,select{font:inherit;color:inherit}
 svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* shell */
-.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 .side{border-right:1px solid var(--rule);padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:9px;padding:4px 10px 22px;font-weight:800;font-size:19px;letter-spacing:-.02em}
 .logo b{width:26px;height:26px;border-radius:7px;background:var(--signal);display:grid;place-items:center;color:#fff}
@@ -224,7 +224,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);cursor:point
 .selbar .ghost{background:none;color:var(--paper);border-color:color-mix(in srgb,var(--paper) 35%,transparent)}.selbar .ghost:hover{background:color-mix(in srgb,var(--paper) 12%,transparent)}
 .foot{font-size:13px;color:var(--muted);margin-top:14px;max-width:72ch}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:var(--r-s);opacity:0;transition:.2s;pointer-events:none;z-index:30;display:flex;gap:8px;align-items:center;font-weight:500}
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-12px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:var(--r-s);opacity:0;transition:.2s;pointer-events:none;z-index:30;display:flex;gap:8px;align-items:center;font-weight:500}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 .av{background:color-mix(in srgb,var(--hue,#888) 16%,var(--paper));color:color-mix(in srgb,var(--hue,#888) 80%,var(--ink))}
@@ -234,9 +234,73 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);cursor:point
 .crumb{font-weight:600;color:var(--ink-2);display:flex;gap:8px;align-items:center}.crumb span{color:var(--muted);font-weight:400}
 tr.grp td{background:var(--fill);font-size:12px;font-weight:650;color:var(--ink-2);padding:7px 12px;border-bottom:1px solid var(--rule)}
 tr.grp td span{color:var(--muted);font-weight:500;margin-left:6px}tr.grp.late td{color:var(--late)}
-main.swap{animation:swap .18s ease-out}@keyframes swap{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
-.brief{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}.gate{animation:rise .5s .08s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* motion */
+:root{--ease:cubic-bezier(.2,.75,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+.rv{animation:rise .55s var(--ease) both;animation-delay:calc(var(--d,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.anim .stack i,.anim .segs i{animation:grow .9s var(--ease) both;transform-origin:left;animation-delay:calc(.25s + var(--g,0)*90ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim .brief button{animation:underline .9s .35s var(--ease) both}
+@keyframes underline{from{border-color:transparent}}
+.anim .gate{animation:rise .6s .12s var(--ease) both,glow 2.4s 1s ease-in-out 2}
+@keyframes glow{50%{box-shadow:0 0 0 6px var(--signal-bg)}}
+.btn{transition:background-color .15s,transform .15s var(--spring),box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.go{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--signal) 70%,transparent)}
+.btn.go:hover{transform:translateY(-1px);box-shadow:0 8px 20px -6px color-mix(in srgb,var(--signal) 80%,transparent)}
+.nav{transition:background-color .15s,color .15s}.nav svg.i{transition:transform .25s var(--spring)}.nav:hover svg.i{transform:scale(1.15) rotate(-6deg)}
+.camp{transition:transform .2s var(--ease),border-color .15s,box-shadow .2s}.camp:hover{transform:translateY(-2px);box-shadow:0 6px 16px -8px rgba(0,0,0,.25)}
+.item .ic{transition:transform .25s var(--spring)}.item:hover .ic{transform:scale(1.1) rotate(-4deg)}
+.tick{transition:background-color .15s,border-color .15s,transform .2s var(--spring)}.tick.on{animation:pop .35s var(--spring)}
+@keyframes pop{40%{transform:scale(1.3)}}
+.toast{transition:opacity .2s,transform .35s var(--spring)!important}
+.pip{animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--signal) 60%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.fx i{position:absolute;width:8px;height:8px;border-radius:2px;animation:burst .9s var(--ease) forwards}
+@keyframes burst{from{transform:translate(0,0) rotate(0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0}}
+.fx .heart{width:auto;height:auto;border-radius:0;font-size:16px;color:var(--signal);animation:float 1.2s var(--ease) forwards}
+@keyframes float{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--x),-70px) scale(1.2);opacity:0}}
+
+/* cat */
+#cat{position:fixed;left:0;top:0;width:76px;height:56px;z-index:15;cursor:pointer;will-change:transform;transition:transform 0s linear}
+#cat .flip{width:100%;height:100%;transition:transform .25s}
+#cat.left .flip{transform:scaleX(-1)}
+#cat svg{width:100%;height:100%;overflow:visible}
+#cat .leg{transform-box:fill-box;transform-origin:50% 0}
+#cat .tail{transform-box:fill-box;transform-origin:100% 100%;animation:tail 2.4s ease-in-out infinite}
+#cat .head{transform-box:fill-box;transform-origin:30% 80%}
+#cat .lid{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.5s infinite}
+#cat .zz,#cat .shut{opacity:0}
+#cat.walk .leg.a{animation:step .42s ease-in-out infinite}
+#cat.walk .leg.b{animation:step .42s ease-in-out infinite reverse}
+#cat.walk .bod{animation:bob .21s ease-in-out infinite alternate}
+#cat.walk .tail{animation:tail .9s ease-in-out infinite}
+#cat.sit .back{transform:translateY(-5px) scaleY(.55)}
+#cat.sit .bod{transform:rotate(-12deg);transform-origin:20px 44px}
+#cat.sleep .leg{opacity:0}#cat.sleep .bod{transform:translateY(9px)}#cat.sleep .tail{animation:tail 5s ease-in-out infinite}
+#cat.sleep .eye{opacity:0}#cat.sleep .shut{opacity:1}#cat.sleep .zz{animation:zz 2.4s ease-in-out infinite}
+#cat.play .leg.f1{animation:swat .3s ease-in-out infinite alternate}
+#cat.play .head{animation:tilt .6s ease-in-out infinite alternate}
+#cat.happy .flip{animation:hop .5s var(--spring)}
+#cat.jump{transition:transform .5s cubic-bezier(.3,-.2,.4,1.2)!important}
+@keyframes step{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+@keyframes swat{from{transform:rotate(10deg)}to{transform:rotate(-70deg)}}
+@keyframes tilt{to{transform:rotate(-10deg)}}
+@keyframes hop{40%{transform:translateY(-18px)}}
+#cat.left.happy .flip{animation:hopl .5s var(--spring)}@keyframes hopl{0%,100%{transform:scaleX(-1)}40%{transform:scaleX(-1) translateY(-18px)}}
+.bubble{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.9);margin-bottom:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);padding:7px 11px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow);opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.bubble::after{content:"";position:absolute;top:100%;left:50%;width:9px;height:9px;background:var(--paper);border:solid var(--line-2);border-width:0 1px 1px 0;transform:translate(-50%,-4px) rotate(45deg)}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#yarn{position:fixed;left:0;top:0;width:18px;height:18px;z-index:14;pointer-events:none;opacity:0;transition:opacity .3s}
+#yarn.on{opacity:1}
+.catoff #cat,.catoff #yarn{display:none}
+.catbtn.off{opacity:.45}
+@media (prefers-reduced-motion:reduce){.rv,.anim .stack i,.anim .segs i,.anim .gate{animation:none!important}}
 @media (max-width:1000px){.cols,.rep{grid-template-columns:1fr;gap:12px}.pipe{grid-template-columns:repeat(3,1fr)}.pipe div:nth-child(3){border-right:0}.pipe div:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
@@ -262,6 +326,7 @@ main.swap{animation:swap .18s ease-out}@keyframes swap{from{opacity:.4;transform
       <div class="spacer"></div>
       <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="Search tasks, creators, brands" aria-label="Search"><span class="kbd">/</span></label>
       <button class="iconbtn theme" aria-label="Switch light or dark theme" onclick="toggleTheme()"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+      <button class="iconbtn catbtn" id="catbtn" aria-label="Show or hide the cat" onclick="toggleCat()"><svg class="i"><use href="#i-paw"/></svg></button>
       <button class="iconbtn" aria-label="Notifications" onclick="toast('3 new notifications')"><svg class="i"><use href="#i-bell"/></svg><span class="pip"></span></button>
       <div class="av" id="meav"></div>
     </header>
@@ -271,6 +336,34 @@ main.swap{animation:swap .18s ease-out}@keyframes swap{from{opacity:.4;transform
 <div class="scrim" id="scrim" onclick="closeTask()"></div>
 <aside class="drawer" id="drawer" aria-label="Task details"></aside>
 <div class="toast" id="toast" role="status"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<svg id="yarn" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#e8527a"/><path d="M4 7c4 1 9 5 11 10M5 13c3-3 8-6 12-6M9 2.5c-1 4 0 10 3 15" stroke="#fff" stroke-opacity=".55" fill="none" stroke-width="1.2"/></svg>
+<div id="cat" role="button" tabindex="0" aria-label="Hook the cat. Click for a pep talk.">
+ <div class="bubble" id="bubble"></div>
+ <div class="flip"><svg viewBox="0 0 80 56">
+  <path class="tail" d="M16 34 C6 32 2 22 6 12" stroke="#e8853d" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <g class="back"><rect class="leg a" x="17" y="36" width="6" height="15" rx="3" fill="#d9772f"/><rect class="leg b" x="25" y="36" width="6" height="15" rx="3" fill="#e8853d"/></g>
+  <rect class="leg b" x="48" y="36" width="6" height="15" rx="3" fill="#d9772f"/>
+  <rect class="leg a f1" x="56" y="36" width="6" height="15" rx="3" fill="#e8853d"/>
+  <g class="bod">
+   <ellipse cx="38" cy="34" rx="24" ry="12" fill="#f0954d"/>
+   <ellipse cx="42" cy="39" rx="15" ry="6" fill="#ffd9b8"/>
+   <path d="M30 23c1 4 1 7 0 10M37 22c1 4 1 7 0 10M23 26c1 3 1 6 0 8" stroke="#d9772f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <g class="head">
+    <path d="M55 13 L57 1 L65 10 Z M66 10 L73 1 L75 14 Z" fill="#f0954d"/>
+    <path d="M57.5 9 L58 4 L62 9 Z M68 9 L72 4 L72.5 10 Z" fill="#ffb3a7"/>
+    <circle cx="65" cy="20" r="12" fill="#f0954d"/>
+    <path d="M60 10c1 2 1 4 0 5M65 9v5" stroke="#d9772f" stroke-width="2" stroke-linecap="round"/>
+    <g class="lid"><ellipse class="eye" cx="62" cy="19" rx="1.7" ry="2.6" fill="#1c1c1a"/><ellipse class="eye" cx="70" cy="19" rx="1.7" ry="2.6" fill="#1c1c1a"/></g>
+    <path class="shut" d="M60 20q2 1.5 4 0M68 20q2 1.5 4 0" stroke="#1c1c1a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M65.2 23.5l1.6 0-.8 1.2z" fill="#e8527a"/>
+    <path d="M66 25q-1.5 2-3 1M66 25q1.5 2 3 1" stroke="#1c1c1a" stroke-width=".9" fill="none" stroke-linecap="round"/>
+    <path d="M71 23.5h7M71 25.5l6.5 1.5M59 23.5h-6M59 25.5l-5.5 1.5" stroke="#fff" stroke-opacity=".8" stroke-width=".7"/>
+   </g>
+  </g>
+  <text class="zz" x="70" y="4" font-size="9" font-weight="700" fill="var(--muted)">z</text>
+ </svg></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-hook" viewBox="0 0 24 24"><path d="M15 4v8a5 5 0 0 1-10 0v-1"/><path d="M5 11l-2 2M5 11l2 2"/></symbol>
@@ -294,6 +387,7 @@ main.swap{animation:swap .18s ease-out}@keyframes swap{from{opacity:.4;transform
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.6"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><circle cx="9.3" cy="6.5" r="1.8"/><circle cx="14.7" cy="6.5" r="1.8"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
 </svg>
 
@@ -360,7 +454,7 @@ V.Overview=()=>{
  const dateLine=fmt(TODAY,{weekday:"long",day:"numeric",month:"long"});
  const hero=coo
   ?`${c.today} tasks are due today. <button class="bad" onclick="setFilter('late')">${c.late} are late</button>, <button class="bad" onclick="setFilter('blocked')">${c.blocked} blocked</button> and <button onclick="setFilter('review')">${c.review} waiting</button> for your review.`
-  :`<button class="bad" onclick="setFilter('late')">${c.late} tasks are late</button> and tomorrow's list needs <button onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">${both?"no more":"your"} approval</button>. <span class="q">Everything else is on track.</span>`;
+  :`<button class="bad" onclick="setFilter('late')">${c.late} tasks are late</button> and tomorrow's list ${both?"is approved":`needs <button onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">your approval</button>`}. <span class="q">Everything else is on track.</span>`;
  const people=["Sai","Ashish","Pranav"].map(n=>{
   const l=S.tasks.filter(t=>t.who===n),k=x=>l.filter(x).length,tot=l.length||1;
   const seg=[["k-done",k(t=>t.st==="done")],["k-prog",k(t=>t.st==="progress")],["k-rev",k(t=>t.st==="review"||t.st==="changes")],["k-late",k(t=>isLate(t)||t.st==="blocked")],["k-todo",k(t=>t.st==="todo"&&!isLate(t))]];
@@ -370,7 +464,7 @@ V.Overview=()=>{
    ["late","alert","Collect media kit information","Ashish, 1 day late. Pranav's media kit for Samit depends on it.","Reassign"],
    ["late","flag","Follow up with 6 agency leads","Ashish flagged a blocker: waiting on rate card from Keshav.","Escalate"],
    ["hold","clock","Update media kit template","Pranav submitted it for review this morning.","Review"]]
-  :[["hold","list","Tomorrow's task list","14 tasks for 3 people. Keshav has approved.","Approve"],
+  :[...(both?[]:[["hold","list","Tomorrow's task list","14 tasks for 3 people. Keshav has approved.","Approve"]]),
    ["late","flag","Escalated: Samit's media kit","Raised by Sai. Ashish's input is a day late.","Open"],
    ["","report","Creator weekly reports","4 reports compiled. They go out Monday once approved.","Review"]];
  return `<div class="date">${dateLine}</div>
@@ -394,7 +488,7 @@ V.Overview=()=>{
     ${att.map(a=>`<div class="item"><span class="ic ${a[0]}">${ic(a[1])}</span><div class="body"><b>${a[2]}</b><p>${a[3]}</p></div><button class="btn sm" onclick="${a[4]==="Approve"?"approve()":a[4]==="Review"&&coo?"openTask(103)":`toast('${a[4]}: opened')`}">${a[4]}</button></div>`).join("")}
    </div>
    <div class="sec">${sh("Campaigns by stage","11 live")}
-    <div class="pipe">${[["Enquiry",3],["Shortlisting",2],["Negotiation",2],["Execution",2],["Content review",1],["Invoiced",1]].map((p,i)=>`<div class="${i===3?"hot":""}"><b>${p[1]}</b><span>${p[0]}</span></div>`).join("")}</div>
+    <div class="pipe">${[["Enquiry",3],["Shortlisting",2],["Negotiation",2],["Execution",2],["Content review",1],["Invoiced",1]].map((p,i)=>`<div class="${i===3?"hot":""}"><b data-n="${p[1]}">${p[1]}</b><span>${p[0]}</span></div>`).join("")}</div>
    </div>
   </div>
  </div>`;
@@ -475,7 +569,7 @@ V.Team=()=>ph("Team","Who's doing what this week.")+
 
 V.Reports=()=>ph("Reports","Week of 7 to 13 December. Compiled Saturday, founders approve Sunday, creator reports go out Monday.",`<button class="btn" onclick="toast('PDF export started')">${ic("down")}Export PDF</button><button class="btn primary" onclick="toast('Report approved')">Approve report</button>`)+
  `<div class="rep"><div class="sec">${sh("Recorded this week","From task history")}
-  ${[["Tasks assigned",31],["Approved",22],["Still open",9],["Late at week end",3],["Sent back for changes",4],["Blocked, needs support",1]].map(f=>`<div class="fact"><span>${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div>
+  ${[["Tasks assigned",31],["Approved",22],["Still open",9],["Late at week end",3],["Sent back for changes",4],["Blocked, needs support",1]].map(f=>`<div class="fact"><span>${f[0]}</span><b data-n="${f[1]}">${f[1]}</b></div>`).join("")}</div>
  <div class="sec">${sh("Sai's notes","Observations, not system data")}
   <div class="obs" style="margin-top:14px"><h5>Bottleneck</h5>Media kit work keeps waiting on creator information. Ashish's step needs a clear handoff time.</div>
   <div class="obs" style="margin-top:10px"><h5>Needs a founder decision</h5>Rate card for agency follow-ups. Ashish has been blocked since Thursday.</div></div></div>
@@ -499,16 +593,16 @@ function openTask(id){
  $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer .iconbtn").focus();
 }
 function closeTask(){S.open=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
-function review(id,s){S.tasks.find(x=>x.id===id).st=s;closeTask();render();toast(s==="done"?"Approved":"Changes requested")}
+function review(id,s){S.tasks.find(x=>x.id===id).st=s;if(s==="done"){burst();Cat.cheer("Nice. One less thing.")}closeTask();render();toast(s==="done"?"Approved":"Changes requested")}
 
 /* ---------- actions ---------- */
 function toggleTheme(){const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("hook-theme",t)}catch(e){}toast(t==="dark"?"Dark theme on":"Light theme on")}
-function go(v){const m=$("#main");m.classList.remove("swap");void m.offsetWidth;m.classList.add("swap");S.view=v;S.q="";$("#q").value="";render();window.scrollTo(0,0)}
-function setFilter(f){S.filter=f;S.view="Tasks";render();window.scrollTo(0,0)}
-function approve(){S.approvals.Prajkta=true;render();toast("Approved. Tomorrow's list goes out at 9:00 AM.")}
+function go(v){Cat.drop();S.anim=true;S.view=v;S.q="";$("#q").value="";render();window.scrollTo(0,0)}
+function setFilter(f){S.anim=S.view!=="Tasks";S.filter=f;S.view="Tasks";render();window.scrollTo(0,0)}
+function approve(){S.approvals.Prajkta=true;burst();render();toast("Approved. Tomorrow's list goes out at 9:00 AM.");Cat.cheer("Both approved! Team's all set.")}
 function pick(n){S.sel.has(n)?S.sel.delete(n):S.sel.add(n);render()}
 function selAll(on){S.creators.filter(c=>S.ctype==="All"||c.type===S.ctype).forEach(c=>on?S.sel.add(c.n):S.sel.delete(c.n));render()}
-function submitTask(id){const t=S.tasks.find(x=>x.id===id);t.st="review";render();toast("Sent to Sai for review")}
+function submitTask(id){const t=S.tasks.find(x=>x.id===id);t.st="review";burst();render();toast("Sent to Sai for review");Cat.cheer("Look at you go!")}
 function flag(id){const v=$("#iss").value.trim();if(!v){$("#iss").focus();return}const t=S.tasks.find(x=>x.id===id);t.st="blocked";t.block=v;S.issue=null;render();toast("Issue flagged. Sai has been told.")}
 function exportCsv(){
  const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate INR (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(c=>S.sel.has(c.n)).map(c=>[c.n,c.type,c.niche,c.f,c.loc,c.aud,c.rate,c.st]));
@@ -522,14 +616,90 @@ function render(){
  const nav=NAV.filter(n=>!emp||!n||["Tasks","Workflows"].includes(n[0]));
  $("#side").innerHTML=`<div class="logo"><b>${ic("hook")}</b>Hook OS</div>`+
   nav.map(n=>!n?`<div class="navgap"></div>`:`<button class="nav ${S.view===n[0]?"on":""}" onclick="go('${n[0]}')" ${S.view===n[0]?'aria-current="page"':""}>${ic(n[1])}${emp&&n[0]==="Tasks"?"My tasks":n[0]}${n[0]==="Tasks"&&!emp?`<span class="n">${c.open}</span>`:""}</button>`).join("")+
-  `<div class="me"><div class="mecard">${av(me())}<div><b>${me()}</b><small>${PEOPLE[me()].role}</small></div></div><label for="role">Viewing as</label><select id="role" onchange="S.role=this.value;S.view=this.value==='employee'?'Tasks':'Overview';S.filter='all';render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v.label}</option>`).join("")}</select></div>`;
+  `<div class="me"><div class="mecard">${av(me())}<div><b>${me()}</b><small>${PEOPLE[me()].role}</small></div></div><label for="role">Viewing as</label><select id="role" onchange="S.anim=true;S.role=this.value;S.view=this.value==='employee'?'Tasks':'Overview';S.filter='all';render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v.label}</option>`).join("")}</select></div>`;
  $("#meav").textContent=PEOPLE[me()].ini;$("#meav").style.setProperty("--hue",hue(me()));
  $("#crumb").innerHTML=`Hook <span>/</span> ${S.role==="employee"&&S.view==="Tasks"?"My tasks":S.view}`;
- $("#main").innerHTML=V[S.view]();
+ const m=$("#main");m.innerHTML=V[S.view]();
+ if(S.anim&&!RM){S.anim=false;enter(m)}
 }
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function enter(m){
+ m.classList.remove("anim");void m.offsetWidth;m.classList.add("anim");
+ let d=0;m.querySelectorAll(":scope>*,.person,.item,.onb,tbody tr,.mytask,.wstep,.lane,.fact,.camp").forEach(e=>{if(d<18){e.classList.add("rv");e.style.setProperty("--d",d++)}});
+ m.querySelectorAll(".stack,.segs").forEach((s,i)=>[...s.children].forEach((c,j)=>c.style.setProperty("--g",i+j)));
+ m.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now()+250;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/800));e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};e.textContent=0;requestAnimationFrame(f)});
+}
+/* after-effect burst from the last pointer position */
+let PT={x:innerWidth/2,y:innerHeight/2};addEventListener("pointerdown",e=>PT={x:e.clientX,y:e.clientY},true);
+function burst(){if(RM)return;const fx=$("#fx"),cols=["var(--signal)","var(--good)","#e8527a","#f5a524","var(--ink)"];
+ for(let i=0;i<22;i++){const e=document.createElement("i"),a=Math.random()*Math.PI*2,r=50+Math.random()*90;
+  e.style.cssText=`left:${PT.x}px;top:${PT.y}px;background:${cols[i%5]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-30}px;--r:${Math.random()*540}deg;animation-delay:${Math.random()*60}ms`;
+  fx.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+function hearts(x,y){const fx=$("#fx");for(let i=0;i<5;i++){const e=document.createElement("i");e.className="heart";e.textContent="♥";e.style.cssText=`left:${x+(Math.random()*30-15)}px;top:${y}px;--x:${Math.random()*40-20}px;animation-delay:${i*90}ms`;fx.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 $("#q").addEventListener("input",e=>{S.q=e.target.value;if(!["Tasks","Creators"].includes(S.view))S.view="Tasks";render();$("#q").focus()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open)closeTask();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
+/* ---------- Hook the cat ---------- */
+const Cat=(()=>{
+ const el=$("#cat"),bub=$("#bubble"),yarn=$("#yarn"),W=76,H=56;
+ let x=40,y=0,busy=false,timer,bt,raf;
+ const LINES=()=>{const c=counts();return[
+  "You've got this!","Small steps still count.","Purr-fect progress today.",
+  c.late?`${c.late} late tasks. We can catch them.`:"Nothing late. Treats for everyone!",
+  c.review?`${c.review} waiting for review. Quick wins!`:"Review queue is clear.",
+  "Stretch break? I just had one.","Ship it. Then nap.","Deep breath. One task at a time.",
+  "I believe in this team.","Hydrate. I'll watch the dashboard."]};
+ const floor=()=>innerHeight-H-(innerWidth<=820?64:6);
+ const minX=()=>innerWidth<=820?6:236,maxX=()=>innerWidth-W-8;
+ const set=cls=>{el.classList.remove("walk","sit","sleep","play");if(cls)el.classList.add(cls)};
+ const place=(nx,ny,ms)=>{el.style.transitionDuration=ms+"ms";el.style.transform=`translate(${nx}px,${ny}px)`;x=nx;y=ny};
+ const wait=ms=>new Promise(r=>timer=setTimeout(r,ms));
+ function say(t,ms=3200){bub.textContent=t;bub.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove("on"),ms)}
+ async function walkTo(nx){nx=Math.max(minX(),Math.min(maxX(),nx));const d=Math.abs(nx-x);if(d<4)return;
+  el.classList.toggle("left",nx<x);set("walk");const ms=d/85*1000;place(nx,y,ms);await wait(ms);set("sit")}
+ async function jumpTo(nx,ny){el.classList.add("jump");el.classList.toggle("left",nx<x);place(nx,ny,500);await wait(520);el.classList.remove("jump")}
+ function perchSpot(){const els=[...document.querySelectorAll("#main .gate,#main .tw")].map(e=>e.getBoundingClientRect()).filter(r=>r.top>90&&r.top<innerHeight-140&&r.width>120&&r.left>=minX()-10);
+  if(!els.length)return null;const r=els[Math.floor(Math.random()*els.length)];return{x:r.left+r.width*.6+Math.random()*Math.max(1,r.width*.4-W-16),y:r.top-H+3}}
+ async function act(){
+  if(busy||document.hidden||document.body.classList.contains("catoff"))return;busy=true;
+  try{
+   const r=Math.random();
+   if(y<floor()-4&&r<.6){await jumpTo(x,floor())}
+   else if(r<.42){await walkTo(minX()+Math.random()*(maxX()-minX()))}
+   else if(r<.6){const p=perchSpot();if(p){if(y<floor()-4)await jumpTo(x,floor());await walkTo(p.x);await jumpTo(p.x,p.y);set("sit");if(Math.random()<.5)say(LINES()[Math.floor(Math.random()*LINES().length)])}}
+   else if(r<.75){await play()}
+   else if(r<.87){set("sleep");await wait(5000+Math.random()*4000);set("sit")}
+   else{set("sit");say(LINES()[Math.floor(Math.random()*LINES().length)])}
+  }finally{busy=false}
+ }
+ async function play(){
+  if(y<floor()-4)await jumpTo(x,floor());
+  const dir=x>(minX()+maxX())/2?-1:1;let bx=x+(dir>0?W+6:-24),by=floor()+H-20;
+  yarn.style.transform=`translate(${bx}px,${by}px)`;yarn.classList.add("on");el.classList.toggle("left",dir<0);
+  for(let i=0;i<3;i++){set("play");await wait(700);
+   const nbx=Math.max(minX(),Math.min(maxX()+40,bx+dir*(70+Math.random()*60)));
+   yarn.animate([{transform:`translate(${bx}px,${by}px) rotate(0)`},{transform:`translate(${nbx}px,${by}px) rotate(${dir*540}deg)`}],{duration:700,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+   bx=nbx;await walkTo(dir>0?bx-W-4:bx+22)}
+  set("sit");if(Math.random()<.6)say("Again! Again!",1800);await wait(900);
+  yarn.classList.remove("on");yarn.getAnimations().forEach(a=>a.cancel());
+ }
+ function cheer(t){if(document.body.classList.contains("catoff"))return;el.classList.remove("happy");void el.offsetWidth;el.classList.add("happy");set("sit");say(t,2600);const b=el.getBoundingClientRect();hearts(b.left+W/2,b.top)}
+ el.addEventListener("click",()=>{cheer(LINES()[Math.floor(Math.random()*LINES().length)])});
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
+ let lastScroll=0;addEventListener("scroll",()=>{if(y<floor()-4&&!busy&&Date.now()-lastScroll>400){lastScroll=Date.now();busy=true;jumpTo(x,floor()).then(()=>{set("sit");busy=false})}},{passive:true});
+ addEventListener("resize",()=>{if(!busy)place(Math.min(x,maxX()),floor(),0)});
+ /* watch the cursor: turn toward it when it comes close */
+ addEventListener("pointermove",e=>{if(busy)return;const cx=x+W/2,cy=y+H/2;if(Math.hypot(e.clientX-cx,e.clientY-cy)<110){el.classList.toggle("left",e.clientX<cx);if(!el.classList.contains("play")&&!el.classList.contains("sleep")){set("play");clearTimeout(raf);raf=setTimeout(()=>{if(!busy)set("sit")},900)}}});
+ function start(){place(maxX()-120,floor(),0);set("sit");if(RM){say("Hi! I'm Hook.");return}
+  setTimeout(()=>say("Hi! I'm Hook. Let's get stuff done."),900);
+  (function loop(){act();setTimeout(loop,4500+Math.random()*4000)})()}
+ function drop(){if(y<floor()-4){clearTimeout(timer);busy=false;el.classList.add("jump");place(x,floor(),500);setTimeout(()=>{el.classList.remove("jump");set("sit")},520)}}
+ return{start,cheer,say,drop};
+})();
+function toggleCat(){const off=document.body.classList.toggle("catoff");$("#catbtn").classList.toggle("off",off);try{localStorage.setItem("hook-cat",off?"off":"on")}catch(e){}if(!off)Cat.cheer("I'm back!")}
+try{if(localStorage.getItem("hook-cat")==="off"){document.body.classList.add("catoff");$("#catbtn").classList.add("off")}}catch(e){}
+S.anim=true;
 render();
+Cat.start();
 </script>
 </body>
 </html>
