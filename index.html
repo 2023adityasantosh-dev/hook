@@ -936,7 +936,7 @@ const Cats=(()=>{
   "Stretch break? I just had one.","Ship it. Then nap.","Deep breath. One task at a time.",
   "I believe in this team.","Hydrate. We'll watch the dashboard.","Proud of you, human."];return L[Math.floor(Math.random()*L.length)]};
  const mobile=()=>innerWidth<=820;
- const want=()=>Math.max(2,Math.min(5,Math.floor(innerWidth/170)));
+ const want=()=>innerWidth>=520?5:innerWidth>=400?3:2;
  const applyCount=()=>{all.forEach((c,i)=>{const hide=i>=want();c.el.classList.toggle("extra",hide);if(hide){c.busy=false;clearTimeout(c.timer)}})};
  const minX=()=>mobile()?6:236;
  const wait=(c,ms)=>new Promise(r=>c.timer=setTimeout(r,ms));
