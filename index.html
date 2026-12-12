@@ -305,7 +305,7 @@ tr.grp td span{color:var(--muted);font-weight:500;margin-left:6px}tr.grp.late td
 .bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .bubble.l{left:4px;transform:translate(0,6px) scale(.9)}.bubble.l.on{transform:none}.bubble.l::after{left:28px}
 .bubble.r{left:auto;right:4px;transform:translate(0,6px) scale(.9)}.bubble.r.on{transform:none}.bubble.r::after{left:auto;right:22px}
-@media (max-width:820px){.cat.extra{display:none}}
+.cat.extra{display:none}
 .yarn{position:fixed;left:0;top:0;width:18px;height:18px;z-index:14;pointer-events:none;opacity:0;transition:opacity .3s}
 .yarn.on{opacity:1}
 .cat .mouth{opacity:0}
@@ -936,6 +936,8 @@ const Cats=(()=>{
   "Stretch break? I just had one.","Ship it. Then nap.","Deep breath. One task at a time.",
   "I believe in this team.","Hydrate. We'll watch the dashboard.","Proud of you, human."];return L[Math.floor(Math.random()*L.length)]};
  const mobile=()=>innerWidth<=820;
+ const want=()=>Math.max(2,Math.min(5,Math.floor(innerWidth/170)));
+ const applyCount=()=>{all.forEach((c,i)=>{const hide=i>=want();c.el.classList.toggle("extra",hide);if(hide){c.busy=false;clearTimeout(c.timer)}})};
  const minX=()=>mobile()?6:236;
  const wait=(c,ms)=>new Promise(r=>c.timer=setTimeout(r,ms));
  function make(b,i){
@@ -998,7 +1000,7 @@ const Cats=(()=>{
    await wait(c,2200);set("sit");c.say(["Oops.","Don't tell Sai.","Nobody saw that.","*innocent face*"][Math.floor(Math.random()*4)],2200);
    el.classList.toggle("left");await walkTo(c.x+(el.classList.contains("left")?-120:120))}
 
-  const others=()=>all.filter(x=>x!==c&&!x.busy&&!x.up()&&!x.el.classList.contains("sleep")&&!(mobile()&&x.el.classList.contains("extra")));
+  const others=()=>all.filter(x=>x!==c&&!x.busy&&!x.up()&&!x.el.classList.contains("sleep")&&!x.el.classList.contains("extra"));
   const pickO=()=>{const o=others();return o.length?o[Math.floor(Math.random()*o.length)]:null};
   const mid=t=>{const r=el.getBoundingClientRect(),q=t.el.getBoundingClientRect();return{x:(r.left+r.width/2+q.left+q.width/2)/2,y:Math.min(r.top,q.top)+H*.4}};
   const face=t=>{el.classList.toggle("left",t.x<c.x);t.el.classList.toggle("left",c.x<t.x)};
@@ -1041,13 +1043,13 @@ const Cats=(()=>{
      yarn.animate([{transform:`translate(${px}px,${y0}px)`},{transform:`translate(${(px+tx)/2}px,${y0-70}px) rotate(270deg)`},{transform:`translate(${tx}px,${y0}px) rotate(540deg)`}],{duration:750,easing:"ease-in-out",fill:"forwards"});await wait(c,780);px=tx;
      to.set("play");to.say(R(["Got it!","Nice!","Again!","Mine!"]),900,true);await wait(c,350);to.set("sit");from.set("sit");[from,to]=[to,from]}
     await wait(c,500);yarn.classList.remove("on");yarn.getAnimations().forEach(a=>a.cancel())}finally{t.busy=false;t.set("sit");set("sit")}}
-  c.zoom=async()=>{if(c.busy||document.hidden||c.el.classList.contains("sleep")||(mobile()&&el.classList.contains("extra")))return;c.busy=true;clearTimeout(c.timer);
+  c.zoom=async()=>{if(c.busy||document.hidden||c.el.classList.contains("sleep")||el.classList.contains("extra"))return;c.busy=true;clearTimeout(c.timer);
    try{if(up())await jumpTo(c.x,floor());c.say("ZOOMIES!!",1200,true);for(let i=0;i<3;i++)await walkTo(minX()+Math.random()*(maxX()-minX()),3.3);set("sit")}finally{c.busy=false}};
   c.chase=async mouse=>{c.busy=true;clearTimeout(c.timer);try{if(up())await jumpTo(c.x,floor());set("sit");c.say("!!!",900,true);await wait(c,450);
    await walkTo(mouse.endX,2.4);set("sit");c.say(["So close!","Next time, mouse.","I let it win.","Hmph."][Math.floor(Math.random()*4)],2200,true)}finally{c.busy=false}};
-  c.set=set;c.up=up;c.walkTo=walkTo;c.jumpTo=jumpTo;
+  c.set=set;c.up=up;c.walkTo=walkTo;c.jumpTo=jumpTo;c.social={tag,fight,pounce,groom,passYarn};
   c.act=async()=>{
-   if(c.busy||document.hidden||document.body.classList.contains("catoff")||(mobile()&&el.classList.contains("extra")))return;c.busy=true;
+   if(c.busy||document.hidden||document.body.classList.contains("catoff")||el.classList.contains("extra"))return;c.busy=true;
    try{const r=Math.random();
     if(up()&&r<.55)await jumpTo(c.x,floor());
     else if(r<.08)await walkTo(minX()+Math.random()*(maxX()-minX()));
@@ -1075,16 +1077,18 @@ const Cats=(()=>{
   c.near=(px,py)=>{if(c.busy)return;const cx=c.x+W/2,cy=c.y+H/2;if(Math.hypot(px-cx,py-cy)<110){el.classList.toggle("left",px<cx);if(!el.classList.contains("sleep")&&!el.classList.contains("play")){set("play");clearTimeout(c.pt);c.pt=setTimeout(()=>{if(!c.busy)set("sit")},900)}}};
   el.addEventListener("click",()=>{c.cheer(pickLine(),true);openCrew(i)});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
-  if(i>1)el.classList.add("extra");const span=maxX()-minX();place(minX()+span*(.1+i*.2)+Math.random()*20,floor(),0);set(i===3?"sleep":"sit");
+  const span=maxX()-minX();place(minX()+span*(.1+i*.2)+Math.random()*20,floor(),0);set(i===3?"sleep":"sit");
   return c;
  }
  function start(){
-  BREEDS.forEach((b,i)=>all.push(make(b,i)));
+  BREEDS.forEach((b,i)=>all.push(make(b,i)));applyCount();
   if(RM){all[0].say("Hi! We're the Hook cats.",3000,true);return}
   setTimeout(()=>all[0].say("Hi! We're the Hook cats. Let's get stuff done.",3200,true),900);
-  all.forEach((c,i)=>setTimeout(function loop(){c.act();setTimeout(loop,5500+Math.random()*5000)},1800+i*1300));
+  const show=['tag','pounce','fight','passYarn','groom'];
+  show.forEach((k,n)=>setTimeout(()=>{const c=all[n%all.length];if(c.busy||c.el.classList.contains('extra'))return;c.busy=true;c.social[k]().finally(()=>c.busy=false)},5000+n*14000));
+  all.forEach((c,i)=>setTimeout(function loop(){c.act();setTimeout(loop,4000+Math.random()*4000)},1800+i*1300));
   let ls=0;addEventListener("scroll",()=>{if(Date.now()-ls>400){ls=Date.now();all.forEach(c=>c.drop())}},{passive:true});
-  addEventListener("resize",()=>all.forEach((c,i)=>c.fit(i)));
+  addEventListener("resize",()=>{applyCount();all.forEach((c,i)=>c.fit(i))});
   addEventListener("pointermove",e=>all.forEach(c=>c.near(e.clientX,e.clientY)));
   setTimeout(function zl(){zoomies();setTimeout(zl,60000+Math.random()*50000)},30000);
   setTimeout(function mloop(){mouse();setTimeout(mloop,18000+Math.random()*22000)},7000);
