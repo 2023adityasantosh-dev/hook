@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hook OS</title>
+<style>
+:root{--ink:#1a1a1a;--mute:#6b6b68;--line:#ececea;--soft:#f7f7f5;--accent:#c93e22;--ok:#2a8a5a;--warn:#b7791f;--bad:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.45}
+.app{display:flex;min-height:100vh}
+nav{flex:0 0 220px;border-right:1px solid var(--line);padding:24px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;background:#fff}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.01em;padding:0 12px 18px;color:var(--accent)}
+nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:#555;font-size:14px}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--soft);color:var(--ink);font-weight:650;box-shadow:inset 3px 0 0 var(--accent)}
+.role{margin-top:auto;padding:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+select,input{font:inherit;padding:8px 10px;border:1px solid #d9d9d6;border-radius:6px;background:#fff;color:var(--ink)}
+main{flex:1;min-width:0;padding:28px 36px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:2px}
+.note{font-size:12px;color:#8a8a86}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:9px 15px;border-radius:6px;font-weight:600;border:1px solid #d9d9d6;background:#fff}
+.btn:hover{background:var(--soft)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.p:hover{opacity:.9}
+.grid{display:flex;gap:16px;flex-wrap:wrap}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;flex:1 1 340px;box-shadow:0 1px 2px rgba(0,0,0,.03);min-width:0}
+.card h3{font-size:15px;font-weight:650;margin-bottom:6px}
+.kpi{flex:1 1 170px;border:1px solid var(--line);border-radius:10px;padding:18px}
+.kpi b{display:block;font-size:32px;font-weight:700;margin-top:4px}
+.kpi span{color:var(--mute);font-size:13px}.kpi i{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.kpi.bad b{color:var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--mute);font-size:12px}
+.bar{height:8px;background:#f0efec;border-radius:4px;flex:1}.bar div{height:8px;border-radius:4px;background:var(--ok)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:#555;white-space:nowrap}
+.tag.urgent,.tag.blocked,.tag.overdue{background:#fbe4e0;color:var(--bad)}
+.tag.high,.tag.review{background:#fdf0d5;color:var(--warn)}
+.tag.done,.tag.active{background:#dcf1e5;color:var(--ok)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px}.tabs .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}
+.dot{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #d9d9d6;display:grid;place-items:center;font-size:13px}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}.dot.blocked{border-color:var(--bad)}
+.issue{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.issue input{flex:1 1 240px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:800px){.app{flex-direction:column}nav{flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:0 8px}.role{display:none}main{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// All figures below are sample data for illustration, not real records.
+const SECTIONS=["Overview","Tasks","Workflows","Creators","Brands","Campaigns","Team","Reports","Settings"];
+const ROLES={founder:"Founder (Prajkta / Keshav)",coo:"COO (Sai)",employee:"Employee (Pranav)"};
+const S={view:"Overview",role:"founder",tab:"Today",sel:new Set(["Krishna","Avani","Shubham"]),issue:null,
+ tasks:[
+  {id:1,t:"Design exclusive announcement post",who:"Pranav",due:"Today 6:00 PM",pri:"Urgent",st:"In progress",ctx:"Sakshi"},
+  {id:2,t:"Weekly carousel, first draft",who:"Pranav",due:"Tomorrow",pri:"High",st:"Not started",ctx:"Avani"},
+  {id:3,t:"Update media kit template",who:"Pranav",due:"Done 11:20 AM",pri:"Medium",st:"Submitted for review",ctx:"Internal"},
+  {id:4,t:"Research 20 qualified prospects",who:"Ashish",due:"Today 5:00 PM",pri:"High",st:"In progress",ctx:"Outreach"},
+  {id:5,t:"Collect media kit information",who:"Ashish",due:"Overdue 1 day",pri:"High",st:"Not started",ctx:"Samit"},
+  {id:6,t:"Review weekly operations report",who:"Sai",due:"Friday",pri:"Medium",st:"Not started",ctx:"Reports"}],
+ creators:[
+  ["Krishna","Exclusive","Tech","48.2K","Pune","India 71%","18000","Active"],
+  ["Avani","Exclusive","Tech, coding","62.9K","Mumbai","India 68%","25000","Active"],
+  ["Shubham","Network","Tech","27.4K","Pune","India 80%","12000","Active"],
+  ["Samit","UGC","Lifestyle","12.1K","Nagpur","India 74%","6000","Prospect"]],
+ steps:[
+  {n:"Onboard creator, create WhatsApp group, send confirmation email",o:"Prajkta",d:"Done 3 Dec",s:"done"},
+  {n:"Collect media kit information",o:"Ashish",d:"Done 5 Dec",s:"done"},
+  {n:"Design exclusive announcement post",o:"Pranav",d:"Due 6 Dec",s:"blocked",x:"Waiting for reference photos"},
+  {n:"Publish exclusive post, add link",o:"Sai",d:"Due 6 Dec",s:""},
+  {n:"Prepare and send media kit",o:"Pranav",d:"Due 8 Dec",s:""}],
+ log:["5 Dec, 4:10 PM: Pranav raised an issue, waiting for reference photos.","5 Dec, 4:11 PM: Sai notified."]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tagCls=v=>({Urgent:"urgent",High:"high","Submitted for review":"review",Blocked:"blocked",Done:"done",Active:"active"}[v]||"");
+const tag=v=>`<span class="tag ${tagCls(v)}${/overdue/i.test(v)?" overdue":""}">${esc(v)}</span>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+const head=(h,s,a="")=>`<div class="head"><div><h1>${h}</h1><div class="sub">${s}</div></div><div>${a}</div></div><div class="note">Sample data for illustration</div>`;
+const kpi=(l,v,i,c="")=>`<div class="kpi ${c}"><span>${l}</span><b>${v}</b><i>${i}</i></div>`;
+const load=(n,p,t)=>`<div class="row"><b style="flex:0 0 70px">${n}</b><div class="bar"><div style="width:${p}%"></div></div><span style="flex:0 0 130px;text-align:right;color:var(--mute);font-size:13px">${t}</span></div>`;
+const open=S=>S.tasks.filter(t=>t.st!=="Approved");
+
+const V={
+Overview(){
+ const emp=S.role==="employee",coo=S.role==="coo";
+ if(emp)return V.Tasks();
+ const k=coo?[kpi("Due today",5,"2 awaiting review"),kpi("Overdue",3,"2 owners","bad"),kpi("Blocked",1,"Media kit"),kpi("Awaiting review",2,"From Pranav")]
+  :[kpi("Active campaigns",4,"2 in execution"),kpi("Open tasks",23,"5 due today"),kpi("Overdue",3,"2 owners","bad"),kpi("Awaiting approval",2,"Daily task list")];
+ return head("Overview",coo?"Operations view":"Founder view",`<button class="btn p" onclick="go('Tasks')">+ New task</button>`)+
+ `<div class="grid">${k.join("")}</div>
+ <div class="grid"><div class="card"><h3>Team workload</h3>${load("Sai",50,"6 open, 0 overdue")}${load("Ashish",75,"9 open, 2 overdue")}${load("Pranav",66,"8 open, 1 overdue")}</div>
+ <div class="card"><h3>${coo?"Needs your attention":"Awaiting your approval"}</h3>
+  <div class="row"><div>Daily task list, Monday<small>Both founders must approve</small></div><button class="btn" onclick="toast('Opened for review')">Review</button></div>
+  <div class="row"><div>Creator weekly reports<small>4 reports ready to review</small></div><button class="btn" onclick="go('Reports')">Review</button></div>
+  <div class="row"><div>Escalated issue: media kit<small>Raised by Pranav</small></div><button class="btn" onclick="go('Workflows')">Review</button></div></div></div>
+ <div class="card"><h3>Creator onboarding in progress</h3>
+  <div class="row"><div style="flex:1"><b>Sakshi</b> <span class="note">2 of 5 steps</span><div class="bar" style="margin:6px 0"><div style="width:40%"></div></div><small>Next: exclusive post design</small></div></div>
+  <div class="row"><div style="flex:1"><b>Samit</b> <span class="note">4 of 5 steps</span><div class="bar" style="margin:6px 0"><div style="width:80%"></div></div><small>Next: media kit</small></div></div></div>`;
+},
+Tasks(){
+ const emp=S.role==="employee",list=S.tasks.filter(t=>!emp||t.who==="Pranav");
+ const f=emp?list.filter(t=>S.tab==="Today"?!/Tomorrow/.test(t.due):S.tab==="Upcoming"?/Tomorrow/.test(t.due):/Done/.test(t.due)||t.st==="Submitted for review"):list;
+ const tabs=emp?`<div class="tabs">${["Today","Upcoming","Completed"].map(x=>`<button class="btn ${S.tab===x?"on":""}" onclick="S.tab='${x}';render()">${x}</button>`).join("")}</div>`:"";
+ return head(emp?"My tasks":"Tasks",emp?"Pranav, Graphics":"All tasks, priorities and review status",emp?"":`<button class="btn p" onclick="toast('Task form opens here')">+ New task</button>`)+tabs+
+ `<div class="card scroll"><table><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr>
+ ${f.map(t=>`<tr><td><b>${esc(t.t)}</b><br><small class="note">${esc(t.ctx)}</small></td><td>${t.who}</td><td>${tag(t.due)}</td><td>${tag(t.pri)}</td><td>${tag(t.st)}</td>
+ <td>${S.issue===t.id?`<div class="issue"><input id="iss" placeholder="Describe the issue"><button class="btn p" onclick="flag(${t.id})">Submit issue</button><button class="btn" onclick="S.issue=null;render()">Cancel</button></div>`:`<button class="btn" onclick="S.issue=${t.id};render()">Flag an issue</button>`}</td></tr>`).join("")||`<tr><td colspan="6" class="note">Nothing here.</td></tr>`}</table></div>
+ <div class="note">Raising an issue marks the task as blocked and notifies Sai. Ticking a task off sends it to Sai for review.</div>`;
+},
+Workflows(){
+ const done=S.steps.filter(s=>s.s==="done").length;
+ return head("Creator onboarding: Sakshi","Workflow started 3 Dec")+
+ `<div class="card"><h3>Progress: ${done} of 5 steps done</h3><div class="bar" style="margin:8px 0 6px"><div style="width:${done*20}%"></div></div>
+ ${S.steps.map((s,i)=>`<div class="step"><div class="dot ${s.s}">${s.s==="done"?"✓":i+1}</div><div style="flex:1"><b>${i+1}. ${s.n}</b><div class="note">${s.o}, ${s.d}</div></div>${s.s==="blocked"?tag("Blocked: "+s.x):s.s==="done"?tag("Done"):tag("Not started")}</div>`).join("")}</div>
+ <div class="card"><h3>Step 3 history</h3>${S.log.map(l=>`<div class="row">${esc(l)}</div>`).join("")}</div>
+ <div class="card"><h3>Workflow builder <span class="note">(admin only)</span></h3><div class="note">Deadlines count from the creator's exclusivity date.</div>
+ ${[["Onboard creator, WhatsApp group, confirmation email","Prajkta","Within 24 hours"],["Design exclusive announcement post","Pranav","2 days after exclusivity"],["Publish post and record link","Sai","2 days after exclusivity"],["Collect media kit information","Ashish","4 days after exclusivity"],["Prepare and send media kit","Pranav","4 days after exclusivity"]].map((r,i)=>`<div class="row"><div><b>Step ${i+1}</b> ${r[0]}<small>Owner ${r[1]} · Deadline ${r[2]}</small></div><button class="btn" onclick="toast('Editing is not wired up yet')">Edit</button></div>`).join("")}</div>`;
+},
+Creators(){
+ const c=S.creators;
+ return head("Creators","Roster",`<button class="btn" onclick="toast('Sheet import not connected yet')">Import sheet</button> <button class="btn p" onclick="toast('Add creator form opens here')">+ Add creator</button>`)+
+ `<div class="card scroll"><table><tr><th></th><th>Creator</th><th>Type</th><th>Niche</th><th>Followers</th><th>Location</th><th>Audience</th><th>Commercials</th><th>Status</th></tr>
+ ${c.map(r=>`<tr><td><input type="checkbox" ${S.sel.has(r[0])?"checked":""} onchange="pick('${r[0]}')"></td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>₹${(+r[6]).toLocaleString("en-IN")}<br><small class="note">1 Reel + 1 month ad rights</small></td><td>${tag(r[7])}</td></tr>`).join("")}</table>
+ <div class="note" style="margin-top:12px">Commercials are package rates (1 Reel plus 1 month of ad rights), not standalone reel fees.</div></div>
+ <div class="card"><div class="row" style="border:0"><div><b>${S.sel.size} creators selected</b><small>For campaign: Spring launch</small></div><button class="btn p" onclick="exportCsv()">Export to CSV</button></div></div>`;
+},
+Brands:()=>soon("Brands","Existing brand dashboard goes here after the Phase 0 audit. No features are removed before that."),
+Campaigns:()=>soon("Campaigns","Stages: enquiry, discussion, shortlisting, negotiation, confirmed, execution, review, posted, invoiced, paid, closed."),
+Team(){return head("Team","Workload by person")+`<div class="card">${load("Sai",50,"COO · 6 open")}${load("Ashish",75,"Business Outreach · 9 open")}${load("Pranav",66,"Graphics · 8 open")}</div><div class="note">Workload reflects open task counts only, not quality or complexity.</div>`},
+Reports(){return head("Reports","Weekly reporting")+`<div class="grid"><div class="card"><h3>Employee reports</h3><div class="row"><div>Pranav<small>Draft compiled Saturday</small></div>${tag("Review")}</div><div class="row"><div>Ashish<small>Draft compiled Saturday</small></div>${tag("Review")}</div></div>
+ <div class="card"><h3>Creator reports</h3><div class="row"><div>4 reports ready<small>Founders approve Sunday, send Monday</small></div><button class="btn" onclick="toast('Preview opens here')">Preview</button></div></div></div><div class="note">Reports are compiled from recorded activity only. No scores are invented.</div>`},
+Settings:()=>soon("Settings","Users, permissions, notification preferences and report schedule.")
+};
+function soon(h,s){return head(h,s)+`<div class="card"><div class="note">Not built yet. Planned for a later phase.</div></div>`}
+function go(v){S.view=v;render()}
+function pick(n){S.sel.has(n)?S.sel.delete(n):S.sel.add(n);render()}
+function flag(id){const v=$("#iss").value.trim();if(!v)return toast("Describe the issue first");const t=S.tasks.find(x=>x.id===id);t.st="Blocked";S.issue=null;toast("Issue raised. Sai notified.");render()}
+function exportCsv(){const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(r=>S.sel.has(r[0])));
+ const b=new Blob([rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="creators.csv";a.click();toast("Exported")}
+function render(){
+ $("#nav").innerHTML=`<div class="brand">Hook OS</div>`+SECTIONS.map(s=>`<button class="${S.view===s?"on":""}" onclick="go('${s}')">${s}</button>`).join("")+
+  `<div class="role">View as<br><select onchange="S.role=this.value;render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v}</option>`).join("")}</select></div>`;
+ $("#main").innerHTML=V[S.view]();
+}
+render();
+</script>
+</body>
+</html>
