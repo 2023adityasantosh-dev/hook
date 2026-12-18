@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hook OS</title>
-<script>(function(){try{var t=localStorage.getItem("hook-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
+<script>(function(){try{var t=localStorage.getItem("hook-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;try{if(localStorage.getItem("hook-role")==="keshav")document.documentElement.dataset.skin="mono"}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -589,6 +589,92 @@ input[type=checkbox]{accent-color:var(--pink)}
 .cat.land svg{animation:landsq .55s var(--spring)}
 @keyframes landsq{0%{transform:scale(1.22,.74)}35%{transform:scale(.92,1.12)}100%{transform:none}}
 @media (max-width:820px){.catsw .t{display:none}.catsw{padding:0 6px}}
+
+/* ===== founders' tools ===== */
+.sheet{display:flex;flex-direction:column;height:100%;min-height:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid[hidden],.f[hidden]{display:none}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}.f.w{grid-column:1/-1}
+.f.fgrid{display:grid}.f.fgrid[hidden]{display:none}
+.f input:not([type=checkbox]),.f select,.f textarea,.inp{width:100%;font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:10px 14px;border-radius:var(--r-s);border:1.5px solid var(--card-line);background:var(--fill)}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.inp:focus{border-color:var(--pink);outline:0}
+.inp option,.f option{background:var(--paper);color:var(--ink)}
+.inp.s{width:auto;padding:7px 12px;font-size:13px}
+.ck{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;grid-column:1/-1}
+.money{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.calc{grid-column:1/-1;background:var(--fill);border-radius:var(--r-s);padding:12px 16px;font-size:13px;color:var(--ink-2)}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.calc b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.calc.warn{color:var(--late);font-weight:600}.calc:empty{display:none}
+.tg{all:unset;cursor:pointer;position:relative;flex:none;width:34px;height:20px;border-radius:99px;background:var(--line-2);transition:background .2s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-checked=true]{background:var(--signal)}.tg[aria-checked=true]::after{left:16px}
+.tgc{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tgc small,td .sub{display:block;color:var(--muted);font-size:12px}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.sum{background:var(--card);border:1px solid var(--card-line);border-radius:var(--r-m);padding:16px 18px;box-shadow:var(--card-sh)}
+.sum span{font-size:13px;color:var(--muted);font-weight:600;display:block}.sum b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sum.hot{background:var(--grad);color:#fff;border-color:transparent}.sum.hot span{color:#fff}
+.cats2{display:grid;gap:10px;padding:6px 0 10px}
+.cbar{display:grid;grid-template-columns:150px 1fr 100px;gap:14px;align-items:center;font-size:14px}
+.cbar i{display:block;height:12px;border-radius:99px;background:var(--grad);width:var(--w);min-width:3px}.cbar b{text-align:right;font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.day{background:var(--card);border:1px solid var(--card-line);border-radius:var(--r-m);padding:12px;min-height:240px}
+.day h4{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:10px}.day.now{border-color:var(--signal)}.day.now h4{color:var(--signal)}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 10px;border-radius:12px;margin-bottom:8px;font-size:13px;background:color-mix(in srgb,var(--hue) 20%,var(--paper));overflow-wrap:anywhere}
+.ev b{display:block;font-weight:700;line-height:1.25}.ev small{color:var(--ink-2);display:block;font-size:12px}.ev em{font-style:normal;font-weight:700;color:var(--late);font-size:12px}
+.ev:hover{outline:1.5px solid var(--hue)}.ev:focus-visible{outline:2px solid var(--ink)}
+.inbox{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;align-items:start}
+.mails{background:var(--card);border:1px solid var(--card-line);border-radius:var(--r-l);overflow:hidden}
+.mail{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:14px 18px;border-bottom:1px dashed var(--rule)}
+.mail:last-child{border-bottom:0}.mail:hover{background:var(--row)}.mail.on{background:var(--fill-2)}.mail:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.mail .l{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}.mail b{display:block;font-weight:500}.mail.un b{font-weight:800}
+.mail .sub{font-size:13px;color:var(--muted)}
+.read h2{font-size:22px;font-weight:700;line-height:1.25;margin-bottom:6px}.read .txt{white-space:pre-line;margin:18px 0;max-width:65ch;line-height:1.6}
+.note{background:var(--hold-bg);color:var(--ink);border-radius:var(--r-s);padding:12px 16px;font-size:14px;margin-bottom:18px}
+.eod p{margin:4px 0;font-size:14px;color:var(--ink-2);white-space:pre-line}.eod p b{color:var(--ink)}
+.eod+.eod{border-top:1px dashed var(--rule)}.eod{padding:14px 0}.eod .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.eod .hd small{color:var(--muted)}
+.photo{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--fill-2);display:grid;place-items:center}
+.who img.av{object-fit:cover}
+.crew{max-height:calc(100vh - 84px);overflow-y:auto}
+.side{scrollbar-width:none}.nav{flex:none}
+@media (max-height:980px) and (min-width:821px){.nav{padding:7px 14px}.navgap{height:8px;flex:none}.logo{padding-bottom:14px}}
+@media (max-width:1000px){.inbox{grid-template-columns:1fr}}
+@media (max-width:520px){.fgrid,.f.fgrid{grid-template-columns:1fr}.cbar{grid-template-columns:100px 1fr 84px}}
+
+/* ===== Keshav: plain black and white ===== */
+:root[data-skin=mono]{filter:grayscale(1);
+ --paper:#fff;--ink:#000;--ink-2:#262626;--muted:#595959;--rule:#d4d4d4;--line-2:#8c8c8c;--fill:#f4f4f4;--fill-2:#e8e8e8;--dot:#a3a3a3;
+ --signal:#000;--signal-ink:#000;--signal-bg:transparent;--pink:#000;--lime:#000;--sun:#000;--grad:linear-gradient(#000,#000);--card:#fff;--card-line:#d4d4d4;--card-sh:none;
+ --late:#000;--late-bg:#e8e8e8;--late-line:#000;--good:#000;--good-bg:#f4f4f4;--hold:#000;--hold-bg:#f4f4f4;--rev:#8c8c8c;--todo:#d4d4d4;--row:#f4f4f4;--r-s:4px;--r-m:6px;--r-l:6px;--display:var(--font)}
+:root[data-skin=mono][data-theme=dark]{
+ --paper:#000;--ink:#fff;--ink-2:#d9d9d9;--muted:#a6a6a6;--rule:#333;--line-2:#737373;--fill:#141414;--fill-2:#242424;--dot:#737373;
+ --signal:#fff;--signal-ink:#fff;--pink:#fff;--lime:#fff;--sun:#fff;--grad:linear-gradient(#fff,#fff);--card:#000;--card-line:#333;
+ --late:#fff;--late-bg:#242424;--late-line:#fff;--good:#fff;--good-bg:#141414;--hold:#fff;--hold-bg:#141414;--rev:#8c8c8c;--todo:#404040;--row:#141414}
+[data-skin=mono] body::before,[data-skin=mono] .aurora,[data-skin=mono] .fx,[data-skin=mono] .cat,[data-skin=mono] .yarn,[data-skin=mono] .mouse,[data-skin=mono] .puddle,[data-skin=mono] .brawl,[data-skin=mono] .catsw,[data-skin=mono] .catbtn,[data-skin=mono] .crew,[data-skin=mono] .blob,[data-skin=mono] .t-late::after,[data-skin=mono] .gate::before,[data-skin=mono] .gate::after{display:none!important}
+[data-skin=mono] *{animation:none!important;box-shadow:none!important;backdrop-filter:none!important}
+[data-skin=mono] :is(.tile,.sec,.tw,.camp,.mytask,.wstep){background-image:none}
+[data-skin=mono] :is(.tile,.btn,.camp,.logo b,.nav,.item):hover,[data-skin=mono] :is(.nav svg.i,.item .ic){transform:none!important}
+[data-skin=mono] .t-late{background-image:var(--grad)}
+[data-skin=mono] :is(.btn,.nav,.seg,.seg button,.search,.iconbtn,.toast,.date,.me,.me select,.pri,.chip,.selbar,.lane h4,.sample,.signer,.drawer,.ev,.sh span){border-radius:4px}
+[data-skin=mono] .logo b{border-radius:4px;transform:none}
+[data-skin=mono] :is(.logo b,.nav.on,.nav.on .n,.seg button.on,.btn.go,.toast,.t-late,.t-late .tl,.t-late em,.gate,.gate p,.clock span,.signer small,.sum.hot,.sum.hot span,.tick.on,.stepn.d){color:var(--paper)}
+[data-skin=mono] .nav.on .n{background:none}
+[data-skin=mono] .av{background:var(--fill-2);color:var(--ink)}
+[data-skin=mono] .gate .av,[data-skin=mono] .signer.ok .av{background:var(--paper);color:var(--ink)}
+[data-skin=mono] .gate .btn.go{background:var(--paper);color:var(--ink)}[data-skin=mono] .gate .btn:not(.go){color:var(--paper);border-color:var(--paper);background:none}
+[data-skin=mono] .signer{background:none;border:1px solid var(--paper)}
+[data-skin=mono] .brief button,[data-skin=mono] .brief button.bad{background:none;border-bottom:3px solid var(--ink);border-radius:0}
+[data-skin=mono] .t-rev b{background:none;color:var(--ink)}[data-skin=mono] .rf{filter:none}
+[data-skin=mono] .st.done::before{background:none;border:2px solid var(--ink)}
+[data-skin=mono] .tg::after{background:var(--paper)}
+[data-skin=mono] .ev{background:var(--card);border:1px solid var(--line-2)}[data-skin=mono] .ev.mine{background:var(--ink);color:var(--paper)}[data-skin=mono] .ev.mine :is(small,em){color:var(--paper)}
+[data-skin=mono] .drawer{background:var(--paper)}
+/* keep phones from scrolling sideways */
+.app>div{min-width:0}.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{flex:none}.cols>*,.rep>*,.inbox>*{min-width:0}
+@media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -603,7 +689,7 @@ input[type=checkbox]{accent-color:var(--pink)}
       <button class="catsw" id="catsw" role="switch" aria-checked="true" aria-label="Cats on or off" onclick="toggleCat()"><span class="k"></span><span class="t">Cats</span></button>
       <button class="iconbtn catbtn" id="catbtn" aria-label="Cat crew: rename or hide the cats" onclick="toggleCrew()" aria-expanded="false"><svg class="i"><use href="#i-paw"/></svg></button>
       <button class="iconbtn" aria-label="Notifications" onclick="toast('3 new notifications')"><svg class="i"><use href="#i-bell"/></svg><span class="pip"></span></button>
-      <div class="av" id="meav"></div>
+      <button class="av" id="meav" style="border:0;cursor:pointer" aria-label="Switch between Prajkta and Keshav" title="Switch between Prajkta and Keshav" onclick="setRole(S.role==='founder'?'keshav':'founder')"></button>
     </header>
     <main id="main"></main>
   </div>
@@ -638,6 +724,10 @@ input[type=checkbox]{accent-color:var(--pink)}
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
   <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.6"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><circle cx="9.3" cy="6.5" r="1.8"/><circle cx="14.7" cy="6.5" r="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></symbol>
+  <symbol id="i-deal" viewBox="0 0 24 24"><path d="M7 5h10M7 9.5h10M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7 6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2.5"/><path d="M4 10.5h16M15.5 15h1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
 </svg>
 
@@ -645,9 +735,9 @@ input[type=checkbox]{accent-color:var(--pink)}
 /* Sample data for illustration. Not real records. */
 const TODAY=new Date();
 const fmt=(d,o)=>d.toLocaleDateString("en-IN",o);
-const PEOPLE={Prajkta:{ini:"PW",role:"Co-founder, CBO",hue:"#d9480f"},Keshav:{ini:"K",role:"Co-founder, CEO",hue:"#2b8a3e"},Sai:{ini:"S",role:"COO",hue:"#9c6f19"},Ashish:{ini:"A",role:"Business Outreach",hue:"#c2255c"},Pranav:{ini:"P",role:"Graphics",hue:"#0c8599"}};
+const PEOPLE={Prajkta:{ini:"PW",role:"Co-founder, CBO",hue:"#d9480f"},Keshav:{ini:"K",role:"Co-founder, CEO",hue:"#2b8a3e"},Sai:{ini:"S",role:"COO",hue:"#9c6f19"},Ashish:{ini:"A",role:"Business Outreach",hue:"#c2255c"},Pranav:{ini:"P",role:"Graphics",hue:"#0c8599"},Riya:{ini:"R",role:"Sales (sample)",hue:"#7048e8"},Arjun:{ini:"AR",role:"Sales (sample)",hue:"#1971c2"}};
 const CHUE=["#e8590c","#5c940d","#a61e4d","#087f5b","#b08900","#862e9c"];
-const ROLES={founder:{label:"Prajkta (Founder)",me:"Prajkta"},coo:{label:"Sai (COO)",me:"Sai"},employee:{label:"Pranav (Graphics)",me:"Pranav"}};
+const ROLES={founder:{label:"Prajkta",me:"Prajkta"},keshav:{label:"Keshav",me:"Keshav"},riya:{label:"Riya (sales preview)",me:"Riya",sales:true},arjun:{label:"Arjun (sales preview)",me:"Arjun",sales:true}};
 const STATUS={todo:["Not started",""],progress:["In progress","progress"],blocked:["Blocked","blocked"],review:["Submitted for review","review"],changes:["Changes requested","changes"],done:["Approved","done"]};
 
 const S={view:"Overview",role:"founder",filter:"all",ctype:"All",tab:"Today",issue:null,open:null,q:"",
@@ -682,7 +772,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ic=(n,c="")=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
 const hue=n=>PEOPLE[n]?.hue||CHUE[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%CHUE.length];
-const av=n=>`<span class="av" title="${n}" style="--hue:${hue(n)}">${PEOPLE[n]?.ini||n[0]}</span>`;
+const av=n=>`<span class="av" title="${esc(n)}" style="--hue:${hue(n)}">${esc(PEOPLE[n]?.ini||n[0]||"?")}</span>`;
 const me=()=>ROLES[S.role].me;
 const isLate=t=>t.due<0&&t.st!=="done";
 const dueText=t=>{if(t.st==="done")return "Done";if(t.due<0)return `${-t.due} day${t.due<-1?"s":""} late`;if(t.due===0)return "Today"+(t.time?", "+t.time:"");if(t.due===1)return "Tomorrow";const d=new Date(TODAY);d.setDate(d.getDate()+t.due);return fmt(d,{weekday:"short",day:"numeric",month:"short"})};
@@ -715,7 +805,7 @@ V.Overview=()=>{
  const dateLine=fmt(TODAY,{weekday:"long",day:"numeric",month:"long"});
  const hero=coo
   ?`${c.today} tasks are due today. <button class="bad" onclick="setFilter('late')">${c.late} are late</button>, <button class="bad" onclick="setFilter('blocked')">${c.blocked} blocked</button> and <button onclick="setFilter('review')">${c.review} waiting</button> for your review.`
-  :`<button class="bad" onclick="setFilter('late')">${c.late} tasks are late</button> and tomorrow's list ${both?"is approved":`needs <button onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">your approval</button>`}. <span class="q">Everything else is on track.</span>`;
+  :`<button class="bad" onclick="setFilter('late')">${c.late} tasks are late</button> and tomorrow's list ${both?"is approved":ap[me()]?`is waiting on ${other()}`:`needs <button onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">your approval</button>`}. <span class="q">Everything else is on track.</span>`;
  const people=["Sai","Ashish","Pranav"].map(n=>{
   const l=S.tasks.filter(t=>t.who===n),k=x=>l.filter(x).length,tot=l.length||1;
   const seg=[["k-done",k(t=>t.st==="done")],["k-prog",k(t=>t.st==="progress")],["k-rev",k(t=>t.st==="review"||t.st==="changes")],["k-late",k(t=>isLate(t)||t.st==="blocked")],["k-todo",k(t=>t.st==="todo"&&!isLate(t))]];
@@ -725,7 +815,7 @@ V.Overview=()=>{
    ["late","alert","Collect media kit information","Ashish, 1 day late. Pranav's media kit for Samit depends on it.","Reassign"],
    ["late","flag","Follow up with 6 agency leads","Ashish flagged a blocker: waiting on rate card from Keshav.","Escalate"],
    ["hold","clock","Update media kit template","Pranav submitted it for review this morning.","Review"]]
-  :[...(both?[]:[["hold","list","Tomorrow's task list","14 tasks for 3 people. Keshav has approved.","Approve"]]),
+  :[...(ap[me()]?[]:[["hold","list","Tomorrow's task list",`14 tasks for 3 people. ${ap[other()]?other()+" has approved.":"Neither founder has approved yet."}`,"Approve"]]),
    ["late","flag","Escalated: Samit's media kit","Raised by Sai. Ashish's input is a day late.","Open"],
    ["","report","Creator weekly reports","4 reports compiled. They go out Monday once approved.","Review"]];
  return `<div class="date">${dateLine}</div>
@@ -734,7 +824,7 @@ V.Overview=()=>{
   <div class="clock"><b>9:00</b><span>Publishes to My tasks</span></div>
   <div><h2>Tomorrow's task list ${both?"is approved":"is waiting on approval"}</h2><p>${both?"It goes out to each person's My tasks at 9:00 AM IST.":"Both founders must approve before it can go out to the team."}</p>
    <div class="signers">${["Prajkta","Keshav"].map(n=>`<div class="signer ${ap[n]?"ok":""}">${ap[n]?`<span class="av">${ic("check")}</span>`:av(n)}<div>${n}<small>${ap[n]?"Approved":"Not yet approved"}</small></div></div>`).join("")}</div></div>
-  <div>${S.role==="founder"&&!ap.Prajkta?`<button class="btn go" onclick="approve()">Approve list</button>`:`<button class="btn" onclick="go('Tasks')">View 14 tasks</button>`}</div>
+  <div>${!ap[me()]?`<button class="btn go" onclick="approve()">Approve list</button>`:`<button class="btn" onclick="go('Tasks')">View 14 tasks</button>`}</div>
  </section>
  <div class="cols">
   <div>
@@ -748,6 +838,8 @@ V.Overview=()=>{
    <div class="sec">${sh(coo?"Needs you":"Waiting on you",att.length+" items")}
     ${att.map(a=>`<div class="item"><span class="ic ${a[0]}">${ic(a[1])}</span><div class="body"><b>${a[2]}</b><p>${a[3]}</p></div><button class="btn sm" onclick="${a[4]==="Approve"?"approve()":a[4]==="Review"&&coo?"openTask(103)":`toast('${a[4]}: opened')`}">${a[4]}</button></div>`).join("")}
    </div>
+   <div class="sec">${sh("Sales updates today",eodSent())}${todayEod()}<button class="btn sm" style="margin:4px 0 10px" onclick="go('Sales')">Open sales</button></div>
+   <div class="sec">${sh("Meetings today",D.events.filter(e=>e.d===now()).length)}${D.events.filter(e=>e.d===now()).sort((a,b)=>a.s.localeCompare(b.s)).map(e=>`<div class="item"><div class="body"><b>${esc(e.t)}</b><p>${e.s} to ${e.e}, ${e.who==="Both"?"both of you":e.who}</p></div></div>`).join("")||`<div class="empty">No meetings today.</div>`}</div>
    <div class="sec">${sh("Campaigns by stage","11 live")}
     <div class="pipe">${[["Enquiry",3],["Shortlisting",2],["Negotiation",2],["Execution",2],["Content review",1],["Invoiced",1]].map((p,i)=>`<div class="${i===3?"hot":""}"><i style="--h:${p[1]*30}px;--g:${i}"></i><b data-n="${p[1]}">${p[1]}</b><span>${p[0]}</span></div>`).join("")}</div>
    </div>
@@ -800,18 +892,6 @@ V.Workflows=()=>{
  <div class="sec">${sh("Other workflows")}${["Samit, 4 of 5 done","Rahul, 1 of 5 done"].map(x=>`<div class="item"><span class="ic">${ic("flow")}</span><div class="body"><b>${x.split(",")[0]}</b><p>${x.split(", ")[1]}</p></div><button class="btn sm" onclick="toast('Opened')">Open</button></div>`).join("")}</div></div>`;
 };
 
-V.Creators=()=>{
- const types=["All","Exclusive","Network","UGC"],q=S.q.toLowerCase();
- const list=S.creators.filter(c=>(S.ctype==="All"||c.type===S.ctype)&&(!q||(c.n+c.niche+c.loc).toLowerCase().includes(q)));
- return ph("Creators",`${S.creators.length} creators on the roster.`,`<button class="btn" onclick="toast('Sheet import is not connected yet')">Import sheet</button><button class="btn primary" onclick="toast('Add creator form opens here')">${ic("plus")}Add creator</button>`)+
- `<div class="toolbar"><div class="seg">${types.map(t=>`<button class="${S.ctype===t?"on":""}" onclick="S.ctype='${t}';render()">${t}<span class="c">${t==="All"?S.creators.length:S.creators.filter(c=>c.type===t).length}</span></button>`).join("")}</div></div>
- <div class="tw"><table><thead><tr><th style="width:36px"><input type="checkbox" aria-label="Select all" ${list.length&&list.every(c=>S.sel.has(c.n))?"checked":""} onchange="selAll(this.checked)"></th><th>Creator</th><th>Type</th><th>Niche</th><th class="num">Followers</th><th>Location</th><th>Audience</th><th class="num">Package rate</th><th>Status</th></tr></thead><tbody>
- ${list.map(c=>`<tr><td><input type="checkbox" aria-label="Select ${c.n}" ${S.sel.has(c.n)?"checked":""} onchange="pick('${c.n}')"></td><td><div class="who">${av(c.n)}<span class="t">${c.n}</span></div></td><td>${c.type}</td><td>${c.niche}</td><td class="num">${c.f}</td><td>${c.loc}</td><td>${c.aud}</td><td class="num">₹${c.rate.toLocaleString("en-IN")}</td><td><span class="st ${c.st==="Active"?"done":c.st==="Onboarding"?"progress":""}">${c.st}</span></td></tr>`).join("")||`<tr><td colspan="9" class="empty">No creators match.</td></tr>`}
- </tbody></table></div>
- <p class="foot">Package rate covers 1 Reel plus 1 month of ad rights. It is not a standalone reel fee. Followers refresh daily at 6:00 AM.</p>
- ${S.sel.size?`<div class="selbar"><div><b>${S.sel.size} selected</b> <small>for Spring launch</small></div><div class="spacer"></div><button class="btn sm ghost" onclick="S.sel.clear();render()">Clear</button><button class="btn sm go" onclick="exportCsv()">${ic("down")}Export to CSV</button></div>`:""}`;
-};
-
 V.Brands=()=>ph("Brands","Relationship status and next follow-ups.",`<button class="btn primary" onclick="toast('Add brand form opens here')">${ic("plus")}Add brand</button>`)+
  `<div class="tw"><table><thead><tr><th>Brand</th><th>Category</th><th>Owner</th><th>Status</th><th>Last contact</th><th>Next step</th></tr></thead><tbody>
  ${[["Notion-style tools co.","Productivity","Keshav","In discussion","2 days ago","Send creator shortlist"],["Fintech app","Finance","Keshav","Negotiation","Yesterday","Confirm rates for Rahul"],["D2C skincare","Beauty","Prajkta","Enquiry","Today","Reply to brief"],["Edtech platform","Education","Ashish","Prospect","5 days ago","First outreach"],["Gadget retailer","Electronics","Keshav","Confirmed","Last week","Collect content brief"]].map(b=>`<tr><td class="t">${b[0]}</td><td>${b[1]}</td><td><div class="who">${av(b[2])}${b[2]}</div></td><td><span class="st ${b[3]==="Confirmed"?"done":b[3]==="Negotiation"?"review":"progress"}">${b[3]}</span></td><td>${b[4]}</td><td>${b[5]}</td></tr>`).join("")}
@@ -836,10 +916,212 @@ V.Reports=()=>ph("Reports","Week of 7 to 13 December. Compiled Saturday, founder
   <div class="obs" style="margin-top:10px"><h5>Needs a founder decision</h5>Rate card for agency follow-ups. Ashish has been blocked since Thursday.</div></div></div>
  <div class="sec">${sh("Creator reports","4 ready")}${["Krishna","Avani","Shubham","Rahul"].map((n,i)=>`<div class="item"><span class="ic">${ic("report")}</span><div class="body"><b>${n}</b><p>${[3,5,1,0][i]} inbound, ${[6,4,2,3][i]} outbound${[3,5,1,0][i]===0?". No new inbound brand activity this week.":""}</p></div><button class="btn sm" onclick="toast('Preview opened')">Preview</button></div>`).join("")}</div>`;
 
-V.Settings=()=>ph("Settings","Who can see and change what.")+
- `<div class="tw"><table class="mx"><thead><tr><th>Permission</th><th>Founders</th><th>COO</th><th>Employees</th><th>Editors</th><th>Creators</th></tr></thead><tbody>
- ${[["Create tasks",1,1,0,0,0],["Approve daily task list",1,0,0,0,0],["Review submitted work",1,1,0,0,0],["See creator rates",1,0,0,0,0],["See company-wide dashboards",1,1,0,0,0],["Upload deliverables",1,1,1,1,0],["See own reports",1,1,1,0,1]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v?"yes":"no"}">${v?ic("check"):"—"}</td>`).join("")}</tr>`).join("")}
- </tbody></table></div>`;
+/* ---------- founders' tools: data ---------- */
+const isSales=()=>!!ROLES[S.role].sales;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now=()=>iso(new Date());
+const dayOff=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nice=(s,o={day:"numeric",month:"short",year:"numeric"})=>{const d=new Date(s+"T00:00");return isNaN(d)?"":fmt(d,o)};
+const inr=n=>"₹"+Math.round(n||0).toLocaleString("en-IN");
+const REPS=["Riya","Arjun"];
+const ECATS=["Software","Salaries","Freelancers","Operations","Miscellaneous"];
+const STAGES=["New","Contacted","In talks","Won","Lost"];
+/* Sample data for illustration. Not real records. */
+const SEED=()=>({seq:100,
+ contacts:[
+  {id:1,n:"Neha Rao",org:"Futureence",kind:"Brand",email:"neha@futureence.example",phone:"",notes:"Prefers email. Handles all creator briefs."},
+  {id:2,n:"Kabir Shah",org:"Gadget retailer",kind:"Brand",email:"kabir@gadgets.example",phone:"",notes:""},
+  {id:3,n:"Ishita Menon",org:"Bluebird Media",kind:"Agency",email:"ishita@bluebird.example",phone:"",notes:"Works with several fintech brands."}],
+ deals:[
+  {id:11,creator:"Avani",brand:"Futureence",poc:1,value:60000,date:dayOff(-6),com:true,cv:15,cu:"%",mk:true,mv:10,mu:"%"},
+  {id:12,creator:"Krishna",brand:"Gadget retailer",poc:2,value:45000,date:dayOff(-14),com:true,cv:15,cu:"%",mk:false,mv:0,mu:"%"},
+  {id:13,creator:"Rahul",brand:"Fintech app",poc:3,value:80000,date:dayOff(-21),com:false,cv:0,cu:"%",mk:true,mv:12000,mu:"₹"}],
+ expenses:[
+  {id:21,n:"Claude subscription",cat:"Software",amt:8500,date:dayOff(-3)},{id:22,n:"Team salaries",cat:"Salaries",amt:120000,date:dayOff(-12)},
+  {id:23,n:"Reel editing, 4 videos",cat:"Freelancers",amt:14000,date:dayOff(-8)},{id:24,n:"Studio rent",cat:"Operations",amt:18000,date:dayOff(-35)},{id:25,n:"Courier",cat:"Miscellaneous",amt:900,date:dayOff(-1)}],
+ rtasks:[
+  {id:31,rep:"Riya",t:"Call 5 skincare brands",done:dayOff(0)},{id:32,rep:"Riya",t:"Send creator list to Futureence",done:""},
+  {id:33,rep:"Arjun",t:"Follow up with 3 agency leads",done:""},{id:34,rep:"Arjun",t:"Update the lead list",done:dayOff(-1)}],
+ leads:[
+  {id:41,rep:"Riya",brand:"D2C skincare",stage:"In talks",value:70000,next:"Send rates tomorrow"},{id:42,rep:"Riya",brand:"Coffee brand",stage:"New",value:30000,next:"First call"},
+  {id:43,rep:"Arjun",brand:"Edtech platform",stage:"Won",value:90000,next:"Share brief"},{id:44,rep:"Arjun",brand:"Travel app",stage:"Contacted",value:40000,next:"Waiting for a reply"}],
+ eod:[
+  {id:51,rep:"Riya",date:dayOff(0),worked:"Spoke to 5 skincare brands. Two want to see creators.",follow:"Send rates to the D2C skincare brand.",hard:"",done:["Call 5 skincare brands"]},
+  {id:52,rep:"Arjun",date:dayOff(-1),worked:"Closed the edtech deal and cleaned up the lead list.",follow:"Share the brief with the edtech team.",hard:"The travel app hasn't replied in a week.",done:["Update the lead list"]}],
+ events:[
+  {id:61,who:"Prajkta",t:"Futureence review call",d:dayOff(0),s:"11:00",e:"11:30"},{id:62,who:"Keshav",t:"Fintech rate talk",d:dayOff(0),s:"11:00",e:"12:00"},
+  {id:63,who:"Both",t:"Founders' weekly",d:dayOff(1),s:"17:00",e:"18:00"},{id:64,who:"Keshav",t:"Agency intro, Bluebird",d:dayOff(2),s:"15:00",e:"15:45"},{id:65,who:"Prajkta",t:"New creator call",d:dayOff(-1),s:"16:00",e:"16:30"}],
+ accounts:[{id:71,c:"Avani",email:"avani@hook.example"},{id:72,c:"Krishna",email:"krishna@hook.example"},{id:73,c:"Rahul",email:"rahul@hook.example"}],
+ mails:[
+  {id:81,acc:71,from:"Neha Rao",email:"neha@futureence.example",sub:"Second reel with Avani",txt:"Hi team,\n\nThe first reel did well for us. Could Avani do a second one next month?\n\nNeha",when:"10:20 AM",to:"Prajkta",read:false,rep:false},
+  {id:82,acc:73,from:"Ishita Menon",email:"ishita@bluebird.example",sub:"Rates for Rahul",txt:"Hi,\n\nPlease share Rahul's rate for one reel and a month of ad rights.\n\nIshita",when:"9:05 AM",to:"Keshav",read:false,rep:false},
+  {id:83,acc:72,from:"Kabir Shah",email:"kabir@gadgets.example",sub:"Phone review: final file",txt:"Got the final video, thank you. Posting on Friday works for us.\n\nKabir",when:"Yesterday",to:"Prajkta",read:true,rep:true}]
+});
+let D;try{D=JSON.parse(localStorage.getItem("hook-data"))}catch(e){}
+if(!D||!D.deals)D=SEED();
+if(D.creators)S.creators=D.creators;else S.creators.forEach((c,i)=>c.id=i+1);
+S.sel=new Set();
+Object.assign(S,{btab:"Brands",exp:"month",from:dayOff(-30),to:dayOff(0),cal:"Combined",week:0,box:"mine",mail:null,draft:null});
+function save(){D.creators=S.creators;try{localStorage.setItem("hook-data",JSON.stringify(D));return true}catch(e){toast("Couldn't save: this browser's storage is full or blocked");return false}}
+const nid=()=>++D.seq;
+const by=(l,id)=>l.find(x=>x.id===id);
+const num=v=>Math.max(0,parseFloat(v)||0);
+const other=()=>me()==="Prajkta"?"Keshav":"Prajkta";
+const hit=s=>!S.q||s.toLowerCase().includes(S.q.toLowerCase());
+const opts=(l,v)=>l.map(o=>{const [k,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}" ${String(k)===String(v)?"selected":""}>${esc(t)}</option>`}).join("");
+const fld=(l,name,v="",a="",w="")=>`<label class="f ${w}">${l}<input name="${name}" value="${esc(v)}" ${a}></label>`;
+const sel=(l,name,o,v,a="",w="")=>`<label class="f ${w}">${l}<select name="${name}" ${a}>${opts(o,v)}</select></label>`;
+const area=(l,name,v="")=>`<label class="f w">${l}<textarea name="${name}">${esc(v)}</textarea></label>`;
+const segs=(l,cur,fn)=>`<div class="seg">${l.map(([k,t,n])=>`<button class="${cur===k?"on":""}" aria-pressed="${cur===k}" onclick="${fn}('${k}')">${t}${n==null?"":`<span class="c">${n}</span>`}</button>`).join("")}</div>`;
+const note=t=>`<div class="note">${t}</div>`;
+let SAVE=null;
+function submitSheet(f){if(SAVE(Object.fromEntries(new FormData(f)))!==false){closeTask();render()}}
+function sheet(title,body,fn,del){S.open="form";SAVE=fn;
+ $("#drawer").innerHTML=`<form class="sheet" onsubmit="event.preventDefault();submitSheet(this)"><div class="dh"><h2>${title}</h2><button type="button" class="iconbtn" aria-label="Close" onclick="closeTask()">${ic("x")}</button></div>
+ <div class="db"><div class="fgrid">${body}</div></div><div class="df">${del?`<button type="button" class="btn" style="margin-right:auto" onclick="${del}">Delete</button>`:""}<button type="button" class="btn" onclick="closeTask()">Cancel</button><button class="btn go">Save</button></div></form>`;
+ $("#drawer").setAttribute("aria-label",title);
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");const i=$("#drawer .db input:not([type=file]),#drawer .db select");if(i)i.focus({preventScroll:true})}
+function del(list,id,what){if(!confirm(`Delete ${what}? This can't be undone.`))return;D[list]=D[list].filter(x=>x.id!==id);
+ if(list==="contacts")D.deals.forEach(d=>{if(d.poc===id)d.poc=null});save();closeTask();render();toast("Deleted")}
+
+/* ---------- brand deals ---------- */
+function calc(d){const part=(on,v,u)=>on?(u==="%"?d.value*num(v)/100:num(v)):0;const com=part(d.com,d.cv,d.cu),mk=part(d.mk,d.mv,d.mu);return{com,mk,bill:d.value+mk,earn:com+mk,creator:d.value-com}}
+V.Deals=()=>{
+ const list=D.deals.filter(d=>hit(d.creator+" "+d.brand+" "+(by(D.contacts,d.poc)?.n||""))).sort((a,b)=>b.date.localeCompare(a.date));
+ const T=list.reduce((t,d)=>{const c=calc(d);t.bill+=c.bill;t.com+=c.com;t.mk+=c.mk;return t},{bill:0,com:0,mk:0});
+ const tg=(d,k,amt,v,u)=>`<div class="tgc"><button class="tg" role="switch" aria-checked="${!!d[k]}" aria-label="${k==="com"?"Hook earns commission":"Markup"} on ${esc(d.creator)} and ${esc(d.brand)}" onclick="flip(${d.id},'${k}')"></button><div>${d[k]?inr(amt):"None"}${d[k]&&u==="%"?`<small>${num(v)}%</small>`:""}</div></div>`;
+ return ph("Brand deals","Commission and markup on every deal, for Prajkta and Keshav.",`<button class="btn go" onclick="editDeal()">${ic("plus")}Add deal</button>`)+
+ `<div class="tw"><table><thead><tr><th>Deal</th><th>Contact</th><th class="num">Deal value</th><th>Commission</th><th>Markup</th><th class="num">Hook earns</th><th></th></tr></thead><tbody>${list.map(d=>{const c=calc(d),p=by(D.contacts,d.poc);return `<tr><td><div class="t">${esc(d.creator)} × ${esc(d.brand)}</div><div class="sub">${nice(d.date)}</div></td><td>${p?`<button class="link" onclick="editContact(${p.id})">${esc(p.n)}</button>`:`<button class="link" onclick="editDeal(${d.id})">Add contact</button>`}</td><td class="num">${inr(d.value)}</td><td>${tg(d,"com",c.com,d.cv,d.cu)}</td><td>${tg(d,"mk",c.mk,d.mv,d.mu)}</td><td class="num"><b>${inr(c.earn)}</b></td><td><button class="btn sm" onclick="editDeal(${d.id})">Edit</button></td></tr>`}).join("")||`<tr><td colspan="7" class="empty">${S.q?"No deals match your search.":"No deals yet. Add your first one."}</td></tr>`}</tbody></table></div>
+ <div class="sums">${[["Deals",list.length],["Total business",inr(T.bill)],["Commission",inr(T.com)],["Markup",inr(T.mk)]].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}<div class="sum hot"><span>Hook's total earnings</span><b>${inr(T.com+T.mk)}</b></div></div>
+ <p class="foot">Deal value is the price before markup. Commission comes out of it and markup is added on top, so total business is deal value plus markup.</p>`};
+function flip(id,k){const d=by(D.deals,id),v=k==="com"?"cv":"mv";if(!d[k]&&!num(d[v])){editDeal(id,k);return}d[k]=!d[k];save();render()}
+function editDeal(id,turnOn){
+ const d={creator:S.creators[0]?.n||"",brand:"",poc:null,value:"",date:now(),com:true,cv:15,cu:"%",mk:false,mv:"",mu:"%",...(id?by(D.deals,id):{})};if(turnOn)d[turnOn]=true;
+ const names=[...new Set([...S.creators.map(c=>c.n),...(d.creator?[d.creator]:[])])];
+ const amt=(l,k,v,u)=>`<label class="ck"><input type="checkbox" name="${k}" ${d[k]?"checked":""}>${l}</label><div class="f w" data-for="${k}"><div class="money"><input name="${v}" type="number" min="0" step="any" value="${esc(d[v])}" aria-label="${l}: amount"><select name="${u}" aria-label="${l}: percent or rupees">${opts(["%","₹"],d[u])}</select></div></div>`;
+ sheet(id?"Edit deal":"Add deal",sel("Creator","creator",names,d.creator)+fld("Brand","brand",d.brand,"required")+fld("Deal value (₹)","value",d.value,'type="number" min="0" step="any" required')+fld("Date","date",d.date,'type="date" required')+
+  amt("Hook earns commission","com","cv","cu")+amt("There's a markup","mk","mv","mu")+`<div class="calc" id="calc"></div>`+
+  sel("Contact person","poc",[["","No contact"],["new","Add a new contact"],...D.contacts.map(c=>[c.id,`${c.n}, ${c.org}`])],d.poc||"",'onchange="pocNew()"',"w")+
+  `<div class="fgrid f w" id="pocnew" hidden>${fld("Name","pn")+fld("Brand or agency","po","",'placeholder="Same as the brand"')+sel("Type","pk",["Brand","Agency"],"Brand")+fld("Phone","pp","",'type="tel"')+fld("Email","pe","",'type="email"',"w")}</div>`,
+ f=>{
+  const n={creator:f.creator,brand:f.brand.trim(),value:num(f.value),date:f.date,com:!!f.com,cv:num(f.cv),cu:f.cu,mk:!!f.mk,mv:num(f.mv),mu:f.mu};
+  let msg=id?"Deal saved":"Deal added";
+  if(f.poc==="new"){if(!f.pn.trim()){toast("Add the contact's name");return false}const r=linkContact({n:f.pn,org:f.po.trim()||n.brand,kind:f.pk,email:f.pe,phone:f.pp});n.poc=r.c.id;msg+=r.isNew?`. ${r.c.n} added to contacts`:`. Linked to ${r.c.n}, already in contacts`}
+  else n.poc=f.poc?+f.poc:null;
+  if(id)Object.assign(by(D.deals,id),n);else D.deals.push({id:nid(),...n});if(save())toast(msg)},id?`del('deals',${id},'this deal')`:"");
+ const fm=$("#drawer form"),up=()=>{const f=Object.fromEntries(new FormData(fm)),c=calc({...f,value:num(f.value),com:!!f.com,mk:!!f.mk});["com","mk"].forEach(k=>fm.querySelector(`[data-for=${k}]`).hidden=!f[k]);
+  $("#calc").innerHTML=[["Commission",c.com],["Markup",c.mk],["Brand pays",c.bill],["Creator gets",c.creator],["Hook earns",c.earn]].map(x=>`<div><span>${x[0]}</span><b>${inr(x[1])}</b></div>`).join("")};fm.addEventListener("input",up);up()}
+function pocNew(){$("#pocnew").hidden=$("#drawer [name=poc]").value!=="new"}
+
+/* ---------- brand, agency and contact database ---------- */
+const norm=s=>String(s||"").trim().toLowerCase().replace(/\s+/g," "),digits=s=>String(s||"").replace(/\D/g,"").slice(-10);
+function findContact(x,skip){return D.contacts.find(c=>c.id!==skip&&((norm(x.email)&&norm(x.email)===norm(c.email))||(norm(x.n)===norm(c.n)&&(norm(x.org)===norm(c.org)||(digits(x.phone).length===10&&digits(x.phone)===digits(c.phone))))))}
+function linkContact(x){["n","org","email","phone"].forEach(k=>x[k]=(x[k]||"").trim());const c=findContact(x);if(c){["email","phone","notes"].forEach(k=>{if(!c[k]&&x[k])c[k]=x[k]});return{c,isNew:false}}const n={id:nid(),notes:"",...x};D.contacts.push(n);return{c:n,isNew:true}}
+function setBtab(k){S.btab=k;S.q="";$("#q").value="";render()}
+const brandTabs=()=>`<div class="toolbar">${segs([["Brands","Brands"],["Contacts","Contacts",D.contacts.length]],S.btab,"setBtab")}</div>`;
+const brandsList=V.Brands;
+V.Brands=()=>{if(S.btab!=="Contacts")return brandsList().replace('<div class="tw">',()=>brandTabs()+'<div class="tw">');
+ const list=D.contacts.filter(c=>hit([c.n,c.org,c.email,c.phone,c.notes].join(" "))).sort((a,b)=>a.n.localeCompare(b.n));
+ return ph("Contacts","Everyone at brands and agencies Hook has worked with.",`<button class="btn go" onclick="editContact()">${ic("plus")}Add contact</button>`)+brandTabs()+
+ `<div class="tw"><table><thead><tr><th>Name</th><th>Brand or agency</th><th>Email</th><th>Phone</th><th>Worked with</th><th class="num">Deals</th><th></th></tr></thead><tbody>${list.map(c=>{const ds=D.deals.filter(d=>d.poc===c.id);return `<tr><td><div class="t">${esc(c.n)}</div>${c.notes?`<div class="sub">${esc(c.notes)}</div>`:""}</td><td>${esc(c.org)}<div class="sub">${esc(c.kind)}</div></td><td>${c.email?`<a class="link" href="mailto:${esc(encodeURIComponent(c.email).replace("%40","@"))}">${esc(c.email)}</a>`:"—"}</td><td>${esc(c.phone)||"—"}</td><td>${esc([...new Set(ds.map(d=>d.creator))].join(", "))||"—"}</td><td class="num">${ds.length}</td><td><button class="btn sm" onclick="editContact(${c.id})">Edit</button></td></tr>`}).join("")||`<tr><td colspan="7" class="empty">${S.q?"No contacts match your search.":"No contacts yet. They're also added when you log a deal."}</td></tr>`}</tbody></table></div>`};
+function editContact(id){const c=id?by(D.contacts,id):{n:"",org:"",kind:"Brand",email:"",phone:"",notes:""};
+ sheet(id?"Edit contact":"Add contact",fld("Name","n",c.n,"required")+fld("Brand or agency","org",c.org,"required")+sel("Type","kind",["Brand","Agency"],c.kind)+fld("Phone","phone",c.phone,'type="tel"')+fld("Email","email",c.email,'type="email"',"w")+area("Notes","notes",c.notes),
+ f=>{const m=findContact(f,id);if(m&&id){toast(`${m.n} at ${m.org} already has these details`);return false}
+  if(id){Object.assign(c,f);if(save())toast("Contact saved")}else{const r=linkContact(f);if(save())toast(r.isNew?"Contact added":`${r.c.n} is already in your contacts`)}},id?`del('contacts',${id},'this contact')`:"")}
+
+/* ---------- expenses ---------- */
+const PER={month:"This month",last:"Last month",year:"This year",all:"All time",custom:"Custom"};
+function range(){const t=new Date(),y=t.getFullYear(),m=t.getMonth();return S.exp==="month"?[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))]:S.exp==="last"?[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))]:S.exp==="year"?[`${y}-01-01`,`${y}-12-31`]:S.exp==="custom"?[S.from||"0000",S.to||"9999"]:["0000","9999"]}
+function setExp(k){S.exp=k;render()}
+V.Expenses=()=>{const [a,b]=range(),list=D.expenses.filter(e=>e.date>=a&&e.date<=b&&hit(e.n+" "+e.cat)).sort((x,y)=>y.date.localeCompare(x.date)),tot=list.reduce((s,e)=>s+e.amt,0);
+ const cs=ECATS.map(c=>[c,list.filter(e=>e.cat===c).reduce((s,e)=>s+e.amt,0)]),mx=Math.max(1,...cs.map(c=>c[1]));
+ return ph("Expenses","Everything Hook spends, for Prajkta and Keshav.",`<button class="btn go" onclick="editExp()">${ic("plus")}Add expense</button>`)+
+ `<div class="toolbar">${segs(Object.entries(PER),S.exp,"setExp")}${S.exp==="custom"?`<input class="inp s" type="date" aria-label="From" value="${S.from}" onchange="S.from=this.value;render()"><span>to</span><input class="inp s" type="date" aria-label="To" value="${S.to}" onchange="S.to=this.value;render()">`:""}</div>
+ <div class="sec">${sh(`${inr(tot)} spent`,`${list.length} expense${list.length===1?"":"s"}`)}<div class="cats2">${cs.map(c=>`<div class="cbar"><span>${c[0]}</span><div>${c[1]?`<i style="--w:${c[1]/mx*100}%"></i>`:""}</div><b>${inr(c[1])}</b></div>`).join("")}</div></div>
+ <div class="tw"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="num">Amount</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td class="t">${esc(e.n)}</td><td>${esc(e.cat)}</td><td>${nice(e.date)}</td><td class="num">${inr(e.amt)}</td><td><div class="acts"><button class="btn sm" onclick="editExp(${e.id})">Edit</button></div></td></tr>`).join("")||`<tr><td colspan="5" class="empty">No expenses in this period.</td></tr>`}</tbody></table></div>`};
+function editExp(id){const e=id?by(D.expenses,id):{n:"",cat:"Software",amt:"",date:now()};
+ sheet(id?"Edit expense":"Add expense",fld("What was it for?","n",e.n,"required","w")+sel("Category","cat",ECATS,e.cat)+fld("Amount (₹)","amt",e.amt,'type="number" min="0" step="any" required')+fld("Date","date",e.date,'type="date" required'),
+ f=>{f.amt=num(f.amt);if(id)Object.assign(e,f);else D.expenses.push({id:nid(),...f});if(save())toast(id?"Expense saved":"Expense added")},id?`del('expenses',${id},'this expense')`:"")}
+
+/* ---------- sales ---------- */
+const eodOf=(r,d)=>D.eod.find(e=>e.rep===r&&e.date===d);
+const eodCard=e=>`<div class="eod"><div class="hd">${av(e.rep)}<b>${e.rep}</b><small>${e.date===now()?"Today":nice(e.date)}</small></div><p>${esc(e.worked)}</p>${e.done.length?`<p><b>Finished:</b> ${esc(e.done.join(", "))}</p>`:""}${e.follow?`<p><b>Follow-ups:</b> ${esc(e.follow)}</p>`:""}${e.hard?`<p><b>Challenges:</b> ${esc(e.hard)}</p>`:""}</div>`;
+const todayEod=()=>REPS.map(r=>{const e=eodOf(r,now());return e?eodCard(e):`<div class="eod"><div class="hd">${av(r)}<b>${r}</b><small>No update yet today</small></div></div>`}).join("");
+const eodSent=()=>`${REPS.filter(r=>eodOf(r,now())).length} of ${REPS.length} sent`;
+const isOpen=l=>!["Won","Lost"].includes(l.stage);
+V.Sales=()=>{const past=D.eod.filter(e=>e.date!==now()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10),open=D.rtasks.filter(x=>!x.done),leads=D.leads.filter(l=>hit(l.brand+" "+l.rep));
+ return ph("Sales team","End-of-day notes appear here as soon as they're sent.",`<button class="btn" onclick="addRep('task')">${ic("plus")}Assign task</button><button class="btn go" onclick="addRep('lead')">${ic("plus")}Assign lead</button>`)+
+ `<div class="cols"><div class="sec">${sh("Today's updates",eodSent())}${todayEod()}</div>
+ <div class="sec">${sh("Pending tasks",open.length)}${open.map(x=>`<div class="item"><div class="body"><b>${esc(x.t)}</b><p>${x.rep}</p></div></div>`).join("")||`<div class="empty">Nothing pending.</div>`}</div></div>
+ <div class="tw" style="margin-bottom:18px"><table><thead><tr><th>Salesperson</th><th class="num">Tasks done</th><th class="num">Open leads</th><th class="num">Won</th><th class="num">Business won</th><th class="num">Updates, last 7 days</th></tr></thead><tbody>${REPS.map(r=>{const l=D.leads.filter(x=>x.rep===r),k=D.rtasks.filter(x=>x.rep===r),w=l.filter(x=>x.stage==="Won");return `<tr><td><div class="who">${av(r)}<span class="t">${r}</span></div></td><td class="num">${k.filter(x=>x.done).length} of ${k.length}</td><td class="num">${l.filter(isOpen).length}</td><td class="num">${w.length}</td><td class="num">${inr(w.reduce((s,x)=>s+x.value,0))}</td><td class="num">${D.eod.filter(e=>e.rep===r&&e.date>dayOff(-7)).length}</td></tr>`}).join("")}</tbody></table></div>
+ <div class="tw" style="margin-bottom:18px"><table><thead><tr><th>Lead</th><th>Salesperson</th><th>Stage</th><th>Next step</th><th class="num">Value</th></tr></thead><tbody>${leads.map(l=>`<tr><td class="t">${esc(l.brand)}</td><td>${l.rep}</td><td><span class="st ${l.stage==="Won"?"done":l.stage==="Lost"?"":"progress"}">${l.stage}</span></td><td>${esc(l.next)}</td><td class="num">${inr(l.value)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">No leads match.</td></tr>`}</tbody></table></div>
+ <div class="sec">${sh("Earlier updates")}${past.map(eodCard).join("")||`<div class="empty">No earlier updates.</div>`}</div>`};
+function addRep(k){const lead=k==="lead";sheet(lead?"Assign lead":"Assign task",(lead?fld("Brand","brand","","required")+fld("Expected value (₹)","value","",'type="number" min="0" step="any"'):fld("Task","t","","required","w"))+sel("Salesperson","rep",REPS,REPS[0])+(lead?fld("Next step","next"):""),
+ f=>{if(lead)D.leads.push({id:nid(),rep:f.rep,brand:f.brand,stage:"New",value:num(f.value),next:f.next});else D.rtasks.push({id:nid(),rep:f.rep,t:f.t,done:""});if(save())toast(`Assigned to ${f.rep}`)})}
+V.MyDay=()=>{const r=me(),e=eodOf(r,now()),ks=D.rtasks.filter(x=>x.rep===r&&(!x.done||x.done===now())),ls=D.leads.filter(x=>x.rep===r);
+ if(!S.draft||S.draft.rep!==r)S.draft={rep:r,worked:e?.worked||"",follow:e?.follow||"",hard:e?.hard||""};
+ const ta=(l,k,p)=>`<label class="f w">${l}<textarea placeholder="${p}" oninput="S.draft.${k}=this.value">${esc(S.draft[k])}</textarea></label>`;
+ return ph(`Hi ${r}`,`Open tasks: ${ks.filter(x=>!x.done).length}. Open leads: ${ls.filter(isOpen).length}.`)+
+ `<div class="cols"><div><div class="sec">${sh("Your tasks",`${ks.filter(x=>x.done).length} of ${ks.length} done`)}${ks.map(x=>`<div class="item" style="align-items:center"><button class="tick ${x.done?"on":""}" style="margin:0" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.t)}" onclick="tickRep(${x.id})">${x.done?ic("check"):""}</button><div class="body"><b>${esc(x.t)}</b></div></div>`).join("")||`<div class="empty">No tasks right now.</div>`}</div>
+ <div class="sec">${sh("Your leads",ls.length)}${ls.map(l=>`<div class="item" style="flex-wrap:wrap;align-items:center"><div class="body" style="min-width:130px"><b>${esc(l.brand)}</b><p>${inr(l.value)}</p></div><select class="inp s" aria-label="Stage for ${esc(l.brand)}" onchange="setLead(${l.id},'stage',this.value)">${opts(STAGES,l.stage)}</select><input class="inp s" style="flex:1 1 150px" aria-label="Next step for ${esc(l.brand)}" value="${esc(l.next)}" placeholder="Next step" onchange="setLead(${l.id},'next',this.value)"></div>`).join("")||`<div class="empty">No leads yet.</div>`}</div></div>
+ <form class="sec" style="align-self:start" onsubmit="event.preventDefault();sendEod()">${sh("End of day",e?"Sent today":"Not sent yet")}<div class="fgrid" style="padding:8px 0 14px">${ta("What did you work on?","worked","Calls, pitches, replies")}${ta("Follow-ups","follow","Who needs a reply, and when")}${ta("Challenges","hard","Anything slowing you down")}<button class="btn go" style="justify-self:start;grid-column:1/-1">${e?"Update note":"Send to Prajkta and Keshav"}</button></div><p class="foot" style="margin:0 0 10px">Tasks you finished today are included.</p></form></div>`};
+const doneOn=r=>D.rtasks.filter(x=>x.rep===r&&x.done===now()).map(x=>x.t);
+function tickRep(id){const t=by(D.rtasks,id);t.done=t.done?"":now();const e=eodOf(t.rep,now());if(e)e.done=doneOn(t.rep);save();render()}
+function setLead(id,k,v){by(D.leads,id)[k]=v;if(save())toast("Lead updated");if(k==="stage")render()}
+function sendEod(){const r=me(),d=S.draft,n={worked:d.worked.trim(),follow:d.follow.trim(),hard:d.hard.trim(),done:doneOn(r)};if(!n.worked){toast("Say what you worked on first");return}
+ const e=eodOf(r,now());if(e)Object.assign(e,n);else D.eod.push({id:nid(),rep:r,date:now(),...n});if(save()){burst();toast("Sent to Prajkta and Keshav")}render()}
+
+/* ---------- calendar ---------- */
+const clash=(e,skip)=>D.events.find(x=>x.id!==(skip??e.id)&&x.d===e.d&&x.s<e.e&&e.s<x.e&&(x.who===e.who||x.who==="Both"||e.who==="Both"));
+function setCal(k){S.cal=k;render()}
+V.Calendar=()=>{const m=new Date();m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7+S.week*7);const days=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(d.getDate()+i);return d});
+ const who=S.cal==="mine"?me():S.cal==="other"?other():null;
+ return ph("Calendar",`${fmt(days[0],{day:"numeric",month:"short"})} to ${fmt(days[6],{day:"numeric",month:"short",year:"numeric"})}`,`<button class="btn" onclick="S.week--;render()">Previous</button><button class="btn" onclick="S.week=0;render()">This week</button><button class="btn" onclick="S.week++;render()">Next</button><button class="btn go" onclick="editEv()">${ic("plus")}Add meeting</button>`)+
+ `<div class="toolbar">${segs([["mine","My calendar"],["other",other()+"'s calendar"],["Combined","Combined"]],S.cal,"setCal")}</div>
+ <div class="cal">${days.map(d=>{const k=iso(d);return `<div class="day ${k===now()?"now":""}"><h4>${fmt(d,{weekday:"short",day:"numeric"})}</h4>${D.events.filter(e=>e.d===k&&(!who||e.who===who||e.who==="Both")).sort((a,b)=>a.s.localeCompare(b.s)).map(e=>`<button class="ev ${e.who===me()?"mine":""}" style="--hue:${e.who==="Both"?"#862e9c":hue(e.who)}" onclick="editEv(${e.id})"><b>${esc(e.t)}</b><small>${e.s} to ${e.e}</small><small>${e.who==="Both"?"Prajkta and Keshav":e.who}</small>${clash(e)?"<em>Overlaps</em>":""}</button>`).join("")}</div>`}).join("")}</div>
+ <p class="foot">Google Calendar isn't connected yet, so only meetings added here show up.</p>`};
+function editEv(id){const e=id?by(D.events,id):{t:"",who:me(),d:now(),s:"11:00",e:"11:30"};
+ sheet(id?"Edit meeting":"Add meeting",fld("Meeting","t",e.t,"required","w")+sel("Whose calendar?","who",["Prajkta","Keshav","Both"],e.who)+fld("Date","d",e.d,'type="date" required')+fld("Starts","s",e.s,'type="time" required')+fld("Ends","e",e.e,'type="time" required')+`<div class="calc warn" id="busy" role="status"></div>`,
+ f=>{if(f.e<=f.s){toast("The end time must be after the start");return false}if(id)Object.assign(e,f);else D.events.push({id:nid(),...f});if(save())toast(id?"Meeting saved":"Meeting added")},id?`del('events',${id},'this meeting')`:"");
+ const fm=$("#drawer form"),up=()=>{const f=Object.fromEntries(new FormData(fm)),c=f.s&&f.e&&clash(f,id??-1);$("#busy").textContent=c?`${c.who==="Both"?"Both founders have":c.who+" has"} "${c.t}" from ${c.s} to ${c.e}.`:""};fm.addEventListener("input",up);up()}
+
+/* ---------- creator inbox ---------- */
+function setBox(k){S.box=k;S.mail=null;render()}
+V.Inbox=()=>{const l=D.mails.filter(m=>(S.box==="all"||m.to===me())&&hit([m.from,m.sub,m.txt].join(" "))),m=by(D.mails,S.mail);
+ return ph("Creator inbox","Email from every creator account in one place.",`<button class="btn" onclick="showAccounts()">Email accounts</button>`)+note("No real inbox is connected yet. These are sample emails, and you can't send replies from here until the accounts are connected.")+
+ `<div class="toolbar">${segs([["mine","Assigned to me",D.mails.filter(x=>x.to===me()).length],["all","All emails",D.mails.length]],S.box,"setBox")}</div>
+ <div class="inbox"><div class="mails">${l.map(x=>`<button class="mail ${x.read?"":"un"} ${x.id===S.mail?"on":""}" onclick="openMail(${x.id})"><span class="l"><span>${esc(x.from)} to ${esc(by(D.accounts,x.acc)?.c||"a removed account")}</span><span>${esc(x.when)}</span></span><b>${esc(x.sub)}</b><div class="sub">${x.to}, ${x.rep?"replied":"needs a reply"}</div></button>`).join("")||`<div class="empty">No emails here.</div>`}</div>
+ <div class="sec read" style="padding-bottom:22px">${m?`<h2>${esc(m.sub)}</h2><div style="color:var(--muted)">${esc(m.from)}, ${esc(m.email)}</div><div class="txt">${esc(m.txt)}</div><div class="toolbar" style="margin:0"><select class="inp s" aria-label="Assigned to" onchange="setMail(${m.id},'to',this.value)">${opts([["Prajkta","Assigned to Prajkta"],["Keshav","Assigned to Keshav"]],m.to)}</select><button class="btn sm" onclick="setMail(${m.id},'rep',${!m.rep})">${m.rep?"Mark as needs a reply":"Mark as replied"}</button><button class="btn sm" onclick="mailContact(${m.id})">Save sender to contacts</button></div>`:`<div class="empty">Pick an email to read it.</div>`}</div></div>`};
+function openMail(id){by(D.mails,id).read=true;S.mail=id;save();render()}
+function setMail(id,k,v){by(D.mails,id)[k]=v;save();render();toast(k==="to"?`Assigned to ${v}`:v?"Marked as replied":"Marked as needs a reply")}
+function mailContact(id){const m=by(D.mails,id),c=findContact({n:m.from,org:"",email:m.email});if(c){toast(`${c.n} is already in your contacts`);return}editContact();$("#drawer [name=n]").value=m.from;$("#drawer [name=email]").value=m.email;$("#drawer [name=org]").focus()}
+function showAccounts(){sheet("Email accounts",`<div class="f w">${D.accounts.map(a=>`<div class="item"><div class="body"><b>${esc(a.c)}</b><p>${esc(a.email)}</p></div><span class="st">Not connected</span></div>`).join("")}</div>`+fld("Creator","c","","required")+fld("Email","email","",'type="email" required'),f=>{if(D.accounts.some(a=>norm(a.email)===norm(f.email))){toast("That account is already listed");return false}D.accounts.push({id:nid(),c:f.c,email:f.email});if(save())toast("Added to the list. It still needs connecting")})}
+
+/* ---------- creators ---------- */
+const avC=c=>c.photo?`<img class="av" src="${esc(c.photo)}" alt="">`:av(c.n);
+V.Creators=()=>{
+ const types=["All","Exclusive","Network","UGC"],list=S.creators.filter(c=>(S.ctype==="All"||c.type===S.ctype)&&hit([c.n,c.niche,c.loc].join(" ")));
+ return ph("Creators",`${S.creators.length} creators on the roster.`,`<button class="btn go" onclick="editCreator()">${ic("plus")}Add creator</button>`)+
+ `<div class="toolbar"><div class="seg">${types.map(t=>`<button class="${S.ctype===t?"on":""}" onclick="S.ctype='${t}';render()">${t}<span class="c">${t==="All"?S.creators.length:S.creators.filter(c=>c.type===t).length}</span></button>`).join("")}</div></div>
+ <div class="tw"><table><thead><tr><th style="width:36px"><input type="checkbox" aria-label="Select all" ${list.length&&list.every(c=>S.sel.has(c.id))?"checked":""} onchange="selAll(this.checked)"></th><th>Creator</th><th>Type</th><th>Niche</th><th class="num">Followers</th><th>Location</th><th class="num">Package rate</th><th>Status</th><th></th></tr></thead><tbody>
+ ${list.map(c=>`<tr><td><input type="checkbox" aria-label="Select ${esc(c.n)}" ${S.sel.has(c.id)?"checked":""} onchange="pick(${c.id})"></td><td><div class="who">${avC(c)}<span class="t">${esc(c.n)}</span></div></td><td>${esc(c.type)}</td><td>${esc(c.niche)}</td><td class="num">${esc(c.f)}</td><td>${esc(c.loc)}</td><td class="num">${inr(c.rate)}</td><td><span class="st ${c.st==="Active"?"done":c.st==="Onboarding"?"progress":""}">${esc(c.st)}</span></td><td><button class="btn sm" onclick="editCreator(${c.id})">Edit</button></td></tr>`).join("")||`<tr><td colspan="9" class="empty">No creators match.</td></tr>`}
+ </tbody></table></div>
+ <p class="foot">Package rate covers 1 Reel plus 1 month of ad rights. The Hook website isn't connected yet, so changes here don't show there.</p>
+ ${S.sel.size?`<div class="selbar"><div><b>${S.sel.size} selected</b></div><div class="spacer"></div><button class="btn sm ghost" onclick="S.sel.clear();render()">Clear</button><button class="btn sm go" onclick="exportCsv()">${ic("down")}Export to CSV</button></div>`:""}`};
+let PHOTO="";
+function editCreator(id){const c=id?by(S.creators,id):{n:"",type:"Exclusive",niche:"",f:"",loc:"",aud:"",rate:"",st:"Onboarding",photo:""};PHOTO=c.photo||"";
+ sheet(id?"Edit creator":"Add creator",`<div id="pv"></div><label class="f">Photo<input type="file" accept="image/*" onchange="loadPhoto(this)"></label>`+fld("Name","n",c.n,"required")+sel("Type","type",["Exclusive","Network","UGC"],c.type)+fld("Niche","niche",c.niche)+fld("Followers","f",c.f)+fld("Location","loc",c.loc)+fld("Audience","aud",c.aud)+fld("Package rate (₹)","rate",c.rate,'type="number" min="0" step="any"')+sel("Status","st",["Prospect","Onboarding","Active"],c.st),
+ f=>{f.n=f.n.trim();f.rate=num(f.rate);f.photo=PHOTO;if(S.creators.some(x=>x.id!==id&&norm(x.n)===norm(f.n))){toast("There's already a creator with that name");return false}
+  if(id){D.deals.forEach(d=>{if(d.creator===c.n)d.creator=f.n});Object.assign(c,f)}else S.creators.push({id:nid(),...f});if(save())toast(id?"Creator saved":"Creator added")},id?`delCreator(${id})`:"");pv()}
+function pv(){const e=$("#pv");if(e)e.innerHTML=PHOTO?`<img class="photo" src="${esc(PHOTO)}" alt="Creator photo">`:`<span class="photo">${ic("star")}</span>`}
+async function loadPhoto(i){const f=i.files[0];if(!f)return;try{const b=await createImageBitmap(f),s=Math.min(b.width,b.height),k=document.createElement("canvas");k.width=k.height=240;k.getContext("2d").drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,240,240);PHOTO=k.toDataURL("image/jpeg",.82);pv()}catch(e){toast("That file isn't a photo this browser can read")}}
+function delCreator(id){if(!confirm("Remove this creator? Their past deals stay. This can't be undone."))return;S.creators=S.creators.filter(c=>c.id!==id);S.sel.delete(id);save();closeTask();render();toast("Creator removed")}
+
+/* ---------- settings ---------- */
+V.Settings=()=>ph("Settings","Who sees what, and what's connected.")+
+ `<div class="cols"><div class="sec">${sh("Connections")}${[["Separate logins","Today, anyone with the link can open any view"],["Shared data","Changes are saved on this device only"],["Hook website","Needs access to Muskan's dashboard"],["Google Calendar","Needs Prajkta's and Keshav's accounts"],["Creator inboxes","About 20 accounts to connect"]].map(x=>`<div class="item"><div class="body"><b>${x[0]}</b><p>${x[1]}</p></div><span class="st">Not set up</span></div>`).join("")}</div>
+ <div class="sec">${sh("Planned access")}<table class="mx" style="min-width:0"><thead><tr><th></th><th>Founders</th><th>Salespeople</th></tr></thead><tbody>${[["Deals, commission and markup",1,0],["Expenses",1,0],["Creator inboxes",1,0],["Both calendars",1,0],["All sales updates",1,0],["Own tasks, leads and notes",1,1]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v?"yes":"no"}">${v?"Yes":"No"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+function setRole(v){S.anim=true;S.role=v;S.view=isSales()?"MyDay":"Overview";S.filter="all";S.mail=null;S.q="";$("#q").value="";closeTask();closeCrew();try{localStorage.setItem("hook-role",v)}catch(e){}render();scrollTo(0,0)}
 
 /* ---------- drawer ---------- */
 function openTask(id){
@@ -860,26 +1142,26 @@ function review(id,s){S.tasks.find(x=>x.id===id).st=s;if(s==="done"){burst();Cat
 function toggleTheme(){const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("hook-theme",t)}catch(e){}toast(t==="dark"?"Dark theme on":"Light theme on")}
 function go(v){Cats.drop();S.anim=true;S.view=v;S.q="";$("#q").value="";render();window.scrollTo(0,0)}
 function setFilter(f){S.anim=S.view!=="Tasks";S.filter=f;S.view="Tasks";render();window.scrollTo(0,0)}
-function approve(){S.approvals.Prajkta=true;burst();render();toast("Approved. Tomorrow's list goes out at 9:00 AM.");Cats.cheer("Both approved! Team's all set.");setTimeout(()=>Cats.zoomies(),700)}
+function approve(){S.approvals[me()]=true;const both=S.approvals[other()];burst();render();toast(both?"Approved. Tomorrow's list goes out at 9:00 AM.":`Approved. Waiting on ${other()}.`);Cats.cheer(both?"Both approved! Team's all set.":"One down, one to go!");setTimeout(()=>Cats.zoomies(),700)}
 function pick(n){S.sel.has(n)?S.sel.delete(n):S.sel.add(n);render()}
-function selAll(on){S.creators.filter(c=>S.ctype==="All"||c.type===S.ctype).forEach(c=>on?S.sel.add(c.n):S.sel.delete(c.n));render()}
+function selAll(on){S.creators.filter(c=>(S.ctype==="All"||c.type===S.ctype)&&hit([c.n,c.niche,c.loc].join(" "))).forEach(c=>on?S.sel.add(c.id):S.sel.delete(c.id));render()}
 function submitTask(id){const t=S.tasks.find(x=>x.id===id);t.st="review";burst();render();toast("Sent to Sai for review");Cats.cheer("Look at you go!")}
 function flag(id){const v=$("#iss").value.trim();if(!v){$("#iss").focus();return}const t=S.tasks.find(x=>x.id===id);t.st="blocked";t.block=v;S.issue=null;render();toast("Issue flagged. Sai has been told.")}
 function exportCsv(){
- const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate INR (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(c=>S.sel.has(c.n)).map(c=>[c.n,c.type,c.niche,c.f,c.loc,c.aud,c.rate,c.st]));
+ const rows=[["Creator","Type","Niche","Followers","Location","Audience","Package rate INR (1 Reel + 1 month ad rights)","Status"]].concat(S.creators.filter(c=>S.sel.has(c.id)).map(c=>[c.n,c.type,c.niche,c.f,c.loc,c.aud,c.rate,c.st]));
  const b=new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"});
- const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="creators-spring-launch.csv";a.click();toast("Exported "+S.sel.size+" creators")}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hook-creators.csv";a.click();toast("Exported "+S.sel.size+" creators")}
 
 /* ---------- render ---------- */
-const NAV=[["Overview","home"],["Tasks","list"],["Workflows","flow"],["Creators","star"],["Brands","brand"],["Campaigns","camp"],0,["Team","team"],["Reports","report"],["Settings","gear"]];
+const NAV=[["Overview","home"],["Tasks","list"],["Calendar","cal"],["Inbox","mail"],0,["Deals","deal"],["Expenses","wallet"],["Sales","flag"],0,["Creators","star"],["Brands","brand"],["Campaigns","camp"],["Workflows","flow"],0,["Team","team"],["Reports","report"],["Settings","gear"]];
 function render(){
- const emp=S.role==="employee",c=counts();
- const nav=NAV.filter(n=>!emp||!n||["Tasks","Workflows"].includes(n[0]));
+ const emp=isSales(),c=counts();if(emp)S.view="MyDay";document.documentElement.dataset.skin=me()==="Keshav"?"mono":"";
+ const nav=emp?[["MyDay","list"]]:NAV;
  $("#side").innerHTML=`<div class="logo"><b>${ic("hook")}</b>Hook OS</div>`+
-  nav.map(n=>!n?`<div class="navgap"></div>`:`<button class="nav ${S.view===n[0]?"on":""}" onclick="go('${n[0]}')" ${S.view===n[0]?'aria-current="page"':""}>${ic(n[1])}${emp&&n[0]==="Tasks"?"My tasks":n[0]}${n[0]==="Tasks"&&!emp?`<span class="n">${c.open}</span>`:""}</button>`).join("")+
-  `<div class="me"><div class="mecard">${av(me())}<div><b>${me()}</b><small>${PEOPLE[me()].role}</small></div></div><label for="role">Viewing as</label><select id="role" onchange="S.anim=true;S.role=this.value;S.view=this.value==='employee'?'Tasks':'Overview';S.filter='all';render()">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v.label}</option>`).join("")}</select></div>`;
+  nav.map(n=>!n?`<div class="navgap"></div>`:`<button class="nav ${S.view===n[0]?"on":""}" onclick="go('${n[0]}')" ${S.view===n[0]?'aria-current="page"':""}>${ic(n[1])}${n[0]==="MyDay"?"My day":n[0]}${n[0]==="Tasks"?`<span class="n">${c.open}</span>`:n[0]==="Inbox"?`<span class="n">${D.mails.filter(m=>!m.read).length}</span>`:""}</button>`).join("")+
+  `<div class="me"><div class="mecard">${av(me())}<div><b>${me()}</b><small>${PEOPLE[me()].role}</small></div></div><label for="role">Viewing as</label><select id="role" onchange="setRole(this.value)">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?"selected":""}>${v.label}</option>`).join("")}</select></div>`;
  $("#meav").textContent=PEOPLE[me()].ini;$("#meav").style.setProperty("--hue",hue(me()));
- $("#crumb").innerHTML=`Hook <span>/</span> ${S.role==="employee"&&S.view==="Tasks"?"My tasks":S.view}`;
+ $("#crumb").innerHTML=`Hook <span>/</span> ${S.view==="MyDay"?"My day":S.view}`;
  const m=$("#main");m.innerHTML=V[S.view]();
  if(S.anim&&!RM){S.anim=false;enter(m)}
 }
@@ -900,8 +1182,8 @@ function burst(){if(RM)return;const fx=$("#fx"),cols=["var(--signal)","var(--goo
   fx.appendChild(e);setTimeout(()=>e.remove(),1100)}}
 function hearts(x,y,ch="♥"){const fx=$("#fx");for(let i=0;i<5;i++){const e=document.createElement("i");e.className="heart";e.textContent=ch;e.style.cssText=`left:${x+(Math.random()*30-15)}px;top:${y}px;--x:${Math.random()*40-20}px;animation-delay:${i*90}ms`;fx.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".tile,.sec,.tw,.camp,.mytask,.wstep");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
-$("#q").addEventListener("input",e=>{S.q=e.target.value;if(!["Tasks","Creators"].includes(S.view))S.view="Tasks";render();$("#q").focus()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.open)closeTask();closeCrew()}if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
+$("#q").addEventListener("input",e=>{S.q=e.target.value;if(isSales())return;if(!["Tasks","Creators","Deals","Expenses","Sales","Inbox"].includes(S.view)&&!(S.view==="Brands"&&S.btab==="Contacts"))S.view="Tasks";render();$("#q").focus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.open)closeTask();closeCrew()}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}});
 /* ---------- the cats ---------- */
 const BREEDS=[
  {name:"Furball",breed:"orange tabby",w:112,body:"#f39a54",belly:"#ffe3c8",ear:"#f39a54",paw:"#f39a54",leg2:"#e2833d",tail:"#f39a54",eye:"#c9a227",whisk:"#fff",yarn:"#e8527a",col:"#ff5a8a",
@@ -915,7 +1197,12 @@ const BREEDS=[
   pat:"",face:""},
  {name:"Biscuit",breed:"calico",w:106,body:"#fffaf2",belly:"#ffffff",ear:"#e8893a",paw:"#fffaf2",leg2:"#f1e9dc",tail:"#e8893a",eye:"#d4a017",whisk:"#a8a8a8",yarn:"#4fa3e8",col:"#22c55e",
   pat:`<ellipse cx="25" cy="33" rx="8.5" ry="6.5" fill="#e8893a"/><ellipse cx="42" cy="29.5" rx="7" ry="5" fill="#2e2e2e"/><ellipse cx="18" cy="41" rx="4" ry="3" fill="#2e2e2e"/>`,
-  face:`<path d="M61 26 L46 26 A15 15 0 0 1 61 11 Z" fill="#2e2e2e"/><path d="M61 26 L61 11 A15 15 0 0 1 76 26 Z" fill="#e8893a"/>`}
+  face:`<path d="M61 26 L46 26 A15 15 0 0 1 61 11 Z" fill="#2e2e2e"/><path d="M61 26 L61 11 A15 15 0 0 1 76 26 Z" fill="#e8893a"/>`},
+ {name:"Millie",breed:"pure white cat",w:108,body:"#ffffff",belly:"#ffffff",ear:"#ffffff",paw:"#ffffff",leg2:"#f3f3f7",tail:"#ffffff",eye:"#5bb8e8",whisk:"#b9b9c4",yarn:"#ff8fb3",col:"#ff8fb3",cc:"#d6457a",
+  pat:"",face:""},
+ {name:"Max",breed:"blue-grey Indian tabby",w:116,body:"#8793a3",belly:"#b3bcc8",ear:"#78869a",paw:"#8793a3",leg2:"#6b7788",tail:"#4a5361",eye:"#a8c438",whisk:"#f2f2f2",yarn:"#ffb020",col:"#3b82f6",
+  pat:`<path d="M16 30c1.5 3.5 1.5 7 0 10.5M22.5 27c1.8 4.5 1.8 9 0 13M29.5 24.5c1.8 4.5 1.8 9 0 13.5M36.5 24c1.6 4 1.6 8 0 12" stroke="#262b33" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  face:`<path d="M56.5 12l1.7 5.5M61 10.8v7M65.5 12l-1.7 5.5" stroke="#262b33" stroke-width="2" stroke-linecap="round"/><path d="M45.2 24.5l4 .8M45.2 28.5l4-.2M76.8 24.5l-3 .8M76.8 28.5l-3-.2" stroke="#262b33" stroke-width="1.7" stroke-linecap="round"/>`}
 ];
 const CAT_DEFAULTS=BREEDS.map(b=>b.name);
 try{JSON.parse(localStorage.getItem("hook-cat-names")||"[]").forEach((n,i)=>{if(BREEDS[i]&&typeof n==="string"&&n.trim())BREEDS[i].name=n.slice(0,14)})}catch(e){}
@@ -958,14 +1245,14 @@ const Cats=(()=>{
   "Stretch break? I just had one.","Ship it. Then nap.","Deep breath. One task at a time.",
   "I believe in this team.","Hydrate. We'll watch the dashboard.","Proud of you, human."];return L[Math.floor(Math.random()*L.length)]};
  const mobile=()=>innerWidth<=820;
- const want=()=>innerWidth>=520?5:innerWidth>=400?3:2;
+ const want=()=>innerWidth>=600?BREEDS.length:innerWidth>=520?5:innerWidth>=400?3:2;
  const applyCount=()=>{all.forEach((c,i)=>{const hide=i>=want();c.el.classList.toggle("extra",hide);if(hide){c.busy=false;clearTimeout(c.timer)}})};
  const minX=()=>mobile()?6:236;
  const wait=(c,ms)=>new Promise(r=>c.timer=setTimeout(r,ms));
  function make(b,i){
   const el=document.createElement("div");el.className="cat";el.tabIndex=0;el.setAttribute("role","button");
   el.setAttribute("aria-label",`${b.name} the ${b.breed}. Click to rename.`);el.style.setProperty("--w",b.w+"px");
-  el.innerHTML=`<div class="bubble" style="--cc:${b.ear==="#ffffff"?b.body:b.tail}"></div><div class="flip">${catSVG(b)}</div>`;
+  el.innerHTML=`<div class="bubble" style="--cc:${b.cc?b.cc:b.ear==="#ffffff"?b.body:b.tail}"></div><div class="flip">${catSVG(b)}</div>`;
   const yarn=document.createElementNS("http://www.w3.org/2000/svg","svg");yarn.setAttribute("viewBox","0 0 20 20");yarn.setAttribute("class","yarn");
   yarn.innerHTML=`<circle cx="10" cy="10" r="8" fill="${b.yarn}"/><path d="M4 7c4 1 9 5 11 10M5 13c3-3 8-6 12-6M9 2.5c-1 4 0 10 3 15" stroke="#fff" stroke-opacity=".55" fill="none" stroke-width="1.2"/>`;
   document.body.append(el,yarn);
@@ -1114,11 +1401,11 @@ const Cats=(()=>{
    if(talk){c.say(t,2600,true);const r=el.getBoundingClientRect();hearts(r.left+W/2,r.top+8)}};
   c.drop=()=>{if(c.held)return;if(up()){clearTimeout(c.timer);c.busy=false;el.classList.add("jump");place(c.x,floor(),500);setTimeout(()=>{el.classList.remove("jump");set("sit")},520)}};
   c.floor=floor;
-  c.fit=(i)=>{if(c.busy)return;const span=maxX()-minX();place(c.x<minX()+4||c.x>maxX()?minX()+span*(.1+i*.2):c.x,floor(),0)};
+  c.fit=(i)=>{if(c.busy)return;const span=maxX()-minX();place(c.x<minX()+4||c.x>maxX()?minX()+span*(.03+i*.94/BREEDS.length):c.x,floor(),0)};
   c.near=(px,py)=>{if(c.busy)return;const cx=c.x+W/2,cy=c.y+H/2;if(Math.hypot(px-cx,py-cy)<110){el.classList.toggle("left",px<cx);if(!el.classList.contains("sleep")&&!el.classList.contains("play")){set("play");clearTimeout(c.pt);c.pt=setTimeout(()=>{if(!c.busy)set("sit")},900)}}};
   el.addEventListener("click",()=>{if(c.justDragged)return;c.cheer(pickLine(),true);openCrew(i)});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
-  const span=maxX()-minX();place(minX()+span*(.1+i*.2)+Math.random()*20,floor(),0);set(i===3?"sleep":"sit");
+  const span=maxX()-minX();place(minX()+span*(.03+i*.94/BREEDS.length)+Math.random()*20,floor(),0);set(i===3?"sleep":"sit");
   return c;
  }
  function start(){
@@ -1168,6 +1455,7 @@ addEventListener("pointerdown",e=>{if($("#crew").classList.contains("on")&&!e.ta
 function syncCatSw(off){$("#catbtn").classList.toggle("off",off);$("#catsw").classList.toggle("off",off);$("#catsw").setAttribute("aria-checked",off?"false":"true")}
 function toggleCat(){const off=document.body.classList.toggle("catoff");syncCatSw(off);if($("#crew").classList.contains("on"))renderCrew();try{localStorage.setItem("hook-cat",off?"off":"on")}catch(e){}if(!off)Cats.cheer("I'm back!")}
 try{if(localStorage.getItem("hook-cat")==="off"){document.body.classList.add("catoff");syncCatSw(true)}}catch(e){}
+try{const r=localStorage.getItem("hook-role");if(ROLES[r])S.role=r}catch(e){}
 S.anim=true;
 render();
 Cats.start();
