@@ -1,0 +1,76 @@
+/* cats */
+.cat{position:fixed;left:0;top:0;width:var(--w,80px);height:calc(var(--w,80px)*.75);z-index:15;cursor:pointer;will-change:transform;transition:transform 0s linear}
+.cat .flip{width:100%;height:100%;transition:transform .25s}
+.cat.left .flip{transform:scaleX(-1)}
+.cat svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.12))}
+:root[data-theme=dark] .cat svg{filter:drop-shadow(0 0 1px rgba(255,255,255,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.cat .leg{transform-box:fill-box;transform-origin:50% 10%}
+.cat .tail{transform-box:fill-box;transform-origin:100% 100%;animation:tail 2.4s ease-in-out infinite}
+.cat .head{transform-box:fill-box;transform-origin:30% 85%}
+.cat .bod{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.cat .lid{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.5s infinite}
+.cat .zz,.cat .shut{opacity:0}
+.cat.walk .leg.a{animation:step .38s ease-in-out infinite}
+.cat.walk .leg.b{animation:step .38s ease-in-out infinite reverse}
+.cat.walk .bod{animation:waddle .38s ease-in-out infinite}
+.cat.walk .tail{animation:tail .8s ease-in-out infinite}
+.cat.walk .leg,.cat.walk .bod{animation-duration:calc(.38s / var(--ws,1))}
+.cat.sit .back{transform:translateY(-3px) scaleY(.6)}
+.cat.sit .bod{animation:none;transform:rotate(-10deg);transform-origin:25% 100%}
+.cat.sleep .leg{opacity:0}.cat.sleep .bod{transform:translateY(8px) scaleY(.94);animation:snore 2.4s ease-in-out infinite}.cat.sleep .tail{animation:tail 5s ease-in-out infinite}
+.cat.sleep .eye{opacity:0}.cat.sleep .shut{opacity:1}.cat.sleep .zz{animation:zz 2.4s ease-in-out infinite}
+.cat.play .leg.f1{animation:swat .28s ease-in-out infinite alternate}
+.cat.play .head{animation:tilt .6s ease-in-out infinite alternate}
+.cat.happy .flip{animation:hop .55s var(--spring)}
+.cat.left.happy .flip{animation:hopl .55s var(--spring)}
+.cat.jump{transition:transform .5s cubic-bezier(.3,-.2,.4,1.2)!important}
+@keyframes step{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes waddle{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1.5px) rotate(1.5deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.035)}}
+@keyframes snore{0%,100%{transform:translateY(8px) scale(1,.94)}50%{transform:translateY(7px) scale(1.03,.99)}}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+@keyframes swat{from{transform:rotate(10deg)}to{transform:rotate(-75deg)}}
+@keyframes tilt{to{transform:rotate(-12deg)}}
+@keyframes hop{40%{transform:translateY(-20px) scale(1.05,.95)}}
+@keyframes hopl{0%,100%{transform:scaleX(-1)}40%{transform:scaleX(-1.05) scaleY(.95) translateY(-20px)}}
+.bubble{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.9);margin-bottom:4px;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);padding:7px 11px;border-radius:12px;font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:var(--shadow);opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.bubble b{font-weight:700;margin-right:4px;color:var(--cc,var(--ink))}
+.bubble::after{content:"";position:absolute;top:100%;left:50%;width:9px;height:9px;background:var(--paper);border:solid var(--line-2);border-width:0 1px 1px 0;transform:translate(-50%,-4px) rotate(45deg)}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bubble.l{left:4px;transform:translate(0,6px) scale(.9)}.bubble.l.on{transform:none}.bubble.l::after{left:28px}
+.bubble.r{left:auto;right:4px;transform:translate(0,6px) scale(.9)}.bubble.r.on{transform:none}.bubble.r::after{left:auto;right:22px}
+.cat.extra{display:none}
+.yarn{position:fixed;left:0;top:0;width:18px;height:18px;z-index:14;pointer-events:none;opacity:0;transition:opacity .3s}
+.yarn.on{opacity:1}
+.cat .mouth{opacity:0}
+.cat.loaf .leg{opacity:0}.cat.loaf .bod{animation:none;transform:translateY(7px) scale(1.04,.88)}.cat.loaf .tail{animation:none;transform:rotate(-70deg) translate(4px,6px)}.cat.loaf .lid{animation:none;transform:scaleY(.45)}
+.cat.scream .mouth{opacity:1}.cat.scream .head{animation:yell .12s linear infinite}.cat.scream .flip{animation:puff .5s var(--spring)}.cat.left.scream .flip{animation:none}
+@keyframes yell{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg) translateY(-1px)}}
+@keyframes puff{40%{transform:scale(1.12)}}
+.cat.pee .back{transform:translateY(-3px) scaleY(.5)}.cat.pee .bod{animation:none;transform:rotate(-6deg);transform-origin:25% 100%}.cat.pee .tail{animation:none;transform:rotate(25deg)}.cat.pee .lid{animation:none;transform:scaleY(.55)}
+.puddle{position:fixed;left:0;top:0;width:34px;height:8px;border-radius:50%;background:radial-gradient(ellipse at 45% 40%,rgba(255,226,92,.85),rgba(236,190,40,.55));z-index:13;pointer-events:none;animation:puddle 6s ease-out forwards}
+@keyframes puddle{0%{transform:var(--p) scale(0);opacity:0}12%{opacity:1}30%{transform:var(--p) scale(1)}80%{opacity:1}100%{transform:var(--p) scale(1.15);opacity:0}}
+.mouse{position:fixed;left:0;top:0;width:26px;height:16px;z-index:16;pointer-events:none}
+.mouse svg{width:100%;height:100%;overflow:visible;animation:scurry .12s linear infinite alternate}
+.mouse.left svg{transform:scaleX(-1);animation-name:scurryl}
+@keyframes scurry{to{transform:translateY(-1.5px)}}@keyframes scurryl{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-1.5px)}}
+@keyframes bumped{0%,100%{transform:none}20%{transform:translateX(-4px) rotate(-.6deg)}40%{transform:translateX(4px) rotate(.6deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.catoff .cat,.catoff .yarn,.catoff .mouse,.catoff .puddle{display:none}
+.catbtn.off{opacity:.45}
+@media (prefers-reduced-motion:reduce){.rv,.anim .stack i,.anim .segs i,.anim .gate{animation:none!important}}
+@media (max-width:1000px){.cols,.rep{grid-template-columns:1fr;gap:12px}.pipe{grid-template-columns:repeat(3,1fr)}.pipe div:nth-child(3){border-right:0}.pipe div:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:10;flex-direction:row;overflow-x:auto;border-right:0;border-top:1px solid var(--rule);background:var(--paper);padding:6px}
+  .logo,.navgap,.me,.nav .n{display:none}
+  .nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px}
+  .top{padding:12px 16px}.search{display:none}
+  main{padding:24px 16px 110px}
+  .gate{grid-template-columns:1fr;gap:14px}
+  .person{grid-template-columns:90px 1fr 70px}
+  .onb{grid-template-columns:80px 1fr}.onb small{grid-column:1/-1}
+  .wstep{grid-template-columns:36px 1fr}.wstep>*:nth-child(n+3){grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

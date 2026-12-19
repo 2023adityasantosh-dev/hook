@@ -1,0 +1,28 @@
+/* ===== Keshav: plain black and white ===== */
+:root[data-skin=mono]{filter:grayscale(1);
+ --paper:#fff;--ink:#000;--ink-2:#262626;--muted:#595959;--rule:#d4d4d4;--line-2:#8c8c8c;--fill:#f4f4f4;--fill-2:#e8e8e8;--dot:#a3a3a3;
+ --signal:#000;--signal-ink:#000;--signal-bg:transparent;--pink:#000;--lime:#000;--sun:#000;--grad:linear-gradient(#000,#000);--card:#fff;--card-line:#d4d4d4;--card-sh:none;
+ --late:#000;--late-bg:#e8e8e8;--late-line:#000;--good:#000;--good-bg:#f4f4f4;--hold:#000;--hold-bg:#f4f4f4;--rev:#8c8c8c;--todo:#d4d4d4;--row:#f4f4f4;--r-s:4px;--r-m:6px;--r-l:6px;--display:var(--font)}
+:root[data-skin=mono][data-theme=dark]{
+ --paper:#000;--ink:#fff;--ink-2:#d9d9d9;--muted:#a6a6a6;--rule:#333;--line-2:#737373;--fill:#141414;--fill-2:#242424;--dot:#737373;
+ --signal:#fff;--signal-ink:#fff;--pink:#fff;--lime:#fff;--sun:#fff;--grad:linear-gradient(#fff,#fff);--card:#000;--card-line:#333;
+ --late:#fff;--late-bg:#242424;--late-line:#fff;--good:#fff;--good-bg:#141414;--hold:#fff;--hold-bg:#141414;--rev:#8c8c8c;--todo:#404040;--row:#141414}
+[data-skin=mono] body::before,[data-skin=mono] .aurora,[data-skin=mono] .fx,[data-skin=mono] .cat,[data-skin=mono] .yarn,[data-skin=mono] .mouse,[data-skin=mono] .puddle,[data-skin=mono] .brawl,[data-skin=mono] .catsw,[data-skin=mono] .catbtn,[data-skin=mono] .crew,[data-skin=mono] .blob,[data-skin=mono] .t-late::after,[data-skin=mono] .gate::before,[data-skin=mono] .gate::after{display:none!important}
+[data-skin=mono] *{animation:none!important;box-shadow:none!important;backdrop-filter:none!important}
+[data-skin=mono] :is(.tile,.sec,.tw,.camp,.mytask,.wstep){background-image:none}
+[data-skin=mono] :is(.tile,.btn,.camp,.logo b,.nav,.item):hover,[data-skin=mono] :is(.nav svg.i,.item .ic){transform:none!important}
+[data-skin=mono] .t-late{background-image:var(--grad)}
+[data-skin=mono] :is(.btn,.nav,.seg,.seg button,.search,.iconbtn,.toast,.date,.me,.me select,.pri,.chip,.selbar,.lane h4,.sample,.signer,.drawer,.ev,.sh span){border-radius:4px}
+[data-skin=mono] .logo b{border-radius:4px;transform:none}
+[data-skin=mono] :is(.logo b,.nav.on,.nav.on .n,.seg button.on,.btn.go,.toast,.t-late,.t-late .tl,.t-late em,.gate,.gate p,.clock span,.signer small,.sum.hot,.sum.hot span,.tick.on,.stepn.d){color:var(--paper)}
+[data-skin=mono] .nav.on .n{background:none}
+[data-skin=mono] .av{background:var(--fill-2);color:var(--ink)}
+[data-skin=mono] .gate .av,[data-skin=mono] .signer.ok .av{background:var(--paper);color:var(--ink)}
+[data-skin=mono] .gate .btn.go{background:var(--paper);color:var(--ink)}[data-skin=mono] .gate .btn:not(.go){color:var(--paper);border-color:var(--paper);background:none}
+[data-skin=mono] .signer{background:none;border:1px solid var(--paper)}
+[data-skin=mono] .brief button,[data-skin=mono] .brief button.bad{background:none;border-bottom:3px solid var(--ink);border-radius:0}
+[data-skin=mono] .t-rev b{background:none;color:var(--ink)}[data-skin=mono] .rf{filter:none}
+[data-skin=mono] .st.done::before{background:none;border:2px solid var(--ink)}
+[data-skin=mono] .tg::after{background:var(--paper)}
+[data-skin=mono] .ev{background:var(--card);border:1px solid var(--line-2)}[data-skin=mono] .ev.mine{background:var(--ink);color:var(--paper)}[data-skin=mono] .ev.mine :is(small,em){color:var(--paper)}
+[data-skin=mono] .drawer{background:var(--paper)}

@@ -1,0 +1,56 @@
+/* shell */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--rule);padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:9px;padding:4px 10px 22px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo b{width:26px;height:26px;border-radius:7px;background:var(--signal);display:grid;place-items:center;color:#fff}
+.logo b svg{width:16px;height:16px;stroke-width:2.4}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:var(--r-s);color:var(--ink-2);font-weight:500}
+.nav:hover{background:var(--fill)}
+.nav.on{background:var(--fill-2);color:var(--ink);font-weight:650}
+.nav .n{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
+.nav.on .n{color:var(--ink)}
+.navgap{height:14px}
+.me{margin-top:auto;border-top:1px solid var(--rule);padding:14px 6px 2px;display:flex;flex-direction:column;gap:8px}
+.me label{font-size:12px;color:var(--muted)}
+.me select{width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--paper);cursor:pointer}
+
+.top{display:flex;align-items:center;gap:12px;padding:14px 40px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
+.search{flex:0 1 340px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-s);color:var(--muted)}
+.search input{border:0;outline:0;flex:1;background:none;color:var(--ink)}
+.iconbtn{all:unset;cursor:pointer;position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r-s);color:var(--ink-2)}
+.iconbtn:hover{background:var(--fill)}
+.iconbtn .pip{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--signal);border:2px solid var(--paper)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);background:var(--fill-2);flex:none}
+.spacer{flex:1}
+
+main{padding:36px 40px 80px;max-width:1240px;width:100%}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ph h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.ph p{color:var(--muted);margin-top:4px}
+.sample{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);border:1px dashed var(--line-2);padding:3px 9px;border-radius:99px;margin-top:10px}
+
+/* buttons */
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:var(--r-s);font-weight:600;border:1px solid var(--rule);background:var(--paper);white-space:nowrap}
+.btn:hover{background:var(--fill)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.primary:hover{opacity:.86}
+.btn.go{background:var(--signal);border-color:var(--signal);color:#fff}
+.btn.go:hover{background:#f04d12}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn svg.i{width:16px;height:16px}
+.link{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.link:hover{text-decoration-color:var(--ink)}
+
+/* status */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.st.progress::before{background:var(--ink)}
+.st.review::before{background:var(--hold)}
+.st.changes::before{background:var(--hold);box-shadow:0 0 0 2px var(--hold-bg)}
+.st.blocked{color:var(--late);font-weight:600}.st.blocked::before{background:var(--late)}
+.st.done{color:var(--good)}.st.done::before{background:var(--good)}
+.pri{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--fill);color:var(--ink-2);white-space:nowrap}
+.pri.Urgent{background:var(--late-bg);color:var(--late)}
+.pri.High{background:var(--hold-bg);color:var(--hold)}
+.due{white-space:nowrap}.due.late{color:var(--late);font-weight:600}.due.today{font-weight:600}
+

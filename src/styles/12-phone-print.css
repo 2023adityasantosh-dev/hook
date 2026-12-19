@@ -1,0 +1,8 @@
+/* keep phones from scrolling sideways */
+.app>div{min-width:0}.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{flex:none}.cols>*,.rep>*,.inbox>*{min-width:0}
+@media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+button.camp{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid var(--card-line);border-radius:var(--r-m);padding:14px;margin-bottom:10px;background:var(--card);box-shadow:var(--card-sh)}
+button.camp:focus-visible{outline:2px solid var(--ink)}
+.camp .chips{display:flex}
+.sh span:empty{display:none}.top .iconbtn,.top .av{flex:none}.crumb{min-width:0;white-space:nowrap;overflow:hidden}
+@media print{.side,.top,.cat,.yarn,.mouse,.puddle,.aurora,.fx,.toast,.drawer,.scrim,.crew,.ph .btn,.item .btn,body::before{display:none!important}.app{display:block}main{padding:0;max-width:none}.sec{break-inside:avoid;box-shadow:none}*{animation:none!important;opacity:1}}

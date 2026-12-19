@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Real contacts, deals and spreadsheets. Never commit these.
+/data/
+/private/
+*.xlsx
+*.csv
+
+# Written by Next.js for coding tools
+AGENTS.md

@@ -1,0 +1,21 @@
+export const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-IN', o);
+export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const today = () => iso(new Date());
+export const dayOff = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+export const daysTo = (d: string) => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
+export const nice = (s: string, o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => {
+  const d = new Date(s + 'T00:00');
+  return isNaN(+d) ? '' : fmt(d, o);
+};
+export const month = (s: string) => nice(s.slice(0, 7) + '-01', { month: 'long', year: 'numeric' });
+export const dateOf = (x: { date: string; monthOnly?: boolean }) => (x.monthOnly ? month(x.date) : nice(x.date));
+export const when = (t: number) => new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+export const inr = (n: number) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+export const num = (v: unknown) => Math.max(0, parseFloat(String(v ?? '')) || 0);
+export const pl = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+export const norm = (s: unknown) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+export const digits = (s: unknown) => String(s || '').replace(/\D/g, '').slice(-10);
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+export const mailto = (email: string, subject?: string) => `mailto:${encodeURIComponent(email).replace('%40', '@')}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+export const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
