@@ -20,7 +20,7 @@ export function useApprove() {
 
 export function TodoList({ items }: { items: Todo[] }) {
   const { open, close } = useStore(), router = useRouter(), ok = useApprove();
-  const act = (t: Todo) => { if (t.act === 'approve') ok(); else if (t.act === 'task') open(<TaskDetail id={t.id!} />); else { close(); router.push(t.act === 'mail' ? `/inbox?id=${t.id}` : '/'); } };
+  const act = (t: Todo) => { if (t.act === 'approve') ok(); else if (t.act === 'task') open(<TaskDetail id={t.id!} />); else { close(); router.push(t.act === 'mail' ? (t.id ? `/inbox?id=${encodeURIComponent(t.id)}` : '/inbox') : '/'); } };
   return <>{items.map((t) => (
     <div className="item" key={t.act + (t.id || t.title)}><span className={`ic ${t.tone}`}><Icon name={t.icon} /></span><div className="body"><b>{t.title}</b><p>{t.text}</p></div><button className="btn sm" onClick={() => act(t)}>{t.label || 'Open'}</button></div>
   ))}</>;

@@ -1,19 +1,22 @@
 import 'server-only';
 import { createHash, createHmac } from 'crypto';
-import { dbKind, sbHeaders, SB_KEY, SB_URL } from './db';
+import { dbKind, SB_KEY, SB_URL } from './db';
 import type { Brand, Creator, Data, Op, Social } from '../types';
 import { findBrand } from '../rules';
 
 /**
  * The Hook website reads two public files from Supabase storage: roster.json and brands.json.
  * This is the creator dashboard's storage code (muski987/hook-creator-add-dashboard), moved into Hook OS.
- * Reading needs no key. Publishing needs SUPABASE_SECRET_KEY.
+ * Reading needs no key. Publishing needs the secret key of the website's own project: WEBSITE_SUPABASE_KEY,
+ * or SUPABASE_SECRET_KEY when Hook OS uses that same project.
  */
 export const SITE_URL = (process.env.SITE_URL || 'https://hookmgmt.in').replace(/\/$/, '');
 const BUCKET = 'hook-website', KEEP = 20;
-const URL_ = SB_URL || 'https://ddlygfapvfqnpwjutlxt.supabase.co';
+const URL_ = (process.env.WEBSITE_SUPABASE_URL || 'https://ddlygfapvfqnpwjutlxt.supabase.co').trim().replace(/\/$/, '');
+const KEY = (process.env.WEBSITE_SUPABASE_KEY || (SB_URL === URL_ ? SB_KEY : '')).trim();
+const sbHeaders = (extra: Record<string, string> = {}) => ({ apikey: KEY, ...(KEY.startsWith('eyJ') && { Authorization: `Bearer ${KEY}` }), ...extra });
 const PUBLIC = `${URL_}/storage/v1/object/public/${BUCKET}`;
-export const canPublish = () => Boolean(SB_URL && SB_KEY);
+export const canPublish = () => Boolean(KEY);
 
 export interface SiteCreator {
   id: string; name: string; handle: string; image: string; followers: string; followersNum?: number; avgViews?: string; engagement?: string;
@@ -110,7 +113,7 @@ export async function pull(D: Data): Promise<{ ops: Op[]; creators: number; bran
 
 /** Puts Hook OS's list on the live website. Stops if someone changed the website since the last copy. */
 export async function publish(D: Data): Promise<{ ops: Op[]; refreshed: boolean } | string> {
-  if (!canPublish() || dbKind() !== 'supabase') return 'Publishing needs the Supabase secret key';
+  if (!canPublish() || dbKind() !== 'supabase') return "Publishing needs the secret key of the website's Supabase project";
   const site = await readSite();
   if (D.meta.find((m) => m.id === 'site')?.value !== hashOf(site)) return 'The website was changed somewhere else. Get the latest version first, then make your change again';
   const list = siteCreators(D), ops: Op[] = [];

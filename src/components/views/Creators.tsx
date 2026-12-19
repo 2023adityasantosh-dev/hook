@@ -60,7 +60,7 @@ function Website() {
       <div className="body">
         <b>{error ? 'Hook website' : info ? <>Live on <a className="link" href={info.url} target="_blank" rel="noreferrer">{site}</a>: {info.creators} creators, {info.brands} brands</> : 'Checking the Hook website'}</b>
         <p>{error || !info ? error : !info.copied ? 'Copy the live list here to start managing it.' : info.stale ? 'Someone changed the website outside Hook OS. Get the latest list before publishing.'
-          : info.changes.length ? `${pl(info.changes.length, 'change')} not published: ${info.changes.slice(0, 3).join(', ')}${info.changes.length > 3 ? ' and more' : ''}.${info.canPublish ? '' : ' Publishing needs the Supabase secret key.'}` : 'Hook OS matches the website.'}</p>
+          : info.changes.length ? `${pl(info.changes.length, 'change')} not published: ${info.changes.slice(0, 3).join(', ')}${info.changes.length > 3 ? ' and more' : ''}.${info.canPublish ? '' : ' Publishing needs the secret key of the website\'s Supabase project.'}` : 'Hook OS matches the website.'}</p>
       </div>
       {info && <div className="ph-acts">
         <button className={`btn sm ${info.copied && !info.stale ? '' : 'go'}`} disabled={!!busy} onClick={() => run('pull')}>{busy === 'pull' ? 'Copying' : info.copied ? 'Get latest from website' : 'Copy from website'}</button>

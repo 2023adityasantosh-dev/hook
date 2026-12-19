@@ -17,18 +17,33 @@ There is no sample data: every record is one your team added or imported.
 
 | | When | Records | Login |
 |---|---|---|---|
-| Setup | Online, keys or passwords missing | None: it lists what to add | No |
+| Setup | Online, keys or founder sign-in missing | None: it lists what to add | No |
 | This computer | `npm run dev` | `data/db.json` | No |
-| Live | Supabase keys and founder passwords set | Shared database | One per person |
+| Live | Supabase keys and founder sign-in set | Shared database | Founders use Google, salespeople a password |
 
 ## Go live
 
 1. In Supabase, open the SQL editor and run `supabase/schema.sql` once.
 2. In Vercel, open Settings, then Environment Variables, and add the values listed in `.env.example`.
-3. Redeploy, and sign in as Prajkta or Keshav.
+3. Redeploy, and sign in with a founder's Google account.
 4. On Creators, choose **Copy from website**.
 5. On Settings, choose **Load backup** to bring over a file downloaded from the computer version, or import the Brand Contacts and Brand Collabs Excel files.
 6. On Sales, open **Salespeople** and give each one a password.
+
+## Connect Google
+
+One Google Cloud project covers founder sign-in, both calendars and the creators' inboxes.
+
+1. At [console.cloud.google.com](https://console.cloud.google.com), make a project. Under **APIs & Services**, turn on the **Google Calendar API** and the **Gmail API**.
+2. Open **Google Auth Platform** and choose the audience:
+   - **Internal**, if every founder and creator inbox is in the same Google Workspace. Nothing else is needed.
+   - **External**, if any of them is an ordinary Gmail address. Then choose **Publish app**. Left in Testing, Google disconnects everyone every 7 days. Until Google has verified the app, people see a warning first, and at most 100 accounts can connect.
+3. Under **Data access**, add `calendar.events.readonly` and `gmail.readonly`.
+4. Under **Clients**, create a **Web application** with this authorised redirect address: `https://your-site/api/google/callback`. Add `http://localhost:3000/api/google/callback` to use it on your computer too.
+5. Put the client ID and secret in Vercel as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, add `PRAJKTA_EMAIL` and `KESHAV_EMAIL`, and redeploy.
+6. Each founder opens **Calendar** and chooses **Connect**. On **Inbox**, open **Email accounts** and connect each creator's Gmail by signing in to that inbox.
+
+Hook OS can only read. Sign-ins are encrypted and kept apart from the records. It checks Google every 5 minutes while someone has it open. The full text of an email is read from Gmail when opened and isn't stored.
 
 ## Where things are
 
@@ -38,7 +53,7 @@ There is no sample data: every record is one your team added or imported.
 | `src/components/views` | The pages themselves, one file each |
 | `src/components` | The frame, search, drawer, cats and shared pieces |
 | `src/lib` | Records, calculations, the Excel importer |
-| `src/lib/server` | Database, logins, who sees what, publishing to the website |
+| `src/lib/server` | Database, logins, who sees what, Google, publishing to the website |
 | `src/cats` | The cats |
 | `src/styles` | Styles, loaded in number order |
 | `tests` | `npm test` |

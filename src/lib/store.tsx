@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { produce } from 'immer';
-import { LISTS, type Data, type Op, type Row, type Session } from './types';
+import { LISTS, type Data, type GoogleInfo, type Op, type Row, type Session } from './types';
 import { counts } from './rules';
 import { setCatCounts } from '@/cats/engine';
 
@@ -13,6 +13,10 @@ interface Store {
   update: (fn: (d: Data) => void, message?: string | (() => string)) => void;
   viewAs: (name: string) => void;
   reload: () => Promise<void>;
+  /** What's connected to Google. Null until the first check. */
+  google: GoogleInfo | null; syncGoogle: (force?: boolean) => Promise<void>;
+  /** Opens Google's own page, where the person allows or refuses. */
+  connectGoogle: (kind: 'cal' | 'mail', id: string) => Promise<void>; disconnectGoogle: (kind: 'cal' | 'mail', id: string) => Promise<boolean>;
   q: string; setQ: (q: string) => void;
   drawer: ReactNode; open: (n: ReactNode) => void; close: () => void;
   toast: (m: string) => void; message: { text: string; n: number } | null;
@@ -79,13 +83,45 @@ export function StoreProvider({ session, initial, children }: { session: Session
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', f); };
   }, [reload, set]);
 
+  /* ---- Google ---- */
+  const [google, setGoogle] = useState<GoogleInfo | null>(null), busy = useRef(false);
+  const ask = useCallback(async (body: object) => {
+    const r = await fetch('/api/google', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null), j = await r?.json().catch(() => null);
+    return r?.ok && j ? (j as GoogleInfo & { changed?: boolean; url?: string }) : ((j?.error as string) || "Couldn't reach Hook OS. Check your connection");
+  }, []);
+  const syncGoogle = useCallback(async (force = false) => {
+    if (busy.current) return;
+    busy.current = true;
+    const j = await ask({ action: 'sync', force });
+    busy.current = false;
+    if (typeof j === 'string') { if (force) toast(j); return; }
+    setGoogle(j);
+    if (j.changed) await reload();
+    if (force) toast(j.links.some((l) => l.error) ? "Some accounts couldn't be checked" : 'Up to date');
+  }, [ask, reload, toast]);
+  const connectGoogle = useCallback(async (kind: 'cal' | 'mail', id: string) => {
+    const j = await ask({ action: 'connect', kind, id, me });
+    if (typeof j === 'string') toast(j); else location.href = j.url!;
+  }, [ask, me, toast]);
+  const disconnectGoogle = useCallback(async (kind: 'cal' | 'mail', id: string) => {
+    const j = await ask({ action: 'disconnect', kind, id, me });
+    if (typeof j === 'string') { toast(j); return false; }
+    setGoogle(j); await reload(); return true;
+  }, [ask, me, reload, toast]);
+  useEffect(() => {
+    if (sales) return;
+    const f = () => { if (!document.hidden) syncGoogle(); }, t = setInterval(f, 5 * 60_000);
+    f();
+    return () => clearInterval(t);
+  }, [sales, syncGoogle]);
+
   const viewAs = useCallback((name: string) => { put('hook-role-v2', name); setMe(name); setQ(''); setDrawer(null); router.push('/'); }, [router]);
   useEffect(() => { const s = me === 'Keshav' ? 'mono' : ''; document.documentElement.dataset.skin = s; put('hook-skin', s); }, [me]);
   useEffect(() => { const c = counts(D.tasks); setCatCounts(c.late, c.review); }, [D.tasks]);
   useEffect(() => { setDrawer(null); }, [path]);
 
-  const value = useMemo(() => ({ D, session, me, sales, update, viewAs, reload, q, setQ, drawer, open: setDrawer, close, toast, message }),
-    [D, session, me, sales, update, viewAs, reload, q, drawer, close, toast, message]);
+  const value = useMemo(() => ({ D, session, me, sales, update, viewAs, reload, google, syncGoogle, connectGoogle, disconnectGoogle, q, setQ, drawer, open: setDrawer, close, toast, message }),
+    [D, session, me, sales, update, viewAs, reload, google, syncGoogle, connectGoogle, disconnectGoogle, q, drawer, close, toast, message]);
   return <Ctx value={value}>{children}</Ctx>;
 }
 

@@ -25,9 +25,11 @@ export interface Flow extends Row { c: string; start: string; steps: Step[]; his
 export interface Task extends Row {
   t: string; who: string; d: string; time: string; pri: string; st: string; link: string; dod: string; block: string; by: string; hist: Hist[]; doneOn?: string;
 }
-export interface Ev extends Row { t: string; who: string; d: string; s: string; e: string }
-export interface Account extends Row { c: string; email: string }
-export interface Mail extends Row { acc: string; from: string; email: string; sub: string; txt: string; when: string; to: string; read: boolean; rep: boolean }
+/** All-day events have no start or end. Ones from Google also carry `src`, and are read-only here. */
+export interface Ev extends Row { t: string; who: string; d: string; s: string; e: string; src?: 'google'; uid?: string; link?: string; free?: boolean }
+/** A creator's inbox. New conversations are assigned to `to`. */
+export interface Account extends Row { c: string; email: string; to?: string }
+export interface Mail extends Row { acc: string; from: string; email: string; sub: string; txt: string; at: number; to: string; read: boolean; rep: boolean; src?: 'google'; th?: string; last?: string; h?: string; auto?: boolean }
 export interface Expense extends Row { n: string; cat: string; amt: number; date: string }
 /** `login` says whether a password is set. The password itself never reaches the browser. */
 export interface Rep extends Row { n: string; login?: boolean; pass?: string }
@@ -54,3 +56,7 @@ export interface Op { list: List; id: string; row: Row | null }
 /** setup: no database or passwords yet. local: a file on this computer. live: the shared database, with logins. */
 export type Mode = 'setup' | 'local' | 'live';
 export interface Session { mode: Mode; me: string; role: 'founder' | 'sales' }
+
+/** Which Google accounts are connected. Keys look like cal:Keshav or mail:<account id>. */
+export interface GoogleLink { key: string; email: string; ok: number; error: string }
+export interface GoogleInfo { ready: boolean; redirect: string; links: GoogleLink[] }

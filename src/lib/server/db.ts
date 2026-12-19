@@ -40,7 +40,7 @@ export async function load(): Promise<Data> {
   if (dbKind() === 'file') return (await readFile()) || emptyData();
   const d = emptyData(), page = 1000;
   for (let from = 0; ; from += page) {
-    const res = await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?select=list,id,data&order=list,id&limit=${page}&offset=${from}`, { headers: sbHeaders(), cache: 'no-store' }), 'Reading the database');
+    const res = await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?select=list,id,data&list=neq.google&order=list,id&limit=${page}&offset=${from}`, { headers: sbHeaders(), cache: 'no-store' }), 'Reading the database');
     const rows = (await res.json()) as { list: List; id: string; data: Row }[];
     for (const r of rows) if (LISTS.includes(r.list)) (d[r.list] as Row[]).push({ ...r.data, id: r.id });
     if (rows.length < page) return d;
@@ -69,4 +69,37 @@ export async function write(ops: Op[]): Promise<void> {
   for (const o of [...last.values()].filter((x) => !x.row)) {
     await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?list=eq.${o.list}&id=eq.${encodeURIComponent(o.id)}`, { method: 'DELETE', headers: sbHeaders({ Prefer: 'return=minimal' }), cache: 'no-store' }), 'Deleting');
   }
+}
+
+/* Google sign-ins live apart from the records, so they can never be sent to a browser or end up in a backup. */
+const PRIVATE = path.join(process.cwd(), 'data', 'google.json');
+let privateQueue: Promise<unknown> = Promise.resolve();
+const readPrivate = async (): Promise<Row[]> => {
+  try { return JSON.parse(await fs.readFile(PRIVATE, 'utf8')); } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw new Error("data/google.json can't be read. Nothing was changed.");
+  }
+};
+export async function privateRows<T extends Row>(): Promise<T[]> {
+  if (dbKind() === 'file') return (await readPrivate()) as T[];
+  const res = await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?select=id,data&list=eq.google&order=id`, { headers: sbHeaders(), cache: 'no-store' }), 'Reading the database');
+  return ((await res.json()) as { id: string; data: T }[]).map((r) => ({ ...r.data, id: r.id }));
+}
+/** A null row deletes. With `only`, saves only if the row is still there, so a sync can't bring back a connection someone just removed. */
+export async function savePrivate(id: string, row: Row | null, only = false): Promise<void> {
+  if (dbKind() === 'file') {
+    const job = privateQueue.then(async () => {
+      const l = await readPrivate();
+      if (only && !l.some((r) => r.id === id)) return;
+      await fs.mkdir(path.dirname(PRIVATE), { recursive: true });
+      await fs.writeFile(PRIVATE + '.tmp', JSON.stringify([...l.filter((r) => r.id !== id), ...(row ? [row] : [])]));
+      await fs.rename(PRIVATE + '.tmp', PRIVATE);
+    });
+    privateQueue = job.catch(() => {});
+    return job;
+  }
+  const all = `${SB_URL}/rest/v1/hook_rows`, one = `${all}?list=eq.google&id=eq.${encodeURIComponent(id)}`, updated_at = new Date().toISOString(), json = { 'Content-Type': 'application/json' };
+  if (!row) await ok(await fetch(one, { method: 'DELETE', headers: sbHeaders({ Prefer: 'return=minimal' }), cache: 'no-store' }), 'Deleting');
+  else if (only) await ok(await fetch(one, { method: 'PATCH', headers: sbHeaders({ ...json, Prefer: 'return=minimal' }), body: JSON.stringify({ data: row, updated_at }), cache: 'no-store' }), 'Saving');
+  else await ok(await fetch(all, { method: 'POST', headers: sbHeaders({ ...json, Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify([{ list: 'google', id, data: row, updated_at }]), cache: 'no-store' }), 'Saving');
 }

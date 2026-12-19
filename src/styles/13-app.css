@@ -34,3 +34,7 @@
   .pipe{gap:6px}.pipe span{font-size:9.5px;letter-spacing:-.02em}
   .bubble{max-width:200px;white-space:normal;width:max-content}
 }
+
+/* Emails and their accounts */
+.letters{margin:18px 0}.letters article+article{border-top:1px dashed var(--rule);padding-top:16px}.letters .l{display:flex;justify-content:space-between;gap:12px;font-size:13px}.letters .l span{color:var(--muted)}.read .txt{overflow-wrap:anywhere}.letters .txt{margin:10px 0 18px}
+.acct{flex-wrap:wrap}.acct .body{flex:1 1 100%}.acct select{margin-top:8px}.acct .bad{color:var(--late);font-weight:600}.setup code{overflow-wrap:anywhere}

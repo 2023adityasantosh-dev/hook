@@ -3,7 +3,7 @@ import { Children, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { CAMP_STAGES, FOUNDERS, PEOPLE, TEAM } from '@/lib/constants';
-import { approvers, counts, creatorName, dueIn, isLate, monthsOf, other, todos, tomorrowKey, tomorrowTasks, totals } from '@/lib/rules';
+import { approvers, calendarOf, counts, creatorName, dueIn, isLate, monthsOf, other, times, todos, tomorrowKey, tomorrowTasks, totals } from '@/lib/rules';
 import { dayOff, fmt, inr, month, pl, today } from '@/lib/format';
 import { Avatar, Count, css, Empty, Icon, Section } from '../ui';
 import { Notifications, TodoList, useApprove } from '../Notifications';
@@ -19,7 +19,7 @@ function Words({ children }: { children: ReactNode }) {
 export function Overview() {
   const { D, me, open } = useStore(), router = useRouter(), approve = useApprove();
   const c = counts(D.tasks), n = tomorrowTasks(D).length, ok = approvers(D, tomorrowKey()), both = ok.length === 2, mine = ok.includes(me), att = todos(D, me, false);
-  const events = D.events.filter((e) => e.d === today()).sort((a, b) => a.s.localeCompare(b.s));
+  const events = calendarOf(D.events).filter((e) => e.d === today()).sort((a, b) => a.s.localeCompare(b.s));
   const tail: ReactNode = !n ? 'nothing is planned for tomorrow yet.' : both ? "tomorrow's list is approved." : mine ? `tomorrow's list is waiting on ${other(me)}.` : "tomorrow's list needs";
   return <>
     <div className="date">{fmt(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
@@ -56,7 +56,7 @@ export function Overview() {
           {att.length > 6 && <button className="btn sm" style={{ margin: '8px 0' }} onClick={() => open(<Notifications />)}>See all {att.length}</button>}
         </Section>
         <Section title="Meetings today" side={events.length}>
-          {events.map((e) => <div className="item" key={e.id}><div className="body"><b>{e.t}</b><p>{e.s} to {e.e}, {e.who === 'Both' ? 'both of you' : e.who}</p></div></div>)}
+          {events.map((e) => <div className="item" key={e.id}><div className="body"><b>{e.t}</b><p>{times(e)}, {e.who === 'Both' ? 'both of you' : e.who}</p></div></div>)}
           {!events.length && <Empty>No meetings today.</Empty>}
         </Section>
         <Pipeline />

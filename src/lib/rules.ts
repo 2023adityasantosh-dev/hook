@@ -1,5 +1,5 @@
 /** Hook's business rules. No React and no storage in here, so each rule is easy to find and test. */
-import type { Brand, Contact, Creator, Data, Deal, Ev, Lead, Task } from './types.ts';
+import type { Brand, Contact, Creator, Data, Deal, Ev, Lead, Mail, Task } from './types.ts';
 import { dayOff, daysTo, digits, fmt, newId, norm, num, pl, today } from './format.ts';
 import { FOUNDERS } from './constants.ts';
 
@@ -83,9 +83,23 @@ export function resetApproval(D: Data, k: string) { const had = D.approvals.some
 export const tomorrowKey = () => dayOff(1);
 
 /* ---- calendar ---- */
-const overlap = (a: Ev, b: Ev) => a.id !== b.id && a.d === b.d && a.s < b.e && b.s < a.e;
+/** What to show: a meeting both founders have, or one that's here and in Google, appears once. */
+export function calendarOf(list: Ev[]): Ev[] {
+  const out = new Map<string, Ev>(), title = (e: Ev) => `${norm(e.t)}|${e.d}|${e.s}|${e.e}`;
+  const add = (k: string, e: Ev) => { const o = out.get(k); out.set(k, !o ? e : o.who === e.who ? o : { ...o, who: 'Both', ...(!e.free && { free: undefined }) }); };
+  for (const e of list) if (!e.src) out.set(e.id, e);
+  const ours = new Map([...out.values()].map((e) => [title(e), e.id]));
+  for (const e of list) if (e.src) add(ours.get(title(e)) || (e.uid ? `${e.uid}|${e.d}|${e.s}` : e.id), e);
+  return [...out.values()];
+}
+export const times = (e: Ev) => (e.s ? `${e.s} to ${e.e}` : 'All day');
+const overlap = (a: Ev, b: Ev) => a.id !== b.id && !a.free && !b.free && a.d === b.d && a.s < b.e && b.s < a.e;
 export const clash = (l: Ev[], e: Ev) => l.find((x) => overlap(x, e) && (x.who === e.who || x.who === 'Both' || e.who === 'Both'));
 export const sameTime = (l: Ev[], e: Ev) => l.find((x) => overlap(x, e) && x.who !== e.who && x.who !== 'Both' && e.who !== 'Both');
+
+/* ---- mail ---- */
+/** Newsletters and automatic emails don't need an answer. */
+export const needsReply = (m: Mail) => !m.rep && !m.auto;
 
 /* ---- sales ---- */
 export const isOpenLead = (l: Lead) => !['Won', 'Lost'].includes(l.stage);
@@ -101,6 +115,8 @@ export function todos(D: Data, me: string, sales: boolean): Todo[] {
   D.tasks.filter((t) => t.st === 'review').forEach((t) => a.push({ tone: 'hold', icon: 'clock', title: t.t, text: `${t.who} sent it for review.`, act: 'task', id: t.id, label: 'Review' }));
   D.tasks.filter((t) => t.st === 'blocked').forEach((t) => a.push({ tone: 'late', icon: 'flag', title: t.t, text: `${t.who} is blocked. ${t.block || ''}`, act: 'task', id: t.id }));
   D.tasks.filter((t) => isLate(t) && t.st !== 'blocked' && t.st !== 'review').forEach((t) => a.push({ tone: 'late', icon: 'alert', title: t.t, text: `${t.who}, ${dueText(t)}.`, act: 'task', id: t.id }));
-  D.mails.filter((m) => m.to === me && !m.rep).forEach((m) => a.push({ tone: '', icon: 'mail', title: m.sub, text: `${m.from} is waiting for a reply.`, act: 'mail', id: m.id }));
+  const mail = D.mails.filter((m) => m.to === me && needsReply(m));
+  if (mail.length > 3) a.push({ tone: '', icon: 'mail', title: `${mail.length} emails need a reply`, text: 'From the creator inboxes assigned to you.', act: 'mail' });
+  else mail.forEach((m) => a.push({ tone: '', icon: 'mail', title: m.sub, text: `${m.from} is waiting for a reply.`, act: 'mail', id: m.id }));
   return a;
 }
