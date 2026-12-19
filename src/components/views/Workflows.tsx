@@ -16,7 +16,7 @@ export function Workflows() {
   const done = (x: Flow) => x.steps.filter((s) => s.s === 'd').length;
   const tick = (i: number) => update((d) => { const x = byId(d.flows, f.id)!, s = x.steps[i]; s.s = s.s === 'd' ? '' : 'd'; s.x = ''; log(x, `${s.s === 'd' ? 'Finished' : 'Reopened'} by ${me}: ${s.n}`); });
   return <>
-    <PageHead title={`Creator onboarding: ${creatorName(D, f.c)}`} text={`Started on ${nice(f.start)}. ${done(f)} of ${f.steps.length} steps done.`} sample={[f]}>{acts}</PageHead>
+    <PageHead title={`Creator onboarding: ${creatorName(D, f.c)}`} text={`Started on ${nice(f.start)}. ${done(f)} of ${f.steps.length} steps done.`}>{acts}</PageHead>
     {D.flows.length > 1 && <div className="toolbar"><Seg value={f.id} onPick={(k) => router.replace(`/workflows?id=${k}`, { scroll: false })} items={D.flows.map((x) => [x.id, creatorName(D, x.c), `${done(x)}/${x.steps.length}`])} /></div>}
     {f.steps.map((s, i) => { const late = s.s !== 'd' && daysTo(s.d) < 0; return (
       <div className="wstep" key={i}><Tick on={s.s === 'd'} label={s.n} onClick={() => tick(i)} /><div><b>{s.n}</b>{s.s === 'b' && <small style={{ color: 'var(--late)' }}>{s.x}</small>}</div><div className="who"><Avatar name={s.o} />{s.o}</div>

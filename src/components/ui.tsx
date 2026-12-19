@@ -23,13 +23,8 @@ export function CreatorPhoto({ c, size }: { c: Creator; size?: 'l' }) {
 }
 export const Who = ({ name }: { name: string }) => <div className="who"><Avatar name={name} />{name}</div>;
 
-/** Says when a page is showing made-up rows. Pass the rows the page shows. */
-export function SampleTag({ rows }: { rows: { demo?: boolean }[] }) {
-  const n = rows.filter((r) => r.demo).length;
-  return n ? <span className="sample"><Icon name="eye" />{n === rows.length ? 'Sample data' : 'Some rows are sample data'}</span> : null;
-}
-export const PageHead = ({ title, text, sample = [], children }: { title: ReactNode; text?: ReactNode; sample?: { demo?: boolean }[]; children?: ReactNode }) => (
-  <div className="ph"><div><h1>{title}</h1>{text && <p>{text}</p>}<SampleTag rows={sample} /></div><div className="ph-acts">{children}</div></div>
+export const PageHead = ({ title, text, children }: { title: ReactNode; text?: ReactNode; children?: ReactNode }) => (
+  <div className="ph"><div><h1>{title}</h1>{text && <p>{text}</p>}</div><div className="ph-acts">{children}</div></div>
 );
 export const SectionHead = ({ title, side }: { title: ReactNode; side?: ReactNode }) => <div className="sh"><h3>{title}</h3>{side !== undefined && side !== '' && <span>{side}</span>}</div>;
 export const Section = ({ title, side, children, style }: { title: ReactNode; side?: ReactNode; children?: ReactNode; style?: CSSProperties }) => (
@@ -111,5 +106,5 @@ export function useDelete() {
   const { update, close } = useStore();
   return (what: string, fn: Parameters<typeof update>[0], done = 'Deleted') => { if (confirm(`Delete ${what}? This can't be undone.`)) { close(); update(fn, done); } };
 }
-/** Applies edits. A sample row someone has edited counts as theirs from then on. */
-export const edit = <T extends { demo?: boolean }>(row: T | undefined, v: Partial<T>) => { if (row) { Object.assign(row, v); delete row.demo; } };
+/** Applies edits to a record that may have been deleted meanwhile. */
+export const edit = <T extends object>(row: T | undefined, v: Partial<T>) => { if (row) Object.assign(row, v); };

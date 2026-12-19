@@ -11,7 +11,7 @@ export function Calendar() {
   const { D, me, open } = useStore(), [view, setView] = useState('both'), [week, setWeek] = useState(0), them = other(me), who = view === 'mine' ? me : view === 'other' ? them : '';
   const start = weekStart(), days = Array.from({ length: 7 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + week * 7 + i));
   return <>
-    <PageHead title="Calendar" text={`${fmt(days[0], { day: 'numeric', month: 'short' })} to ${fmt(days[6], { day: 'numeric', month: 'short', year: 'numeric' })}`} sample={D.events}>
+    <PageHead title="Calendar" text={`${fmt(days[0], { day: 'numeric', month: 'short' })} to ${fmt(days[6], { day: 'numeric', month: 'short', year: 'numeric' })}`}>
       <button className="btn" onClick={() => setWeek(week - 1)}>Previous</button><button className="btn" onClick={() => setWeek(0)}>This week</button><button className="btn" onClick={() => setWeek(week + 1)}>Next</button><button className="btn go" onClick={() => open(<EventForm />)}><Icon name="plus" />Add meeting</button>
     </PageHead>
     <div className="toolbar"><Seg value={view} onPick={setView} items={[['mine', 'My calendar'], ['other', `${them}'s calendar`], ['both', 'Combined']]} /></div>

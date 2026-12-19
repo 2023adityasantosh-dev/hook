@@ -22,10 +22,11 @@
 .found button.on{background:var(--fill-2)}.found b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.found small{color:var(--muted)}
 /* sign in and loading */
 .login{min-height:100vh;max-width:none;display:grid;place-items:center;padding:20px}.login form{width:min(380px,100%);display:grid;gap:16px;padding:28px}.login .logo{padding:0 0 6px}.login .bad{color:var(--late);font-weight:600}.login .btn{justify-content:center}
+.setup{width:min(460px,100%);display:grid;gap:18px;padding:28px}.setup h1{font-size:26px}.setup p{color:var(--ink-2)}
 .skel{height:150px;margin-bottom:18px;border-radius:var(--r-l);background:var(--fill-2);animation:skel 1.2s ease-in-out infinite alternate}@keyframes skel{to{opacity:.5}}
 @media (max-width:820px){.top{flex-wrap:wrap}.top .search{display:flex;order:9;flex:1 0 100%}.search .kbd{display:none}.search input{min-width:0}}
 @media (max-width:520px){.f.tpl{grid-template-columns:1fr 90px 60px}}
-@media print{.site,.note,.sample,.toolbar{display:none!important}}
+@media print{.site,.note,.toolbar{display:none!important}}
 @media (max-width:1000px){.pipe{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:820px){.top{gap:8px}.top .spacer{min-width:0}}
 @media (max-width:520px){

@@ -17,11 +17,11 @@ export function Inbox() {
   const set = (v: Partial<Mail>, msg: string) => update((d) => { Object.assign(byId(d.mails, id)!, v); }, msg);
   const keep = (x: Mail) => { const c = findContact(D.contacts, { n: x.from, org: '', email: x.email }); if (c) toast(`${c.n} is already in your contacts`); else open(<ContactForm start={{ n: x.from, email: x.email }} />); };
   return <>
-    <PageHead title="Creator inbox" text="Email from every creator account in one place." sample={D.mails}><button className="btn" onClick={() => open(<Accounts />)}>Email accounts</button></PageHead>
-    <div className="note">No real inbox is connected yet, so these are sample emails. Reply opens your own email app, so it sends from your address, not the creator&apos;s.</div>
+    <PageHead title="Creator inbox" text="Email from every creator account in one place."><button className="btn" onClick={() => open(<Accounts />)}>Email accounts</button></PageHead>
+    <div className="note">No inbox is connected yet, so no email arrives here.</div>
     <div className="toolbar"><Seg value={box} onPick={(k) => { setBox(k); setId(''); }} items={[['mine', 'Assigned to me', D.mails.filter((x) => x.to === me).length], ['all', 'All emails', D.mails.length]]} /></div>
     <div className="inbox">
-      <div className="mails">{list.map((x) => <button key={x.id} className={`mail ${x.read ? '' : 'un'} ${x.id === id ? 'on' : ''}`} onClick={() => show(x.id)}><span className="l"><span>{x.from}{byId(D.accounts, x.acc) && ` to ${byId(D.accounts, x.acc)!.c}`}</span><span>{x.when}</span></span><b>{x.sub}</b><div className="sub">{x.to}, {x.rep ? 'replied' : 'needs a reply'}</div></button>)}{!list.length && <Empty>No emails here.</Empty>}</div>
+      <div className="mails">{list.map((x) => <button key={x.id} className={`mail ${x.read ? '' : 'un'} ${x.id === id ? 'on' : ''}`} onClick={() => show(x.id)}><span className="l"><span>{x.from}{byId(D.accounts, x.acc) && ` to ${byId(D.accounts, x.acc)!.c}`}</span><span>{x.when}</span></span><b>{x.sub}</b><div className="sub">{x.to}, {x.rep ? 'replied' : 'needs a reply'}</div></button>)}{!list.length && <Empty>{D.mails.length ? 'No emails here.' : 'Emails will show here once the creator accounts are connected.'}</Empty>}</div>
       <div className="sec read" style={{ paddingBottom: 22 }}>{m ? <>
         <h2>{m.sub}</h2><div style={{ color: 'var(--muted)' }}>{m.from}, {m.email}</div><div className="txt">{m.txt}</div>
         <div className="toolbar" style={{ margin: 0 }}>

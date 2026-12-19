@@ -5,7 +5,7 @@ import { useStore } from '@/lib/store';
 import { CAMP_STAGES, FOUNDERS, PEOPLE, TEAM } from '@/lib/constants';
 import { approvers, counts, creatorName, dueIn, isLate, monthsOf, other, todos, tomorrowKey, tomorrowTasks, totals } from '@/lib/rules';
 import { dayOff, fmt, inr, month, pl, today } from '@/lib/format';
-import { Avatar, Count, css, Empty, Icon, SampleTag, Section } from '../ui';
+import { Avatar, Count, css, Empty, Icon, Section } from '../ui';
 import { Notifications, TodoList, useApprove } from '../Notifications';
 import { TaskForm } from './Tasks';
 import { eodSent, TodayNotes } from './Sales';
@@ -27,7 +27,6 @@ export function Overview() {
       {c.late ? <button key="a" className="bad" onClick={() => router.push('/tasks?filter=late')}>{c.late === 1 ? '1 task is' : `${c.late} tasks are`} late</button> : 'Nothing is late'}{' and '}{tail}
       {n > 0 && !mine && !both && ' '}{n > 0 && !mine && !both && <button key="b" onClick={() => document.getElementById('gate')?.scrollIntoView({ behavior: 'smooth' })}>your approval.</button>}
     </Words></h1>
-    <SampleTag rows={D.tasks} />
     <Glance />
     <section className="gate" id="gate" aria-label="Daily task list approval">
       <div className="clock"><b>9:00</b><span>Tomorrow morning</span></div>

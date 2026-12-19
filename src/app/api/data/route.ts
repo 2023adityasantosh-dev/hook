@@ -9,7 +9,7 @@ const no = (error: string, status: number) => NextResponse.json({ error }, { sta
 
 /** The records this person may see. With ?rev=, answers "same" when nothing changed. */
 export async function GET(req: Request) {
-  if (mode() === 'demo') return no('No database connected', 404);
+  if (mode() === 'setup') return no('No database connected', 404);
   if (!(await trusted())) return no('Not allowed', 403);
   try {
     const D = await load(), s = await getSession(D);
@@ -21,7 +21,7 @@ export async function GET(req: Request) {
 
 /** Saves the records that changed. */
 export async function POST(req: Request) {
-  if (mode() === 'demo') return no('No database connected', 404);
+  if (mode() === 'setup') return no('No database connected', 404);
   if (!(await trusted())) return no('Not allowed', 403);
   const ops = ((await req.json().catch(() => null)) as { ops?: Op[] } | null)?.ops;
   try {

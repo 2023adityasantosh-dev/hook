@@ -8,7 +8,7 @@ import { CreatorPhoto, Count, DrawerHead, Empty, Icon, PageHead, Section, Who } 
 export function Team() {
   const { D } = useStore(), wk = iso(weekStart());
   return <>
-    <PageHead title="Team" text="Who's doing what this week." sample={D.tasks} />
+    <PageHead title="Team" text="Who's doing what this week." />
     <div className="tw"><table><thead><tr><th>Person</th><th>Role</th><th className="num">Open</th><th className="num">Late</th><th className="num">In review</th><th className="num">Approved this week</th></tr></thead><tbody>
       {TEAM.map((n) => { const l = D.tasks.filter((t) => t.who === n), late = l.filter(isLate).length; return <tr key={n}><td><Who name={n} /></td><td>{PEOPLE[n].role}</td><td className="num">{l.filter((t) => t.st !== 'done').length}</td><td className="num" style={late ? { color: 'var(--late)', fontWeight: 600 } : undefined}>{late}</td><td className="num">{l.filter((t) => t.st === 'review').length}</td><td className="num">{l.filter((t) => (t.doneOn || '') >= wk).length}</td></tr>; })}
     </tbody></table></div>
@@ -23,7 +23,7 @@ export function Reports() {
   const write = (text: string) => { if (text !== notes) update((d) => { const r = byId(d.reports, wk); if (r) r.notes = text; else d.reports.push({ id: wk, notes: text }); resetApproval(d, key); }, ok.length ? 'Notes saved. The report needs approving again' : 'Notes saved'); };
   const deals = D.deals.filter((d) => !d.monthOnly && d.date >= wk && d.date <= end), won = deals.reduce((s, d) => s + calc(d).earn, 0);
   return <>
-    <PageHead title="Weekly report" text={`${fmt(a, o)} to ${fmt(b, o)}. ${ok.length ? `Approved by ${ok.join(' and ')}.` : 'Not approved yet.'}`} sample={D.tasks}>
+    <PageHead title="Weekly report" text={`${fmt(a, o)} to ${fmt(b, o)}. ${ok.length ? `Approved by ${ok.join(' and ')}.` : 'Not approved yet.'}`}>
       <button className="btn" onClick={() => print()}><Icon name="down" />Save as PDF</button>{!ok.includes(me) && <button className="btn go" onClick={() => update((d) => approve(d, key, me), 'Report approved')}>Approve report</button>}
     </PageHead>
     <div className="rep">

@@ -49,7 +49,6 @@ main{padding:20px 40px 90px;max-width:1280px}
 .brief button{border:0;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--lime) 70%,transparent) 58% 92%,transparent 92%);padding:0 4px;margin:0 -2px;border-radius:6px;transition:background-size .2s}
 .brief button.bad{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--pink) 55%,transparent) 58% 92%,transparent 92%)}
 .brief button:hover{filter:saturate(1.4) brightness(1.05)}
-.sample{border-radius:99px;margin-top:14px;background:var(--fill)}
 
 /* buttons */
 .btn{border-radius:99px;padding:10px 18px;background:var(--card);border-color:var(--card-line);font-weight:700}

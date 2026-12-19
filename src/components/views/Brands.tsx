@@ -17,7 +17,7 @@ export function Brands() {
 function BrandList({ tabs }: { tabs: React.ReactNode }) {
   const { D, open } = useStore(), hit = useHit(), list = D.brands.filter((b) => hit(b.n, b.cat, b.o, b.next)).sort((a, b) => a.n.localeCompare(b.n));
   return <>
-    <PageHead title="Brands" text="Relationship status and next follow-ups." sample={D.brands}><button className="btn go" onClick={() => open(<BrandForm />)}><Icon name="plus" />Add brand</button></PageHead>
+    <PageHead title="Brands" text="Relationship status and next follow-ups."><button className="btn go" onClick={() => open(<BrandForm />)}><Icon name="plus" />Add brand</button></PageHead>
     <div className="toolbar">{tabs}</div>
     <div className="tw"><table><thead><tr><th>Brand</th><th>Owner</th><th>Status</th><th>Last contact</th><th>Next step</th><th className="num">Deals</th><th className="num">Business</th><th>On website</th><th /></tr></thead><tbody>
       {list.map((b) => { const ds = D.deals.filter((d) => norm(d.brand) === norm(b.n)); return (
@@ -65,7 +65,7 @@ export function BrandForm({ id }: { id?: string }) {
 function ContactList({ tabs }: { tabs: React.ReactNode }) {
   const { D, open } = useStore(), hit = useHit(), list = D.contacts.filter((c) => hit(c.n, c.org, c.email, c.phone, c.notes)).sort((a, b) => a.n.localeCompare(b.n));
   return <>
-    <PageHead title="Contacts" text="Everyone at brands and agencies Hook has worked with." sample={D.contacts}><button className="btn go" onClick={() => open(<ContactForm />)}><Icon name="plus" />Add contact</button></PageHead>
+    <PageHead title="Contacts" text="Everyone at brands and agencies Hook has worked with."><button className="btn go" onClick={() => open(<ContactForm />)}><Icon name="plus" />Add contact</button></PageHead>
     <div className="toolbar">{tabs}</div>
     <div className="tw"><table><thead><tr><th>Name</th><th>Brand or agency</th><th>Email</th><th>Phone</th><th>Worked with</th><th className="num">Deals</th><th /></tr></thead><tbody>
       {list.map((c) => { const ds = D.deals.filter((d) => d.poc === c.id); return (

@@ -21,7 +21,7 @@ export function Tasks() {
   const list = D.tasks.filter((t) => f[2](t, me) && hit(t.t, t.who, t.link)).sort((a, b) => a.d.localeCompare(b.d));
   const pick = (k: string) => router.replace(k === 'all' ? '/tasks' : `/tasks?filter=${k}`, { scroll: false });
   return <>
-    <PageHead title="Tasks" text="Everything the team is working on, grouped by deadline." sample={D.tasks}><button className="btn go" onClick={() => open(<TaskForm />)}><Icon name="plus" />New task</button></PageHead>
+    <PageHead title="Tasks" text="Everything the team is working on, grouped by deadline."><button className="btn go" onClick={() => open(<TaskForm />)}><Icon name="plus" />New task</button></PageHead>
     <div className="toolbar"><Seg value={f[0]} onPick={pick} items={FILTERS.map(([k, l, t]) => [k, l, D.tasks.filter((x) => t(x, me)).length])} /></div>
     <div className="tw"><table><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th></tr></thead><tbody>
       {GROUPS.map(([g, test]) => { const rows = list.filter(test); return rows.length > 0 && <Fragment key={g}>
@@ -29,7 +29,7 @@ export function Tasks() {
         {rows.map((t) => <tr key={t.id} className="click" tabIndex={0} onClick={() => open(<TaskDetail id={t.id} />)} onKeyDown={(e) => e.key === 'Enter' && open(<TaskDetail id={t.id} />)}>
           <td><div className="t">{t.t}</div><div className="sub">{t.link}</div></td><td><Who name={t.who} /></td><td><Due t={t} /></td><td><Priority p={t.pri} /></td><td><StatusPill st={t.st} /></td></tr>)}
       </Fragment>; })}
-      {!list.length && <EmptyRow cols={5}>No tasks here. <button className="link" onClick={() => { setQ(''); pick('all'); }}>Show all tasks</button></EmptyRow>}
+      {!list.length && <EmptyRow cols={5}>{D.tasks.length ? <>No tasks here. <button className="link" onClick={() => { setQ(''); pick('all'); }}>Show all tasks</button></> : <>No tasks yet. <button className="link" onClick={() => open(<TaskForm />)}>Add the first one</button></>}</EmptyRow>}
     </tbody></table></div>
   </>;
 }

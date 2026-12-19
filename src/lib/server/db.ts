@@ -7,7 +7,7 @@ import { emptyData, LISTS, type Data, type List, type Op, type Row } from '../ty
  * Where records are kept:
  *  - Supabase, when SUPABASE_URL and SUPABASE_SECRET_KEY are set (one locked table, see supabase/schema.sql)
  *  - a private file, data/db.json, when running on your own computer (npm run dev)
- *  - nowhere, on a website without the keys: the app then shows sample data only
+ *  - nowhere, on a website without the keys: the app then shows a setup page
  */
 const originOf = (u: string) => { try { return new URL(u.trim()).origin; } catch { return ''; } };
 export const SB_URL = originOf(process.env.SUPABASE_URL || '');

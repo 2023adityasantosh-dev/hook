@@ -20,7 +20,7 @@ export function Expenses() {
   const list = D.expenses.filter((e) => e.date >= a && e.date <= b && hit(e.n, e.cat)).sort((x, y) => y.date.localeCompare(x.date)), sum = (l: typeof list) => l.reduce((s, e) => s + e.amt, 0);
   const cats = ECATS.map((c) => [c, sum(list.filter((e) => e.cat === c))] as const), max = Math.max(1, ...cats.map((c) => c[1]));
   return <>
-    <PageHead title="Expenses" text="Everything Hook spends, for Prajkta and Keshav." sample={D.expenses}><button className="btn go" onClick={() => open(<ExpenseForm />)}><Icon name="plus" />Add expense</button></PageHead>
+    <PageHead title="Expenses" text="Everything Hook spends, for Prajkta and Keshav."><button className="btn go" onClick={() => open(<ExpenseForm />)}><Icon name="plus" />Add expense</button></PageHead>
     <div className="toolbar"><Seg value={p} onPick={setP} items={PERIODS} />{p === 'custom' && <><input className="inp s" type="date" aria-label="From" value={from} onChange={(e) => setFrom(e.target.value)} /><span>to</span><input className="inp s" type="date" aria-label="To" value={to} onChange={(e) => setTo(e.target.value)} /></>}</div>
     <Section title={`${inr(sum(list))} spent`} side={pl(list.length, 'expense')}><div className="cats2">{cats.map(([c, n]) => <div className="cbar" key={c}><span>{c}</span><div>{n > 0 && <i style={css({ '--w': `${(n / max) * 100}%` })} />}</div><b>{inr(n)}</b></div>)}</div></Section>
     <div className="tw"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th className="num">Amount</th><th /></tr></thead><tbody>

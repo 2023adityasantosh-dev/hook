@@ -1,15 +1,22 @@
 import 'server-only';
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 import { cookies, headers } from 'next/headers';
-import { dbKind, load, SB_KEY } from './db';
+import { dbKind, load, SB_KEY, SB_URL } from './db';
 import { FOUNDERS } from '../constants';
 import type { Data, Rep, Session } from '../types';
 
 /** Grew out of the creator dashboard's password login: same idea, with one password per person. */
 const COOKIE = 'hook_os', DAYS = 30;
 const founderPassword = (n: string) => (n === 'Prajkta' ? process.env.PRAJKTA_PASSWORD : n === 'Keshav' ? process.env.KESHAV_PASSWORD : '') || '';
-export const loginsReady = () => Boolean(founderPassword('Prajkta') || founderPassword('Keshav'));
-export const mode = (): Session['mode'] => (dbKind() === 'none' ? 'demo' : dbKind() === 'file' && !loginsReady() ? 'local' : 'live');
+/** Short passwords count as missing: this page is open to the whole internet. */
+const MIN = 10;
+export const loginsReady = () => founderPassword('Prajkta').length >= MIN && founderPassword('Keshav').length >= MIN;
+/** What still has to be added in Vercel. Says only whether each value is there, never what it is. */
+export const setupSteps = (): [string, boolean, string][] => [
+  ['SUPABASE_URL', !!SB_URL, 'The address of the Supabase project behind the Hook website'], ['SUPABASE_SECRET_KEY', !!SB_KEY, 'Its secret key'],
+  ['PRAJKTA_PASSWORD', founderPassword('Prajkta').length >= MIN, `At least ${MIN} characters`], ['KESHAV_PASSWORD', founderPassword('Keshav').length >= MIN, `At least ${MIN} characters`],
+];
+export const mode = (): Session['mode'] => (dbKind() === 'none' || (dbKind() === 'supabase' && !loginsReady()) ? 'setup' : dbKind() === 'file' && !loginsReady() ? 'local' : 'live');
 
 const secret = () => `hook-os:${SB_KEY}:${process.env.PRAJKTA_PASSWORD || ''}:${process.env.KESHAV_PASSWORD || ''}`;
 const hmac = (s: string) => createHmac('sha256', secret()).update(s).digest('base64url');

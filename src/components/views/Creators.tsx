@@ -20,7 +20,7 @@ export function Creators() {
     toast(`Exported ${pl(sel.size, 'creator')}`);
   };
   return <>
-    <PageHead title="Creators" text={`${pl(D.creators.length, 'creator')} on the roster.`} sample={D.creators}><button className="btn go" onClick={() => open(<CreatorForm />)}><Icon name="plus" />Add creator</button></PageHead>
+    <PageHead title="Creators" text={`${pl(D.creators.length, 'creator')} on the roster.`}><button className="btn go" onClick={() => open(<CreatorForm />)}><Icon name="plus" />Add creator</button></PageHead>
     <Website />
     <div className="toolbar"><Seg value={tab} onPick={setTab} items={([['All', 'All'], ...CREATOR_TYPES.map((t) => [t, t]), ['Website', 'On website'], ['Off', 'Not on website']] as [string, string][]).map(([k, l]) => [k, l, D.creators.filter((c) => test(c, k)).length])} /></div>
     <div className="tw"><table><thead><tr><th style={{ width: 36 }}><input type="checkbox" aria-label="Select all" checked={list.length > 0 && list.every((c) => sel.has(c.id))} onChange={(e) => pick(list.map((c) => c.id), e.target.checked)} /></th><th>Creator</th><th>Type</th><th>Main niche</th><th className="num">Followers</th><th className="num">Package rate</th><th>Status</th><th>On website</th><th /></tr></thead><tbody>
@@ -38,7 +38,7 @@ export function Creators() {
 interface SiteInfo { url: string; creators: number; brands: number; canPublish: boolean; copied: boolean; stale: boolean; changes: string[] }
 /** What's live on the Hook website, and a button to publish what changed. */
 function Website() {
-  const { D, session, toast, reload } = useStore(), [info, setInfo] = useState<SiteInfo | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState('');
+  const { D, toast, reload } = useStore(), [info, setInfo] = useState<SiteInfo | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState('');
   const look = useCallback(async () => {
     const r = await fetch('/api/website', { cache: 'no-store' }).catch(() => null), j = await r?.json().catch(() => null);
     if (r?.ok) { setInfo(j); setError(''); } else setError(j?.error || "The website's list couldn't be reached");
@@ -59,10 +59,10 @@ function Website() {
       <span className="ic"><Icon name="eye" /></span>
       <div className="body">
         <b>{error ? 'Hook website' : info ? <>Live on <a className="link" href={info.url} target="_blank" rel="noreferrer">{site}</a>: {info.creators} creators, {info.brands} brands</> : 'Checking the Hook website'}</b>
-        <p>{error || !info ? error : session.mode === 'demo' ? 'Connect the database to manage the website from here.' : !info.copied ? 'Copy the live list here to start managing it.' : info.stale ? 'Someone changed the website outside Hook OS. Get the latest list before publishing.'
+        <p>{error || !info ? error : !info.copied ? 'Copy the live list here to start managing it.' : info.stale ? 'Someone changed the website outside Hook OS. Get the latest list before publishing.'
           : info.changes.length ? `${pl(info.changes.length, 'change')} not published: ${info.changes.slice(0, 3).join(', ')}${info.changes.length > 3 ? ' and more' : ''}.${info.canPublish ? '' : ' Publishing needs the Supabase secret key.'}` : 'Hook OS matches the website.'}</p>
       </div>
-      {session.mode !== 'demo' && info && <div className="ph-acts">
+      {info && <div className="ph-acts">
         <button className={`btn sm ${info.copied && !info.stale ? '' : 'go'}`} disabled={!!busy} onClick={() => run('pull')}>{busy === 'pull' ? 'Copying' : info.copied ? 'Get latest from website' : 'Copy from website'}</button>
         {info.copied && info.canPublish && !info.stale && info.changes.length > 0 && <button className="btn sm go" disabled={!!busy} onClick={() => run('publish')}>{busy === 'publish' ? 'Publishing' : 'Publish'}</button>}
       </div>}

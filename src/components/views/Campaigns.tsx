@@ -9,7 +9,7 @@ import { useCreatorOptions } from './Deals';
 export function Campaigns() {
   const { D, open } = useStore(), hit = useHit();
   return <>
-    <PageHead title="Campaigns" text="From first enquiry to payment." sample={D.camps}><button className="btn go" onClick={() => open(<CampaignForm />)}><Icon name="plus" />New campaign</button></PageHead>
+    <PageHead title="Campaigns" text="From first enquiry to payment."><button className="btn go" onClick={() => open(<CampaignForm />)}><Icon name="plus" />New campaign</button></PageHead>
     <div className="board">{CAMP_STAGES.map((s) => { const l = D.camps.filter((c) => c.stage === s && hit(c.n, c.brand, ...c.cr.map((x) => creatorName(D, x)))); return (
       <div className="lane" key={s}><h4>{s}<span>{l.length}</span></h4>{l.map((c) => (
         <button className="camp" key={c.id} onClick={() => open(<CampaignForm id={c.id} />)}><b>{c.n}</b><small>{c.brand}{!!c.val && `, ${inr(c.val)} quoted`}</small>{c.cr.length > 0 && <span className="chips">{c.cr.map((x) => <span className="chip" key={x}>{creatorName(D, x)}</span>)}</span>}</button>))}

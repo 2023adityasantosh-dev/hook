@@ -14,7 +14,7 @@ export function MyDay() {
   const tick = (id: string) => update((d) => { const t = byId(d.rtasks, id)!; t.done = t.done ? '' : today(); const e = eodOf(d, me, today()); if (e) e.done = doneToday(d, me); });
   const lead = (id: string, v: { stage?: string; next?: string }) => update((d) => edit(byId(d.leads, id), v), 'Lead updated');
   return <>
-    <PageHead title={`Hi ${me}`} text={`Open tasks: ${tasks.filter((x) => !x.done).length}. Open leads: ${leads.filter(isOpenLead).length}.`} sample={[...tasks, ...leads]}><button className="btn go" onClick={() => open(<LeadForm />)}><Icon name="plus" />Add lead</button></PageHead>
+    <PageHead title={`Hi ${me}`} text={`Open tasks: ${tasks.filter((x) => !x.done).length}. Open leads: ${leads.filter(isOpenLead).length}.`}><button className="btn go" onClick={() => open(<LeadForm />)}><Icon name="plus" />Add lead</button></PageHead>
     <div className="cols"><div>
       <Section title="Your tasks" side={`${tasks.filter((x) => x.done).length} of ${tasks.length} done`}>
         {tasks.map((x) => <div className="item" style={{ alignItems: 'center' }} key={x.id}><Tick on={!!x.done} label={x.t} onClick={() => tick(x.id)} /><div className="body"><b>{x.t}</b></div></div>)}{!tasks.length && <Empty>No tasks right now.</Empty>}

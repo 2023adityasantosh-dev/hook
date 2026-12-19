@@ -73,8 +73,8 @@ const missing = (c: Creator) => !c.handle ? 'an Instagram handle' : !c.photo ? '
 
 /** Compares by meaning, so a missing field and an empty one don't count as a change. */
 const view = (s: SiteCreator) => JSON.stringify([s.name, s.handle, s.image, s.followers || '—', s.avgViews || '', s.engagement || '', s.niches, s.primaryNiche, s.country, s.type, s.tagline, s.bio, s.specialties, s.socials.map((x) => [x.platform, x.url])]);
-export const siteCreators = (D: Data) => D.creators.filter((c) => c.onSite && !c.demo).sort((a, b) => a.ord - b.ord);
-export const siteBrands = (D: Data) => D.brands.filter((b) => b.site && !b.demo).sort((a, b) => (a.ord || 0) - (b.ord || 0)).map((b) => b.n);
+export const siteCreators = (D: Data) => D.creators.filter((c) => c.onSite).sort((a, b) => a.ord - b.ord);
+export const siteBrands = (D: Data) => D.brands.filter((b) => b.site).sort((a, b) => (a.ord || 0) - (b.ord || 0)).map((b) => b.n);
 
 export function changes(D: Data, site: { roster: SiteCreator[]; brands: string[] }) {
   const mine = siteCreators(D).map(toSite), out: string[] = [];

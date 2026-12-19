@@ -11,11 +11,13 @@ npm run dev
 
 Open http://localhost:3000. Records are saved in `data/db.json` on that computer and never go to GitHub.
 
+There is no sample data: every record is one your team added or imported.
+
 ## Three ways it runs
 
 | | When | Records | Login |
 |---|---|---|---|
-| Sample | Online, no keys set | Made-up data in each visitor's browser | No |
+| Setup | Online, keys or passwords missing | None: it lists what to add | No |
 | This computer | `npm run dev` | `data/db.json` | No |
 | Live | Supabase keys and founder passwords set | Shared database | One per person |
 
@@ -25,7 +27,7 @@ Open http://localhost:3000. Records are saved in `data/db.json` on that computer
 2. In Vercel, open Settings, then Environment Variables, and add the values listed in `.env.example`.
 3. Redeploy, and sign in as Prajkta or Keshav.
 4. On Creators, choose **Copy from website**.
-5. On Settings, import the Brand Contacts and Brand Collabs Excel files.
+5. On Settings, choose **Load backup** to bring over a file downloaded from the computer version, or import the Brand Contacts and Brand Collabs Excel files.
 6. On Sales, open **Salespeople** and give each one a password.
 
 ## Where things are

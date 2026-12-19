@@ -13,7 +13,7 @@ import { Search } from './Search';
 import { MyDay } from './views/MyDay';
 
 /** The frame around every page. It loads in the browser, because "today" depends on the viewer's clock. */
-export function App(p: { session: Session; initial: { data: Data; rev: string } | null; children: ReactNode }) {
+export function App(p: { session: Session; initial: { data: Data; rev: string }; children: ReactNode }) {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   if (!ready) return <div className="app" aria-busy="true"><aside className="side"><div className="logo"><b><Icon name="hook" /></b>Hook OS</div></aside><div><header className="top" /><main id="main"><div className="skel" /><div className="skel" /></main></div></div>;
@@ -21,7 +21,7 @@ export function App(p: { session: Session; initial: { data: Data; rev: string } 
 }
 
 function Frame({ children }: { children: ReactNode }) {
-  const { sales, session, me } = useStore(), path = usePathname(), main = useRef<HTMLElement>(null);
+  const { sales, me } = useStore(), path = usePathname(), main = useRef<HTMLElement>(null);
   useEffect(() => { if (main.current) enter(main.current); scrollTo(0, 0); }, [path, me]);
   useEffect(() => {
     // The soft light that follows the pointer across cards.
@@ -35,7 +35,6 @@ function Frame({ children }: { children: ReactNode }) {
         <Sidebar />
         <div><TopBar />
           <main id="main" ref={main}>
-            {session.mode === 'demo' && <div className="note">This site isn&apos;t connected to a database yet, so everything here is sample data, saved in this browser only.</div>}
             {sales ? <MyDay /> : children}
           </main>
         </div>

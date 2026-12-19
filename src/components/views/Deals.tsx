@@ -26,7 +26,7 @@ export function Deals() {
   };
 
   return <>
-    <PageHead title="Brand deals" text="Commission and markup on every deal, for Prajkta and Keshav." sample={[...D.deals, ...D.payments]}>
+    <PageHead title="Brand deals" text="Commission and markup on every deal, for Prajkta and Keshav.">
       <button className="btn" onClick={() => open(<PaymentForm />)}><Icon name="plus" />Record payment</button><button className="btn go" onClick={() => open(<DealForm />)}><Icon name="plus" />Add deal</button>
     </PageHead>
     <div className="toolbar"><Seg value={m} onPick={setM} items={[['all', 'All months', D.deals.length], ...months.map((x) => [x, month(x), D.deals.filter((d) => d.date.startsWith(x)).length] as [string, string, number])]} /></div>

@@ -1,5 +1,5 @@
-/** Every record has an id. `demo` marks invented sample rows, so they can be labelled and cleared. */
-export interface Row { id: string; demo?: boolean }
+/** Every record has an id. */
+export interface Row { id: string }
 export type Unit = '%' | '₹';
 export interface Hist { x: string; at: number }
 export interface Social { platform: 'instagram' | 'linkedin' | 'youtube' | 'twitter' | 'github'; url: string; handle: string; followers?: string }
@@ -51,6 +51,6 @@ export const emptyData = () => Object.fromEntries(LISTS.map((l) => [l, []])) as 
 /** One change to one record. A null row deletes it. */
 export interface Op { list: List; id: string; row: Row | null }
 
-/** demo: no database, sample data in this browser. local: a file on this computer. live: the shared database, with logins. */
-export type Mode = 'demo' | 'local' | 'live';
+/** setup: no database or passwords yet. local: a file on this computer. live: the shared database, with logins. */
+export type Mode = 'setup' | 'local' | 'live';
 export interface Session { mode: Mode; me: string; role: 'founder' | 'sales' }

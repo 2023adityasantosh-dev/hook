@@ -23,7 +23,7 @@ export function Sales() {
   const { D, open } = useStore(), hit = useHit(), [older, setOlder] = useState(false);
   const past = D.eod.filter((e) => e.date !== today()).sort((a, b) => b.date.localeCompare(a.date)), pending = D.rtasks.filter((x) => !x.done), leads = D.leads.filter((l) => hit(l.brand, l.rep, l.next));
   return <>
-    <PageHead title="Sales team" text="End-of-day notes appear here as soon as they're sent." sample={[...D.reps, ...D.leads, ...D.rtasks, ...D.eod]}>
+    <PageHead title="Sales team" text="End-of-day notes appear here as soon as they're sent.">
       <button className="btn" onClick={() => open(<Reps />)}>Salespeople</button><button className="btn" onClick={() => open(<RepTaskForm />)}><Icon name="plus" />Assign task</button><button className="btn go" onClick={() => open(<LeadForm />)}><Icon name="plus" />Assign lead</button>
     </PageHead>
     <div className="cols">
