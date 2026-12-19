@@ -14,7 +14,7 @@ export const Icon = ({ name, className = '' }: { name: string; className?: strin
 );
 
 export const Avatar = ({ name }: { name: string }) => <span className="av" title={name} style={css({ '--hue': hue(name) })}>{initials(name)}</span>;
-/** Older creator photos live on the Hook website itself, so their address starts with a slash. */
+/** Some creator photos live on hookmgmt.in, so their address starts with a slash. */
 export const photoUrl = (p: string) => (p.startsWith('/') ? SITE + p : p);
 export function CreatorPhoto({ c, size }: { c: Creator; size?: 'l' }) {
   const [bad, setBad] = useState('');

@@ -1,28 +1,37 @@
 import 'server-only';
 import { promises as fs } from 'fs';
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 import path from 'path';
 import { emptyData, LISTS, type Data, type List, type Op, type Row } from '../types';
 
 /**
  * Where records are kept:
- *  - Supabase, when SUPABASE_URL and SUPABASE_SECRET_KEY are set (one locked table, see supabase/schema.sql)
+ *  - a Postgres database, when DATABASE_URL is set. Vercel adds it when you create the database there
  *  - a private file, data/db.json, when running on your own computer (npm run dev)
- *  - nowhere, on a website without the keys: the app then shows a setup page
+ *  - nowhere, on a website without a database: the app then shows a setup page
  */
-const originOf = (u: string) => { try { return new URL(u.trim()).origin; } catch { return ''; } };
-export const SB_URL = originOf(process.env.SUPABASE_URL || '');
-export const SB_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-export const sbHeaders = (extra: Record<string, string> = {}) => ({ apikey: SB_KEY, ...(SB_KEY.startsWith('eyJ') && { Authorization: `Bearer ${SB_KEY}` }), ...extra });
+const url = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').trim();
+export const DB_URL = /^postgres(ql)?:\/\//.test(url) ? url : '';
 
 const FILE = path.join(process.cwd(), 'data', 'db.json');
-export const dbKind = (): 'supabase' | 'file' | 'none' =>
-  SB_URL && SB_KEY ? 'supabase' : process.env.NODE_ENV !== 'production' || process.env.HOOK_LOCAL === '1' ? 'file' : 'none';
+export const dbKind = (): 'postgres' | 'file' | 'none' => (DB_URL ? 'postgres' : process.env.NODE_ENV !== 'production' || process.env.HOOK_LOCAL === '1' ? 'file' : 'none');
 
-async function ok(res: Response, what: string) {
-  if (res.ok) return res;
-  const text = (await res.text()).slice(0, 200);
-  throw new Error(res.status === 404 || /hook_rows/.test(text) ? 'The database table is missing. Run supabase/schema.sql in Supabase once.' : `${what} failed (${res.status})`);
+let client: NeonQueryFunction<false, false> | undefined;
+/** Runs the queries together: either all of them are saved, or none. The first one ever also makes the table. */
+async function sql<T>(...q: [string, unknown[]][]): Promise<T[]> {
+  const db = (client ||= neon(DB_URL, { fetchOptions: { cache: 'no-store' } }));
+  const run = async () => (await db.transaction(q.map(([text, values]) => db.query(text, values)))).at(-1) as T[];
+  try { return await run(); } catch (e) {
+    if ((e as { code?: string }).code === '42P01') {
+      await db.query('create table if not exists hook_rows (list text not null, id text not null, data jsonb not null, updated_at timestamptz not null default now(), primary key (list, id))').catch(() => {}); // someone else may have just made it
+      return run();
+    }
+    console.error(e);
+    throw new Error("The database didn't answer. Try again in a moment");
+  }
 }
+const SAVE = 'insert into hook_rows (list, id, data) select list, id, data from jsonb_to_recordset($1::jsonb) as x(list text, id text, data jsonb) on conflict (list, id) do update set data = excluded.data, updated_at = now()';
+const DROP = 'delete from hook_rows h using jsonb_to_recordset($1::jsonb) as x(list text, id text) where h.list = x.list and h.id = x.id';
 
 async function readFile(): Promise<Data | null> {
   try { return { ...emptyData(), ...JSON.parse(await fs.readFile(FILE, 'utf8')) }; } catch (e) {
@@ -38,13 +47,9 @@ async function writeFile(d: Data) {
 
 export async function load(): Promise<Data> {
   if (dbKind() === 'file') return (await readFile()) || emptyData();
-  const d = emptyData(), page = 1000;
-  for (let from = 0; ; from += page) {
-    const res = await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?select=list,id,data&list=neq.google&order=list,id&limit=${page}&offset=${from}`, { headers: sbHeaders(), cache: 'no-store' }), 'Reading the database');
-    const rows = (await res.json()) as { list: List; id: string; data: Row }[];
-    for (const r of rows) if (LISTS.includes(r.list)) (d[r.list] as Row[]).push({ ...r.data, id: r.id });
-    if (rows.length < page) return d;
-  }
+  const d = emptyData();
+  for (const r of await sql<{ list: List; id: string; data: Row }>(["select list, id, data from hook_rows where list <> 'google' order by list, id", []])) if (LISTS.includes(r.list)) (d[r.list] as Row[]).push({ ...r.data, id: r.id });
+  return d;
 }
 
 let queue: Promise<unknown> = Promise.resolve();
@@ -63,12 +68,9 @@ export async function write(ops: Op[]): Promise<void> {
     queue = job.catch(() => {});
     return job;
   }
-  const last = new Map(ops.map((o) => [`${o.list}/${o.id}`, o]));
-  const up = [...last.values()].filter((o) => o.row).map((o) => ({ list: o.list, id: o.id, data: o.row, updated_at: new Date().toISOString() }));
-  if (up.length) await ok(await fetch(`${SB_URL}/rest/v1/hook_rows`, { method: 'POST', headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify(up), cache: 'no-store' }), 'Saving');
-  for (const o of [...last.values()].filter((x) => !x.row)) {
-    await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?list=eq.${o.list}&id=eq.${encodeURIComponent(o.id)}`, { method: 'DELETE', headers: sbHeaders({ Prefer: 'return=minimal' }), cache: 'no-store' }), 'Deleting');
-  }
+  const last = [...new Map(ops.map((o) => [`${o.list}/${o.id}`, o])).values()];
+  const up = last.filter((o) => o.row).map((o) => ({ list: o.list, id: o.id, data: o.row })), gone = last.filter((o) => !o.row).map((o) => ({ list: o.list, id: o.id }));
+  await sql([SAVE, [JSON.stringify(up)]], [DROP, [JSON.stringify(gone)]]);
 }
 
 /* Google sign-ins live apart from the records, so they can never be sent to a browser or end up in a backup. */
@@ -82,8 +84,7 @@ const readPrivate = async (): Promise<Row[]> => {
 };
 export async function privateRows<T extends Row>(): Promise<T[]> {
   if (dbKind() === 'file') return (await readPrivate()) as T[];
-  const res = await ok(await fetch(`${SB_URL}/rest/v1/hook_rows?select=id,data&list=eq.google&order=id`, { headers: sbHeaders(), cache: 'no-store' }), 'Reading the database');
-  return ((await res.json()) as { id: string; data: T }[]).map((r) => ({ ...r.data, id: r.id }));
+  return (await sql<{ id: string; data: T }>(["select id, data from hook_rows where list = 'google' order by id", []])).map((r) => ({ ...r.data, id: r.id }));
 }
 /** A null row deletes. With `only`, saves only if the row is still there, so a sync can't bring back a connection someone just removed. */
 export async function savePrivate(id: string, row: Row | null, only = false): Promise<void> {
@@ -98,8 +99,7 @@ export async function savePrivate(id: string, row: Row | null, only = false): Pr
     privateQueue = job.catch(() => {});
     return job;
   }
-  const all = `${SB_URL}/rest/v1/hook_rows`, one = `${all}?list=eq.google&id=eq.${encodeURIComponent(id)}`, updated_at = new Date().toISOString(), json = { 'Content-Type': 'application/json' };
-  if (!row) await ok(await fetch(one, { method: 'DELETE', headers: sbHeaders({ Prefer: 'return=minimal' }), cache: 'no-store' }), 'Deleting');
-  else if (only) await ok(await fetch(one, { method: 'PATCH', headers: sbHeaders({ ...json, Prefer: 'return=minimal' }), body: JSON.stringify({ data: row, updated_at }), cache: 'no-store' }), 'Saving');
-  else await ok(await fetch(all, { method: 'POST', headers: sbHeaders({ ...json, Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify([{ list: 'google', id, data: row, updated_at }]), cache: 'no-store' }), 'Saving');
+  if (!row) await sql(["delete from hook_rows where list = 'google' and id = $1", [id]]);
+  else if (only) await sql(["update hook_rows set data = $2::jsonb, updated_at = now() where list = 'google' and id = $1", [id, JSON.stringify(row)]]);
+  else await sql([SAVE, [JSON.stringify([{ list: 'google', id, data: row }])]]);
 }

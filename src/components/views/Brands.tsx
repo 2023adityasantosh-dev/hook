@@ -19,11 +19,11 @@ function BrandList({ tabs }: { tabs: React.ReactNode }) {
   return <>
     <PageHead title="Brands" text="Relationship status and next follow-ups."><button className="btn go" onClick={() => open(<BrandForm />)}><Icon name="plus" />Add brand</button></PageHead>
     <div className="toolbar">{tabs}</div>
-    <div className="tw"><table><thead><tr><th>Brand</th><th>Owner</th><th>Status</th><th>Last contact</th><th>Next step</th><th className="num">Deals</th><th className="num">Business</th><th>On website</th><th /></tr></thead><tbody>
+    <div className="tw"><table><thead><tr><th>Brand</th><th>Owner</th><th>Status</th><th>Last contact</th><th>Next step</th><th className="num">Deals</th><th className="num">Business</th><th /></tr></thead><tbody>
       {list.map((b) => { const ds = D.deals.filter((d) => norm(d.brand) === norm(b.n)); return (
         <tr key={b.id}><td><div className="t">{b.n}</div><div className="sub">{b.cat}</div></td><td><Who name={b.o} /></td><td><span className={`st ${b.st === 'Confirmed' ? 'done' : b.st === 'Negotiation' ? 'review' : 'progress'}`}>{b.st}</span></td>
-          <td>{nice(b.last) || '—'}</td><td>{b.next || '—'}</td><td className="num">{ds.length}</td><td className="num">{ds.length ? inr(ds.reduce((s, d) => s + d.value, 0)) : '—'}</td><td>{b.site ? 'Yes' : 'No'}</td><td><button className="btn sm" onClick={() => open(<BrandForm id={b.id} />)}>Edit</button></td></tr>); })}
-      {!list.length && <EmptyRow cols={9}>{D.brands.length ? 'No brands match your search.' : 'No brands yet.'}</EmptyRow>}
+          <td>{nice(b.last) || '—'}</td><td>{b.next || '—'}</td><td className="num">{ds.length}</td><td className="num">{ds.length ? inr(ds.reduce((s, d) => s + d.value, 0)) : '—'}</td><td><button className="btn sm" onClick={() => open(<BrandForm id={b.id} />)}>Edit</button></td></tr>); })}
+      {!list.length && <EmptyRow cols={8}>{D.brands.length ? 'No brands match your search.' : 'No brands yet.'}</EmptyRow>}
     </tbody></table></div>
     <p className="foot">Brands are added here automatically when you log a deal or campaign.</p>
   </>;
@@ -32,7 +32,7 @@ function BrandList({ tabs }: { tabs: React.ReactNode }) {
 export function BrandForm({ id }: { id?: string }) {
   const { D, me, update, toast } = useStore(), del = useDelete(), old = id ? byId(D.brands, id) : undefined;
   if (id && !old) return null;
-  const b = old || { n: '', cat: '', o: me, st: 'Prospect', last: today(), next: '', site: false };
+  const b = old || { n: '', cat: '', o: me, st: 'Prospect', last: today(), next: '' };
   const remove = () => {
     if ([...D.deals, ...D.camps].some((d) => norm(d.brand) === norm(b.n))) { toast('This brand has deals or campaigns. Remove those first'); return; }
     del('this brand', (d) => { d.brands = d.brands.filter((x) => x.id !== id); });
@@ -44,7 +44,7 @@ export function BrandForm({ id }: { id?: string }) {
       if (D.brands.some((x) => x.id !== id && norm(x.n) === norm(n))) return `${n} is already listed`;
       const near = !old && findBrand(D.brands, n);
       if (near && !confirm(`${near.n} is already listed. Add ${n} as a separate brand?`)) return `Nothing added. Look for ${near.n}`;
-      const row = { ...f, n, site: !!site, ord: site ? old?.ord ?? D.brands.length : undefined };
+      const row = { ...v, n };
       update((d) => {
         if (!old) { d.brands.push({ id: newId(), ...row } as never); return; }
         const was = norm(old.n);
@@ -56,8 +56,6 @@ export function BrandForm({ id }: { id?: string }) {
       <Field label="Brand" name="n" defaultValue={b.n} required /><Field label="Category" name="cat" defaultValue={b.cat} />
       <Select label="Owner" name="o" items={TEAM} defaultValue={b.o} /><Select label="Status" name="st" items={BRAND_STATUS} defaultValue={b.st} />
       <Field label="Last contact" name="last" type="date" defaultValue={b.last} /><Field label="Next step" name="next" defaultValue={b.next} />
-      <label className="ck"><input type="checkbox" name="site" defaultChecked={b.site} />Show in &ldquo;Brands we&apos;ve worked with&rdquo; on the Hook website</label>
-      <p className="f w hint">Website changes go live when you publish them from the Creators page.</p>
     </FormDrawer>
   );
 }

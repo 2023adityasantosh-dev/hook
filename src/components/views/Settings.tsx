@@ -11,11 +11,10 @@ const NAMES: [List, string][] = [['creators', 'Creators'], ['brands', 'Brands'],
 const PART = 'Started', YES = 'Connected', NO = 'Not set up';
 
 export function Settings() {
-  const { D, session, google } = useStore(), boxes = google?.links.filter((l) => l.key.startsWith('mail:')).length || 0, cals = FOUNDERS.filter((f) => google?.links.some((l) => l.key === `cal:${f}`)), shared = session.mode === 'live', site = D.meta.some((m) => m.id === 'site');
+  const { D, session, google } = useStore(), boxes = google?.links.filter((l) => l.key.startsWith('mail:')).length || 0, cals = FOUNDERS.filter((f) => google?.links.some((l) => l.key === `cal:${f}`)), shared = session.mode === 'live';
   const links: [string, string, string][] = [
     ['Shared database', shared ? 'Everyone signed in sees the same records' : "Records are kept in a private file on this computer, so other devices can't see them", shared ? YES : 'This computer'],
     ['Separate logins', shared ? 'Founders use Google or a password, and each salesperson has a password' : 'They switch on with the shared database', shared ? YES : NO],
-    ['Hook website', site ? 'The live creator and brand lists are copied here' : 'Copy the live list from the Creators page', site ? YES : NO],
     ['Google Calendar', cals.length === 2 ? 'Both founders' : cals.length ? `${cals[0]} only. The other founder connects from their own Calendar page` : 'Each founder connects theirs on the Calendar page', cals.length === 2 ? YES : cals.length ? PART : NO],
     ['Creator inboxes', `${boxes} of ${pl(D.accounts.length, 'inbox').replace('inboxs', 'inboxes')} connected. Add and connect them on the Inbox page`, !boxes ? NO : boxes < D.accounts.length ? PART : YES],
   ];
@@ -37,7 +36,7 @@ export function Settings() {
 /** Reads the spreadsheets in the browser, shows what would change, and waits for a yes. */
 function Import() {
   const { D, update, toast } = useStore(), [r, setR] = useState<Result | null>(null), [busy, setBusy] = useState(false);
-  const site = D.creators.some((c) => c.onSite);
+  const ready = D.creators.length > 0;
   const pick = async (files: File[]) => {
     if (!files.length) return;
     setBusy(true); setR(null);
@@ -55,7 +54,7 @@ function Import() {
   return (
     <Section title="Bring in spreadsheets">
       <p style={{ margin: '10px 0' }}>Choose the Brand Contacts file, or the Brand Collabs sheet (in Google Sheets: File, Download, Microsoft Excel). You can do this every month: anything already here is skipped.</p>
-      {!site ? <div className="note">Copy the creators from the website first, on the Creators page, so deals link to the right people.</div> : (
+      {!ready ? <div className="note">Load your backup or add your creators first, so deals link to the right people.</div> : (
         <label className="btn filebtn">{busy ? 'Reading' : 'Choose files'}<input type="file" accept=".xlsx" multiple onChange={(e) => { pick([...(e.target.files || [])]); e.target.value = ''; }} /></label>)}
       {r && <div className="found-in">
         <ul>{r.lines.map((x) => <li key={x}>{x}</li>)}</ul>

@@ -106,9 +106,9 @@ export function readCollabs(D: Data, tabs: SheetData[]): Result {
       if (name) {
         const ig = r[1]?.link?.match(/instagram\.com\/([^/?#]+)/i)?.[1], handle = ig ? `@${ig}` : '', k = num(r[2]?.v), p = pri > 0 ? text(r[pri]) : '';
         const old = matchCreator(creators, name, handle);
-        if (old?.handle && handle && old.handle.toLowerCase() !== handle.toLowerCase()) warnings.add(`${old.n}: the sheet links to ${handle}, but the website has ${old.handle}. The website's was kept`);
+        if (old?.handle && handle && old.handle.toLowerCase() !== handle.toLowerCase()) warnings.add(`${old.n}: the sheet links to ${handle}, but Hook OS has ${old.handle}. That one was kept`);
         const ai = /\(AI\)/i.test(name) ? 'AI' : '';
-        const base: Creator = old || { id: slug(name), n: name.replace(/\s*\(.*\)/, ''), type: 'Exclusive', st: 'Active', onSite: false, ord: order++, handle, photo: '', niche: ai, niches: ai ? [ai] : [], f: '', country: 'India', rate: 0, loc: '', aud: '', note: '' };
+        const base: Creator = old || { id: slug(name), n: name.replace(/\s*\(.*\)/, ''), type: 'Exclusive', st: 'Active', ord: order++, handle, photo: '', niche: ai, niches: ai ? [ai] : [], f: '', country: 'India', rate: 0, loc: '', aud: '', note: '' };
         cur = { ...base, ...(k && { fk: `${k}K` }), ...(p && !base.note.includes(p) && { note: [base.note, p].filter(Boolean).join('. ') }) };
         if (!old || JSON.stringify(old) !== JSON.stringify(cur)) ops.set(`creators/${cur.id}`, { list: 'creators', id: cur.id, row: cur });
         if (old) creators[creators.indexOf(old)] = cur; else creators.push(cur);
@@ -151,7 +151,7 @@ export function readCollabs(D: Data, tabs: SheetData[]): Result {
   const all = [...ops.values()], won = new Set(all.filter((o) => o.list === 'deals').map((o) => (o.row as Deal).brand));
   for (const o of all) if (o.list === 'brands' && won.has((o.row as Brand).n)) (o.row as Brand).st = 'Confirmed';
   const fresh = all.filter((o) => o.list === 'creators' && !byId(D.creators, o.id)).map((o) => (o.row as Creator).n);
-  if (fresh.length) lines.push(`${fresh.length} creators who aren't on the website: ${fresh.join(', ')}`);
+  if (fresh.length) lines.push(`${fresh.length} creators who weren't in Hook OS yet: ${fresh.join(', ')}`);
   if (skipped) lines.push(`${skipped} deals were already in Hook OS`);
   return { ops: all, lines, warnings: [...warnings] };
 }

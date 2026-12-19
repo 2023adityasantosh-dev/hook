@@ -6,10 +6,8 @@ export interface Social { platform: 'instagram' | 'linkedin' | 'youtube' | 'twit
 
 export interface Creator extends Row {
   n: string; type: 'Exclusive' | 'Network' | 'UGC'; st: 'Prospect' | 'Onboarding' | 'Active' | 'Left';
-  /* shown on the Hook website when onSite is true */
-  onSite: boolean; ord: number; handle: string; photo: string; niche: string; niches: string[]; f: string;
+  ord: number; handle: string; photo: string; niche: string; niches: string[]; f: string;
   avgViews?: string; engagement?: string; country: string; tagline?: string; bio?: string; specialties?: string[]; socials?: Social[];
-  /* internal only, never published */
   rate: number; loc: string; aud: string; note: string; fk?: string;
 }
 export interface Contact extends Row { n: string; org: string; kind: 'Brand' | 'Agency'; email: string; phone: string; notes: string }
@@ -18,7 +16,7 @@ export interface Deal extends Row {
   com: boolean; cv: number; cu: Unit; mk: boolean; mv: number; mu: Unit; note?: string;
 }
 export interface Payment extends Row { creator: string; amt: number; date: string; monthOnly?: boolean; note: string }
-export interface Brand extends Row { n: string; cat: string; o: string; st: string; last: string; next: string; site?: boolean; ord?: number }
+export interface Brand extends Row { n: string; cat: string; o: string; st: string; last: string; next: string }
 export interface Camp extends Row { n: string; brand: string; cr: string[]; stage: string; val?: number }
 export interface Step { n: string; o: string; d: string; s: '' | 'd' | 'b'; x: string }
 export interface Flow extends Row { c: string; start: string; steps: Step[]; hist: Hist[] }

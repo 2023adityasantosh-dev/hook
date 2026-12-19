@@ -17,18 +17,17 @@ There is no sample data: every record is one your team added or imported.
 
 | | When | Records | Login |
 |---|---|---|---|
-| Setup | Online, keys or founder sign-in missing | None: it lists what to add | No |
+| Setup | Online, database or founder sign-in missing | None: it lists what to add | No |
 | This computer | `npm run dev` | `data/db.json` | No |
-| Live | Supabase keys and founder sign-in set | Shared database | Founders use Google, salespeople a password |
+| Live | Database and founder sign-in set | Shared database | Founders use Google, salespeople a password |
 
 ## Go live
 
-1. In Supabase, open the SQL editor and run `supabase/schema.sql` once.
-2. In Vercel, open Settings, then Environment Variables, and add the values listed in `.env.example`.
+1. In the Vercel project, open **Storage**, choose **Create Database**, then **Neon**, and connect it. Vercel adds `DATABASE_URL`, and Hook OS makes its own table.
+2. In Vercel, open Settings, then Environment Variables, and add the other values listed in `.env.example`.
 3. Redeploy, and sign in with a founder's Google account.
-4. On Creators, choose **Copy from website**.
-5. On Settings, choose **Load backup** to bring over a file downloaded from the computer version, or import the Brand Contacts and Brand Collabs Excel files.
-6. On Sales, open **Salespeople** and give each one a password.
+4. On Settings, choose **Load backup** to bring over a file downloaded from the computer version, or import the Brand Contacts and Brand Collabs Excel files.
+5. On Sales, open **Salespeople** and give each one a password.
 
 ## Connect Google
 
@@ -53,7 +52,7 @@ Hook OS can only read. Sign-ins are encrypted and kept apart from the records. I
 | `src/components/views` | The pages themselves, one file each |
 | `src/components` | The frame, search, drawer, cats and shared pieces |
 | `src/lib` | Records, calculations, the Excel importer |
-| `src/lib/server` | Database, logins, who sees what, Google, publishing to the website |
+| `src/lib/server` | Database, logins, who sees what, Google |
 | `src/cats` | The cats |
 | `src/styles` | Styles, loaded in number order |
 | `tests` | `npm test` |

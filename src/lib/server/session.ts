@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 import { cookies, headers } from 'next/headers';
-import { dbKind, load, SB_KEY, SB_URL } from './db';
+import { DB_URL, dbKind, load } from './db';
 import { FOUNDERS } from '../constants';
 import type { Data, Rep, Session } from '../types';
 
@@ -19,13 +19,13 @@ export const googleLogin = () => FOUNDERS.some(byGoogle);
 export const loginsReady = () => FOUNDERS.some((n) => byPassword(n) || byGoogle(n));
 /** What still has to be added in Vercel. Says only whether each value is there, never what it is. */
 export const setupSteps = (): [string, boolean, string][] => [
-  ['SUPABASE_URL', !!SB_URL, 'The address of the Supabase project behind the Hook website'], ['SUPABASE_SECRET_KEY', !!SB_KEY, 'Its secret key'],
+  ['DATABASE_URL', !!DB_URL, 'Vercel adds this when you create a Postgres database under Storage'],
   ['GOOGLE_CLIENT_ID', !!GOOGLE_ID, 'From Google Cloud, for signing in and for Calendar and Gmail'], ['GOOGLE_CLIENT_SECRET', !!GOOGLE_SECRET, 'Comes with the client ID'],
   ['PRAJKTA_EMAIL', !!founderEmail('Prajkta'), 'The Google account Prajkta signs in with'], ['KESHAV_EMAIL', !!founderEmail('Keshav'), 'The Google account Keshav signs in with'],
 ];
-export const mode = (): Session['mode'] => (dbKind() === 'none' || (dbKind() === 'supabase' && !loginsReady()) ? 'setup' : dbKind() === 'file' && !loginsReady() ? 'local' : 'live');
+export const mode = (): Session['mode'] => (dbKind() === 'none' || (dbKind() === 'postgres' && !loginsReady()) ? 'setup' : dbKind() === 'file' && !loginsReady() ? 'local' : 'live');
 
-const secret = () => `hook-os:${SB_KEY}:${GOOGLE_SECRET}:${process.env.PRAJKTA_PASSWORD || ''}:${process.env.KESHAV_PASSWORD || ''}`;
+const secret = () => `hook-os:${DB_URL}:${GOOGLE_SECRET}:${process.env.PRAJKTA_PASSWORD || ''}:${process.env.KESHAV_PASSWORD || ''}`;
 const hmac = (s: string) => createHmac('sha256', secret()).update(s).digest('base64url');
 const same = (a: string, b: string) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 
